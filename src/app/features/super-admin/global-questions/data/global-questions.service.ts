@@ -176,7 +176,9 @@ export class GlobalQuestionsService {
     typeName: string | null | undefined,
   ): GlobalQuestionType | null {
     const normalized =
-      typeof typeName === 'string' ? typeName.replace(/[\s_-]/g, '').toLowerCase() : '';
+      typeof typeName === 'string'
+        ? typeName.replace(/[\s_\-\u2013\u2014]/g, '').toLowerCase()
+        : '';
 
     if (
       normalized === 'singlechoice' ||
@@ -202,6 +204,10 @@ export class GlobalQuestionsService {
     }
     if (normalized === 'image' || normalized === 'photo' || normalized === 'picture') {
       return GLOBAL_QUESTION_TYPE.Image;
+    }
+
+    if (normalized === 'rating1to10' || normalized === 'rating110') {
+      return GLOBAL_QUESTION_TYPE.Rating1To10;
     }
 
     return null;

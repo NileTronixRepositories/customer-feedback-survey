@@ -638,6 +638,11 @@ export class AnonymousTemplateDetailsPageComponent implements OnInit {
       return this.i18n.translate('questions.typeImage');
     }
 
+    const compactTypeName = normalizedTypeName.replace(/[\s_\-\u2013\u2014]/g, '');
+    if (compactTypeName === 'rating1to10' || compactTypeName === 'rating110') {
+      return this.i18n.translate('questions.typeRating1To10');
+    }
+
     return typeName || '-';
   }
 

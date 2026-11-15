@@ -291,6 +291,27 @@ export class DepartmentDashboardPageComponent implements OnInit, OnDestroy {
     return this.localized(operator.operatorNameEn, operator.operatorNameAr);
   }
 
+  formatAnswerDuration(seconds: number | null | undefined): string {
+    if (seconds === null || seconds === undefined || !Number.isFinite(seconds) || seconds < 0) {
+      return '—';
+    }
+
+    const total = Math.round(seconds);
+    if (total < 60) {
+      return `${total}s`;
+    }
+
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const remainingSeconds = total % 60;
+
+    if (hours > 0) {
+      return `${hours}h ${minutes}m`;
+    }
+
+    return `${minutes}m ${remainingSeconds}s`;
+  }
+
   templateName(
     item: DepartmentTemplatePerformance | DepartmentQuestionInsight | DepartmentCriticalResponse,
   ): string {
@@ -359,6 +380,12 @@ export class DepartmentDashboardPageComponent implements OnInit, OnDestroy {
   private translateQuestionType(type: string, fallback: string): string {
     if (type === 'SingleChoice') return this.i18n.translate('questions.typeSingleChoice');
     if (type === 'StarRating') return this.i18n.translate('questions.typeStarRating');
+    if (
+      type === 'Rating1To10' ||
+      type.replace(/[\s_\-\u2013\u2014]/g, '').toLowerCase() === 'rating1to10'
+    ) {
+      return this.i18n.translate('questions.typeRating1To10');
+    }
     if (type === 'Smiles') return this.i18n.translate('questions.typeSmiles');
     if (type === 'Complain') return this.i18n.translate('questions.typeComplain');
     if (type === 'FreeText') return this.i18n.translate('questions.typeFreeText');

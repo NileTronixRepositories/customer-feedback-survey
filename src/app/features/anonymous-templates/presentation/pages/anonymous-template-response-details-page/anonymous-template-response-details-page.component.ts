@@ -151,6 +151,11 @@ export class AnonymousTemplateResponseDetailsPageComponent implements OnInit {
     if (answerType === QUESTION_ANSWER_TYPE.StarRating) {
       return answer.starRatingValue === null ? '-' : String(answer.starRatingValue);
     }
+    if (answerType === QUESTION_ANSWER_TYPE.Rating1To10) {
+      return answer.rating1To10Value === null || answer.rating1To10Value === undefined
+        ? '-'
+        : `${answer.rating1To10Value} / 10`;
+    }
     if (answerType === QUESTION_ANSWER_TYPE.Smiles) {
       return answer.smileValue === null ? '-' : String(answer.smileValue);
     }
@@ -181,6 +186,9 @@ export class AnonymousTemplateResponseDetailsPageComponent implements OnInit {
     }
     if (answer.starRatingValue !== null) {
       return `${this.i18n.translate('anonymousTemplates.value')} ${answer.starRatingValue}`;
+    }
+    if (answer.rating1To10Value !== null && answer.rating1To10Value !== undefined) {
+      return `${answer.rating1To10Value} / 10`;
     }
     if (answer.smileValue !== null) {
       return `${this.i18n.translate('anonymousTemplates.value')} ${answer.smileValue}`;

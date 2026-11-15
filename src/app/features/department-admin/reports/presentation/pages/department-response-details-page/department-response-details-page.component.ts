@@ -110,6 +110,9 @@ export class DepartmentResponseDetailsPageComponent implements OnInit {
     if (answer.questionType === 'StarRating') {
       return `${answer.starRatingValue ?? '-'} / 5`;
     }
+    if (answer.questionType === 'Rating1To10') {
+      return `${answer.rating1To10Value ?? '-'} / 10`;
+    }
     if (answer.questionType === 'Smiles') {
       return `${answer.smileValue ?? '-'} / 5`;
     }
@@ -131,6 +134,7 @@ export class DepartmentResponseDetailsPageComponent implements OnInit {
   questionTypeLabel(answer: DepartmentResponseAnswer): string {
     if (answer.questionType === 'SingleChoice') return this.i18n.translate('questions.typeSingleChoice');
     if (answer.questionType === 'StarRating') return this.i18n.translate('questions.typeStarRating');
+    if (answer.questionType === 'Rating1To10') return this.i18n.translate('questions.typeRating1To10');
     if (answer.questionType === 'Smiles') return this.i18n.translate('questions.typeSmiles');
     if (answer.questionType === 'Complain') return this.i18n.translate('questions.typeComplain');
     if (answer.questionType === 'FreeText') return this.i18n.translate('questions.typeFreeText');

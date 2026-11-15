@@ -17,7 +17,14 @@ export type DepartmentReportsGroupBy = 'Day' | 'Month';
 export type DepartmentReportsRiskLevel = 'Healthy' | 'MediumRisk' | 'HighRisk' | 'NoData';
 export type DepartmentReportsOrderSort = 'Newest' | 'Oldest';
 export type DepartmentResponseQuestionType =
-  'SingleChoice' | 'StarRating' | 'Smiles' | 'Complain' | 'FreeText' | 'Voice' | 'Image';
+  | 'SingleChoice'
+  | 'StarRating'
+  | 'Rating1To10'
+  | 'Smiles'
+  | 'Complain'
+  | 'FreeText'
+  | 'Voice'
+  | 'Image';
 
 export interface DepartmentDashboardQuery {
   from?: string;
@@ -82,6 +89,7 @@ export interface DepartmentDashboardSummary {
 export interface DepartmentDashboardTrendPoint {
   period: string;
   responsesCount: number;
+  averageAnswerDurationSeconds: number | null;
   averageScorePercentage: number;
   detailsNavigation: DashboardDetailsNavigation | null;
 }
@@ -92,6 +100,7 @@ export interface DepartmentOperatorPerformance {
   operatorNameAr: string | null;
   status: string;
   responsesCount: number;
+  averageAnswerDurationSeconds: number | null;
   averageScorePercentage: number;
   complaintsCount: number;
   suggestionsCount?: number;
@@ -111,6 +120,7 @@ export interface DepartmentTemplatePerformance {
   branchNameAr: string | null;
   branchCode: string;
   responsesCount: number;
+  averageAnswerDurationSeconds: number | null;
   averageScorePercentage: number;
   complaintsCount: number;
   suggestionsCount?: number;
@@ -146,6 +156,7 @@ export interface DepartmentCustomInputSegment {
 export interface DepartmentCustomInputSegmentValue {
   value: string;
   responsesCount: number;
+  averageAnswerDurationSeconds: number | null;
   averageScorePercentage: number;
   detailsNavigation: DashboardDetailsNavigation | null;
 }
@@ -309,6 +320,7 @@ export interface DepartmentResponseAnswer {
   selectedOptionTextAr: string | null;
   selectedOptionValue: number | null;
   starRatingValue: number | null;
+  rating1To10Value?: number | null;
   smileValue: number | null;
   textAnswer: string | null;
   voiceFileName: string | null;

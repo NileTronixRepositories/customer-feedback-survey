@@ -26,6 +26,7 @@ import {
   QUESTION_ANSWER_TYPE,
   QuestionAnswerOption,
   QuestionAnswerType,
+  RATING_1_TO_10_VALUES,
   SMILE_LEVELS,
   questionAnswerTypeLabelKey,
   toQuestionAnswerType,
@@ -54,6 +55,7 @@ export interface TemplatePreviewQuestion extends BranchTemplateQuestionSelection
 }
 
 export interface TemplatePreviewAnswerDraft extends ConditionalQuestionAnswerState {
+  rating1To10Value: number | null;
   textAnswer: string;
   voiceFileName: string;
 }
@@ -119,6 +121,7 @@ export class BranchTemplatePreviewComponent {
   readonly zapIcon = Zap;
 
   readonly ratingValues = SCALE_VALUES;
+  readonly rating1To10Values = RATING_1_TO_10_VALUES;
   readonly smileLevels = SMILE_LEVELS;
 
   readonly answers = signal<Record<string, TemplatePreviewAnswerDraft>>({});
@@ -442,6 +445,13 @@ export class BranchTemplatePreviewComponent {
     });
   }
 
+  selectRating1To10(question: TemplatePreviewQuestion, value: number): void {
+    const wasAlreadySelected = this.rating1To10Value(question) === value;
+    this.updateAnswer(question.templateQuestionId, {
+      rating1To10Value: wasAlreadySelected ? null : value,
+    });
+  }
+
   selectSmileValue(question: TemplatePreviewQuestion, value: number): void {
     const wasAlreadySelected = this.smileValue(question) === value;
     this.updateAnswer(question.templateQuestionId, {
@@ -472,6 +482,10 @@ export class BranchTemplatePreviewComponent {
 
   starRatingValue(question: TemplatePreviewQuestion): number | null {
     return this.answerDraft(question).starRatingValue;
+  }
+
+  rating1To10Value(question: TemplatePreviewQuestion): number | null {
+    return this.answerDraft(question).rating1To10Value;
   }
 
   smileValue(question: TemplatePreviewQuestion): number | null {
@@ -516,6 +530,10 @@ export class BranchTemplatePreviewComponent {
 
   isStarRating(question: TemplatePreviewQuestion): boolean {
     return question.answerType === QUESTION_ANSWER_TYPE.StarRating;
+  }
+
+  isRating1To10(question: TemplatePreviewQuestion): boolean {
+    return question.answerType === QUESTION_ANSWER_TYPE.Rating1To10;
   }
 
   isComplain(question: TemplatePreviewQuestion): boolean {
@@ -570,6 +588,7 @@ export class BranchTemplatePreviewComponent {
     return {
       selectedQuestionOptionId: '',
       starRatingValue: null,
+      rating1To10Value: null,
       smileValue: null,
       textAnswer: '',
       voiceFileName: '',

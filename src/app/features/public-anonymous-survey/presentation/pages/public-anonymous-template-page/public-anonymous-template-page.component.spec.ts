@@ -106,4 +106,43 @@ describe('PublicAnonymousTemplatePageComponent', () => {
     expect(component.publicAnonymousTemplateStore.submission()?.isScored).toBe(true);
   });
 
+  it('supports Rating1To10 (1-10) answering, validation, conditional logic, and omits AnswerDurationSeconds', () => {
+    const component = loadTemplate({
+      questions: [
+        { anonymousTemplateQuestionId: 'q1', questionId: 'cat-1', type: 3, isRoot: true, isRequired: true },
+        {
+          anonymousTemplateQuestionId: 'q2',
+          questionId: 'cat-2',
+          type: 'Rating1To10',
+          typeName: 'Rating1To10',
+          isRequired: true,
+        },
+      ],
+      questionConditions: [
+        { parentAnonymousTemplateQuestionId: 'q1', childAnonymousTemplateQuestionId: 'q2', triggerType: 2, triggerValue: 5 },
+      ],
+    });
+
+    expect(component.visibleQuestions().map((q) => q.anonymousTemplateQuestionId)).toEqual(['q1']);
+    component.setStarRatingAnswer('q1', 5);
+    expect(component.visibleQuestions().map((q) => q.anonymousTemplateQuestionId)).toEqual(['q1', 'q2']);
+
+    // Out-of-range value rejected
+    component.setRating1To10Answer('q2', 11);
+    component.submitSurvey();
+    expect(component.validationError()).toBeTruthy();
+
+    component.setRating1To10Answer('q2', 9);
+    expect(component.isRating1To10Selected('q2', 9)).toBe(true);
+    component.submitSurvey();
+
+    const request = TestBed.inject(HttpTestingController).expectOne((req) => req.method === 'POST');
+    const data = request.request.body as FormData;
+    expect(data.get('Answers[0].StarRatingValue')).toBe('5');
+    expect(data.get('Answers[1].Rating1To10Value')).toBe('9');
+    expect(data.has('AnswerDurationSeconds')).toBe(false);
+    request.flush({ isScored: true, maxScore: 15, scorePercentage: 93.3 });
+    expect(component.publicAnonymousTemplateStore.submission()?.maxScore).toBe(15);
+  });
+
 });

@@ -103,6 +103,7 @@ export class OperatorTemplatesStore {
     onSubmitted: (response: OperatorTemplateResponseResult) => void,
     onRejected?: (errorKey: string) => void,
     flags: readonly OperatorSurveyFlag[] = [],
+    answerDurationSeconds: number | null = null,
   ): void {
     if (this.submittingSignal()) {
       return;
@@ -114,7 +115,7 @@ export class OperatorTemplatesStore {
     this.submittedResponseSignal.set(null);
 
     this.operatorTemplatesService
-      .submitResponse(templateId, answers, customInputs, flags)
+      .submitResponse(templateId, answers, customInputs, flags, answerDurationSeconds)
       .pipe(
         take(1),
         finalize(() => this.submittingSignal.set(false)),
@@ -361,6 +362,7 @@ export class OperatorTemplatesStore {
           selectedOptionTextEn: selectedOption?.textEn ?? null,
           selectedOptionTextAr: selectedOption?.textAr ?? null,
           starRatingValue: answer.starRatingValue ?? null,
+          rating1To10Value: answer.rating1To10Value ?? null,
           smileValue: answer.smileValue ?? null,
           textAnswer: answer.textAnswer ?? null,
           voiceFileName: answer.voiceFile?.name ?? null,

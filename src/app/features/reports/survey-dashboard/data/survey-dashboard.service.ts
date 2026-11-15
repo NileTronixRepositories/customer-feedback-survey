@@ -949,6 +949,7 @@ export class SurveyDashboardService {
       selectedOptionTextAr: this.readNullableString(item, 'selectedOptionTextAr'),
       selectedOptionValue: this.readNullableNumber(item, 'selectedOptionValue'),
       starRatingValue: this.readNullableNumber(item, 'starRatingValue'),
+      rating1To10Value: this.readNullableNumber(item, 'rating1To10Value'),
       smileValue: this.readNullableNumber(item, 'smileValue'),
       textAnswer: this.readNullableString(item, 'textAnswer'),
       voiceFileName: this.readNullableString(item, 'voiceFileName'),
@@ -1034,13 +1035,15 @@ export class SurveyDashboardService {
       questionTextEn: this.readString(item, 'questionTextEn'),
       questionTextAr: this.readNullableString(item, 'questionTextAr'),
       questionType: this.readNullableNumber(item, 'questionType'),
-      questionTypeName: this.readString(item, 'questionTypeName'),
+      questionTypeName:
+        this.readString(item, 'questionTypeName') || this.readString(item, 'questionType'),
       questionOrder: this.readNumber(item, 'questionOrder') || this.readNumber(item, 'order'),
       selectedQuestionOptionId: this.readNullableString(item, 'selectedQuestionOptionId'),
       selectedOptionTextEn: this.readNullableString(item, 'selectedOptionTextEn'),
       selectedOptionTextAr: this.readNullableString(item, 'selectedOptionTextAr'),
       selectedOptionValue: this.readNullableNumber(item, 'selectedOptionValue'),
       starRatingValue: this.readNullableNumber(item, 'starRatingValue'),
+      rating1To10Value: this.readNullableNumber(item, 'rating1To10Value'),
       smileValue: this.readNullableNumber(item, 'smileValue'),
       textAnswer: this.readNullableString(item, 'textAnswer'),
       voiceFileName: this.readNullableString(item, 'voiceFileName'),
@@ -1297,11 +1300,18 @@ export class SurveyDashboardService {
   }
 
   private toInternalQuestionType(value: string): BranchSurveyResponseQuestionType {
+    const normalized = value.replace(/[\s_\-\u2013\u2014]/g, '').toLowerCase();
+    if (normalized === 'rating1to10' || normalized === 'rating110' || value === '8') {
+      return 'Rating1To10';
+    }
+
     if (
       value === 'SingleChoice' ||
       value === 'StarRating' ||
+      value === 'Rating1To10' ||
       value === 'Smiles' ||
       value === 'Complain' ||
+      value === 'FreeText' ||
       value === 'Voice' ||
       value === 'Image'
     ) {

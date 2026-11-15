@@ -383,6 +383,7 @@ export interface AnonymousTemplateResponseAnswer {
   selectedOptionTextAr: string | null;
   selectedOptionValue: number | null;
   starRatingValue: number | null;
+  rating1To10Value?: number | null;
   smileValue: number | null;
   textAnswer: string | null;
   voiceFileName: string | null;
@@ -700,6 +701,7 @@ export interface AnonymousTemplateResponseAnswerApiResponse {
   selectedOptionTextAr?: string | null;
   selectedOptionValue?: number | null;
   starRatingValue?: number | null;
+  rating1To10Value?: number | null;
   smileValue?: number | null;
   textAnswer?: string | null;
   voiceFileName?: string | null;

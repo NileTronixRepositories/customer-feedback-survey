@@ -12,9 +12,7 @@ describe('I18nService', () => {
     TestBed.configureTestingModule({});
   });
 
-  it('restores Arabic and applies RTL to the whole document', () => {
-    localStorage.setItem('cfs_language', 'ar');
-
+  it('defaults to Arabic and applies RTL to the whole document when storage is empty', () => {
     const service = TestBed.inject(I18nService);
     const pageDocument = TestBed.inject(DOCUMENT);
     TestBed.tick();
@@ -27,9 +25,32 @@ describe('I18nService', () => {
     expect(pageDocument.body.dir).toBe('rtl');
   });
 
+  it('restores English and applies LTR when stored in localStorage', () => {
+    localStorage.setItem('cfs_language', 'en');
+
+    const service = TestBed.inject(I18nService);
+    const pageDocument = TestBed.inject(DOCUMENT);
+    TestBed.tick();
+
+    expect(service.language()).toBe('en');
+    expect(service.direction()).toBe('ltr');
+    expect(pageDocument.documentElement.lang).toBe('en');
+    expect(pageDocument.documentElement.dir).toBe('ltr');
+    expect(pageDocument.body.lang).toBe('en');
+    expect(pageDocument.body.dir).toBe('ltr');
+  });
+
   it('keeps language, direction, storage, and translations in sync when toggled', () => {
     const service = TestBed.inject(I18nService);
     const pageDocument = TestBed.inject(DOCUMENT);
+
+    service.toggleLanguage();
+    TestBed.tick();
+
+    expect(service.language()).toBe('en');
+    expect(service.translate('common.dismissNotification')).toBe('Dismiss notification');
+    expect(pageDocument.documentElement.dir).toBe('ltr');
+    expect(localStorage.getItem('cfs_language')).toBe('en');
 
     service.toggleLanguage();
     TestBed.tick();
@@ -38,12 +59,5 @@ describe('I18nService', () => {
     expect(service.translate('common.dismissNotification')).toBe('إغلاق الإشعار');
     expect(pageDocument.documentElement.dir).toBe('rtl');
     expect(localStorage.getItem('cfs_language')).toBe('ar');
-
-    service.toggleLanguage();
-    TestBed.tick();
-
-    expect(service.language()).toBe('en');
-    expect(service.translate('common.dismissNotification')).toBe('Dismiss notification');
-    expect(pageDocument.documentElement.dir).toBe('ltr');
   });
 });

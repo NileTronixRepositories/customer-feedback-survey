@@ -329,6 +329,15 @@
                       {{ item.starRatingValue }} / 5
                     </span>
                   </div>
+                } @else if (item.rating1To10Value !== null && item.rating1To10Value !== undefined) {
+                  <!-- Rating 1-10 -->
+                  <div
+                    class="flex items-center justify-between gap-2 rounded-lg bg-cyan-50/60 border border-cyan-200/70 px-2.5 py-1.5"
+                  >
+                    <span class="font-black text-cyan-800 text-xs font-mono" dir="ltr">
+                      {{ item.rating1To10Value }} / 10
+                    </span>
+                  </div>
                 } @else if (item.smileValue !== null && item.smileValue !== undefined) {
                   <!-- Smile Rating -->
                   <div

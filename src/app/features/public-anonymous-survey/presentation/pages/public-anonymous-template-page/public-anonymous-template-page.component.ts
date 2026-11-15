@@ -14,6 +14,7 @@ import { I18nService } from '../../../../../core/services/i18n.service';
 import { BRAND_ASSETS } from '../../../../../core/theme/brand-assets';
 import {
   QUESTION_ANSWER_TYPE,
+  RATING_1_TO_10_VALUES,
   toQuestionAnswerType,
 } from '../../../../../shared/models/question-answer.model';
 import {
@@ -65,6 +66,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
   readonly starIcon = Star;
   readonly brandAssets = BRAND_ASSETS;
   readonly ratingValues = RATING_VALUES;
+  readonly rating1To10Values = RATING_1_TO_10_VALUES;
 
   readonly customInputValues = signal<Readonly<Record<string, string>>>({});
   readonly answers = signal<Readonly<Record<string, PublicAnonymousAnswerDraft>>>({});
@@ -227,6 +229,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
         ...answers[questionId],
         selectedQuestionOptionId: optionId,
         starRatingValue: null,
+        rating1To10Value: null,
         smileValue: null,
         textAnswer: '',
         voiceFileName: '',
@@ -245,6 +248,26 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
         ...answers[questionId],
         selectedQuestionOptionId: '',
         starRatingValue: value,
+        rating1To10Value: null,
+        smileValue: null,
+        textAnswer: '',
+        voiceFileName: '',
+        imageFileName: '',
+        imageFile: null,
+      },
+    }));
+    this.clearHiddenAnswers();
+  }
+
+  setRating1To10Answer(questionId: string, value: number): void {
+    this.answers.update((answers) => ({
+      ...answers,
+      [questionId]: {
+        ...this.emptyAnswer(),
+        ...answers[questionId],
+        selectedQuestionOptionId: '',
+        starRatingValue: null,
+        rating1To10Value: value,
         smileValue: null,
         textAnswer: '',
         voiceFileName: '',
@@ -263,6 +286,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
         ...answers[questionId],
         selectedQuestionOptionId: '',
         starRatingValue: null,
+        rating1To10Value: null,
         smileValue: value,
         textAnswer: '',
         voiceFileName: '',
@@ -282,6 +306,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
         ...answers[questionId],
         selectedQuestionOptionId: '',
         starRatingValue: null,
+        rating1To10Value: null,
         smileValue: null,
         textAnswer: value,
         voiceFileName: '',
@@ -303,6 +328,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
         ...answers[questionId],
         selectedQuestionOptionId: '',
         starRatingValue: null,
+        rating1To10Value: null,
         smileValue: null,
         textAnswer: '',
         voiceFileName: fileName,
@@ -340,6 +366,9 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
     if (answerType === QUESTION_ANSWER_TYPE.StarRating) {
       return 'starRating';
     }
+    if (answerType === QUESTION_ANSWER_TYPE.Rating1To10) {
+      return 'rating1To10';
+    }
     if (answerType === QUESTION_ANSWER_TYPE.Smiles) {
       return 'smiles';
     }
@@ -372,6 +401,14 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
     return this.answerFor(questionId).starRatingValue === value;
   }
 
+  isRating1To10Selected(questionId: string, value: number): boolean {
+    return this.answerFor(questionId).rating1To10Value === value;
+  }
+
+  selectedRating1To10(questionId: string): number | null {
+    return this.answerFor(questionId).rating1To10Value;
+  }
+
   isSmileSelected(questionId: string, value: number): boolean {
     return this.answerFor(questionId).smileValue === value;
   }
@@ -383,6 +420,8 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
         return answer.selectedQuestionOptionId.length > 0;
       case 'starRating':
         return answer.starRatingValue !== null;
+      case 'rating1To10':
+        return answer.rating1To10Value !== null;
       case 'smiles':
         return answer.smileValue !== null;
       case 'complain':
@@ -479,6 +518,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
       anonymousTemplateQuestionId: question.anonymousTemplateQuestionId,
       selectedQuestionOptionId: kind === 'singleChoice' ? answer.selectedQuestionOptionId : null,
       starRatingValue: kind === 'starRating' ? answer.starRatingValue : null,
+      rating1To10Value: kind === 'rating1To10' ? answer.rating1To10Value : null,
       smileValue: kind === 'smiles' ? answer.smileValue : null,
       textAnswer: kind === 'complain' || kind === 'freeText' ? answer.textAnswer.trim() : null,
       voiceFileName: kind === 'voice' ? answer.voiceFileName : null,
@@ -504,6 +544,11 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
       return RATING_VALUES.some((value) => value === answer.starRatingValue)
         ? ''
         : 'publicAnonymousTemplates.questionRequiredError';
+    }
+    if (kind === 'rating1To10') {
+      return RATING_1_TO_10_VALUES.some((value) => value === answer.rating1To10Value)
+        ? ''
+        : 'publicAnonymousTemplates.rating1To10Required';
     }
     if (kind === 'smiles') {
       return RATING_VALUES.some((value) => value === answer.smileValue)
@@ -709,6 +754,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
     return {
       selectedQuestionOptionId: '',
       starRatingValue: null,
+      rating1To10Value: null,
       smileValue: null,
       textAnswer: '',
       voiceFileName: '',
@@ -732,6 +778,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
         ...answers[questionId],
         selectedQuestionOptionId: '',
         starRatingValue: null,
+        rating1To10Value: null,
         smileValue: null,
         textAnswer: '',
         voiceFileName: '',

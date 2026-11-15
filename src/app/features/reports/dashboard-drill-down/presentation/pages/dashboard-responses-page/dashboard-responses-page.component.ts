@@ -416,6 +416,8 @@ export class DashboardResponsesPageComponent {
         return this.i18n.translate('questions.typeSingleChoice');
       case 'StarRating':
         return this.i18n.translate('questions.typeStarRating');
+      case 'Rating1To10':
+        return this.i18n.translate('questions.typeRating1To10');
       case 'Smiles':
         return this.i18n.translate('questions.typeSmiles');
       case 'Complain':

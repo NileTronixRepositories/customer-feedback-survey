@@ -241,6 +241,9 @@ export class PublicAnonymousTemplateService {
       if (answer.starRatingValue !== null) {
         formData.append(`${prefix}.StarRatingValue`, String(answer.starRatingValue));
       }
+      if (answer.rating1To10Value !== null) {
+        formData.append(`${prefix}.Rating1To10Value`, String(answer.rating1To10Value));
+      }
       if (answer.smileValue !== null) {
         formData.append(`${prefix}.SmileValue`, String(answer.smileValue));
       }

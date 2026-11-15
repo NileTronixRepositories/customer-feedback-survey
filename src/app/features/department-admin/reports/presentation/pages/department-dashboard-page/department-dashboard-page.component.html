@@ -426,12 +426,13 @@
       </div>
       <div class="-mx-3 overflow-x-auto sm:mx-0">
         <div class="inline-block min-w-full rounded-lg border border-slate-200">
-          <table class="w-full min-w-[42rem] table-fixed">
+          <table class="w-full min-w-[50rem] table-fixed">
             <thead class="bg-slate-50 text-[10px] font-extrabold uppercase text-slate-500">
               <tr>
                 <th class="px-3 py-2 text-start">{{ 'departmentDashboard.operator' | t }}</th>
                 <th class="w-24 px-3 py-2 text-start">{{ 'departmentDashboard.status' | t }}</th>
                 <th class="w-24 px-3 py-2 text-start">{{ 'departmentDashboard.responses' | t }}</th>
+                <th class="w-32 px-3 py-2 text-start">{{ 'departmentDashboard.averageDuration' | t }}</th>
                 <th class="w-28 px-3 py-2 text-start">{{ 'departmentDashboard.avgScore' | t }}</th>
                 <th class="w-24 px-3 py-2 text-start">
                   {{ 'departmentDashboard.complaints' | t }}
@@ -459,6 +460,12 @@
                   </td>
                   <td class="px-3 py-2.5 font-semibold text-slate-600">
                     {{ operator.responsesCount }}
+                  </td>
+                  <td
+                    class="px-3 py-2.5 font-semibold text-slate-700"
+                    [attr.title]="operator.averageAnswerDurationSeconds === null ? ('departmentDashboard.noDurationData' | t) : null"
+                  >
+                    <span dir="ltr">{{ formatAnswerDuration(operator.averageAnswerDurationSeconds) }}</span>
                   </td>
                   <td class="px-3 py-2.5 font-black text-slate-900">
                     {{ operator.averageScorePercentage | number: '1.0-1' }}%
@@ -494,7 +501,7 @@
                 <tr>
                   <td
                     class="px-3 py-5 text-center text-xs font-semibold text-slate-500"
-                    colspan="8"
+                    colspan="9"
                   >
                     {{ 'departmentDashboard.noOperatorPerformance' | t }}
                   </td>

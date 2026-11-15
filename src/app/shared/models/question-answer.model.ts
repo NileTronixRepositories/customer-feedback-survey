@@ -6,11 +6,14 @@ export const QUESTION_ANSWER_TYPE = {
   Smiles: 5,
   Image: 6,
   FreeText: 7,
+  Rating1To10: 8,
 } as const;
 
 export type QuestionAnswerType = (typeof QUESTION_ANSWER_TYPE)[keyof typeof QUESTION_ANSWER_TYPE];
 export type QuestionAnswerTypeInput = QuestionAnswerType | number | string | null | undefined;
 export type AnswerScaleValue = 1 | 2 | 3 | 4 | 5;
+export const RATING_1_TO_10_VALUES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
+export type Rating1To10Value = (typeof RATING_1_TO_10_VALUES)[number];
 
 export interface SmileLevel {
   value: AnswerScaleValue;
@@ -57,6 +60,7 @@ export const QUESTION_ANSWER_TYPE_LABEL_KEYS: Record<QuestionAnswerType, string>
   [QUESTION_ANSWER_TYPE.Smiles]: 'questions.typeSmiles',
   [QUESTION_ANSWER_TYPE.Image]: 'questions.typeImage',
   [QUESTION_ANSWER_TYPE.FreeText]: 'questions.typeFreeText',
+  [QUESTION_ANSWER_TYPE.Rating1To10]: 'questions.typeRating1To10',
 };
 
 export const SMILE_LEVELS: readonly SmileLevel[] = [
@@ -99,6 +103,9 @@ export function toQuestionAnswerType(value: QuestionAnswerTypeInput): QuestionAn
     }
     if (normalized === 'image' || normalized === 'photo' || normalized === 'picture') {
       return QUESTION_ANSWER_TYPE.Image;
+    }
+    if (normalized === 'rating1to10' || normalized === 'rating110') {
+      return QUESTION_ANSWER_TYPE.Rating1To10;
     }
   }
 
@@ -152,12 +159,13 @@ function isQuestionAnswerType(value: number): value is QuestionAnswerType {
     value === QUESTION_ANSWER_TYPE.Complain ||
     value === QUESTION_ANSWER_TYPE.Smiles ||
     value === QUESTION_ANSWER_TYPE.Image ||
-    value === QUESTION_ANSWER_TYPE.FreeText
+    value === QUESTION_ANSWER_TYPE.FreeText ||
+    value === QUESTION_ANSWER_TYPE.Rating1To10
   );
 }
 
 function normalizeQuestionAnswerType(value: string): string {
-  return value.replace(/[\s_-]/g, '').toLowerCase();
+  return value.replace(/[\s_\-\u2013\u2014]/g, '').toLowerCase();
 }
 
 function readRecordId(id: string | number | undefined): string {

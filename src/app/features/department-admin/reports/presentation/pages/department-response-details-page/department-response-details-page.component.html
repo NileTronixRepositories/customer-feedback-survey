@@ -234,6 +234,14 @@
                     <span class="text-xs font-black text-slate-900">{{ displayAnswer(node.answer) }}</span>
                   </div>
                 }
+                @case ('Rating1To10') {
+                  <span
+                    class="inline-flex items-center rounded border border-cyan-200/80 bg-cyan-50 px-2.5 py-0.5 text-xs font-black text-cyan-900"
+                    dir="ltr"
+                  >
+                    {{ displayAnswer(node.answer) }}
+                  </span>
+                }
                 @case ('Smiles') {
                   <div class="flex items-center gap-2">
                     <div class="flex gap-1">

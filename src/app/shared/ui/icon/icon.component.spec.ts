@@ -24,18 +24,17 @@ describe('IconComponent', () => {
 
   it('should automatically flip directional icons in RTL and keep them unflipped in LTR', () => {
     fixture.componentRef.setInput('icon', ArrowLeft);
-    expect(i18n.language()).toBe('en');
-    expect(fixture.componentInstance.shouldFlip()).toBe(false);
-
-    i18n.toggleLanguage();
     expect(i18n.language()).toBe('ar');
     expect(fixture.componentInstance.shouldFlip()).toBe(true);
+
+    i18n.toggleLanguage();
+    expect(i18n.language()).toBe('en');
+    expect(fixture.componentInstance.shouldFlip()).toBe(false);
   });
 
   it('should respect explicit flipRtl override', () => {
     fixture.componentRef.setInput('icon', RotateCcw);
     fixture.componentRef.setInput('flipRtl', false);
-    i18n.toggleLanguage();
     expect(i18n.language()).toBe('ar');
     expect(fixture.componentInstance.shouldFlip()).toBe(false);
   });

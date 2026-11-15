@@ -5,6 +5,7 @@ export type PublicCustomInputType = TemplateCustomInputType;
 export type PublicQuestionKind =
   | 'singleChoice'
   | 'starRating'
+  | 'rating1To10'
   | 'smiles'
   | 'complain'
   | 'freeText'
@@ -164,6 +165,7 @@ export interface PublicAnonymousTemplateQuestionConditionApiResponse {
 export interface PublicAnonymousAnswerDraft {
   selectedQuestionOptionId: string;
   starRatingValue: number | null;
+  rating1To10Value: number | null;
   smileValue: number | null;
   textAnswer: string;
   voiceFileName: string;
@@ -187,6 +189,7 @@ export interface PublicAnonymousAnswerPayload {
   anonymousTemplateQuestionId: string;
   selectedQuestionOptionId: string | null;
   starRatingValue: number | null;
+  rating1To10Value: number | null;
   smileValue: number | null;
   textAnswer: string | null;
   voiceFileName: string | null;

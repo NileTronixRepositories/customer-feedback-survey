@@ -379,6 +379,15 @@
                     {{ node.answer.starRatingValue ?? '-' }} / 5
                   </span>
                 </div>
+              } @else if (isRating1To10(node.answer)) {
+                <div class="flex items-center justify-between gap-1.5">
+                  <span
+                    class="inline-flex items-center rounded border border-cyan-200/80 bg-cyan-50 px-2.5 py-0.5 text-[11px] font-black text-cyan-800"
+                    dir="ltr"
+                  >
+                    {{ node.answer.rating1To10Value ?? '-' }} / 10
+                  </span>
+                </div>
               } @else if (isSmiles(node.answer)) {
                 <div class="flex items-center justify-between gap-1.5">
                   <div class="flex items-center gap-1">

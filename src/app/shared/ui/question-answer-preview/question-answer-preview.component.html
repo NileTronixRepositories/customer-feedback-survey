@@ -37,6 +37,29 @@
       <app-icon [icon]="starIcon" [size]="compact() ? 14 : 16" />
     }
   </div>
+} @else if (isRating1To10()) {
+  <div class="space-y-1.5">
+    <div class="flex flex-wrap items-center gap-1" [class.opacity-80]="compact()">
+      @for (slot of rating1To10Slots; track slot) {
+        <span
+          class="inline-flex items-center justify-center rounded-md border border-slate-200 bg-slate-50 font-bold text-slate-700"
+          [class.h-6]="!compact()"
+          [class.w-6]="!compact()"
+          [class.text-xs]="!compact()"
+          [class.h-5]="compact()"
+          [class.w-5]="compact()"
+          [class.text-[10px]]="compact()"
+        >
+          {{ slot }}
+        </span>
+      }
+    </div>
+    @if (!compact()) {
+      <p class="text-[11px] font-medium text-slate-500">
+        {{ 'questions.previewRating1To10Note' | t }}
+      </p>
+    }
+  </div>
 } @else if (isSmiles()) {
   <div class="flex items-center gap-1" [class.opacity-80]="compact()">
     @for (smileLevel of smileLevels; track smileLevel.value) {

@@ -107,6 +107,7 @@ export interface DashboardResponseDetailItem {
   children: readonly DashboardResponseDetailItem[];
   questionType?: string;
   starRatingValue?: number | null;
+  rating1To10Value?: number | null;
   smileValue?: number | null;
   selectedOptionValue?: number | null;
   questionOrder?: number;

@@ -750,12 +750,15 @@ export class SurveyDashboardPageComponent implements OnInit, OnDestroy {
   }
 
   questionTypeLabel(type: string): string {
-    const normalizedType = type.trim().toLowerCase();
+    const normalizedType = type.replace(/[\s_\-\u2013\u2014]/g, '').toLowerCase();
     if (normalizedType === 'singlechoice') {
       return this.i18n.translate('questions.typeSingleChoice');
     }
     if (normalizedType === 'starrating') {
       return this.i18n.translate('questions.typeStarRating');
+    }
+    if (normalizedType === 'rating1to10' || normalizedType === 'rating110') {
+      return this.i18n.translate('questions.typeRating1To10');
     }
     if (normalizedType === 'complain') {
       return this.i18n.translate('questions.typeComplain');

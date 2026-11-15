@@ -39,6 +39,8 @@ describe('errorToastInterceptor', () => {
   });
 
   it('shows localized English fallback messages', () => {
+    localStorage.setItem('cfs_language', 'en');
+
     http.get('/api/missing').subscribe({ error: () => undefined });
     httpTesting.expectOne('/api/missing').flush({}, { status: 404, statusText: 'Not Found' });
 

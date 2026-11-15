@@ -806,13 +806,16 @@ export class AnonymousTemplatesService {
       questionTextEn: response.questionTextEn ?? '',
       questionTextAr: response.questionTextAr ?? null,
       questionType: this.toNumber(response.questionType),
-      questionTypeName: response.questionTypeName ?? '',
+      questionTypeName:
+        response.questionTypeName ??
+        (typeof response.questionType === 'string' ? response.questionType : ''),
       questionOrder: response.questionOrder ?? response.order ?? 0,
       selectedQuestionOptionId: this.readNullableRecordId(response.selectedQuestionOptionId),
       selectedOptionTextEn: response.selectedOptionTextEn ?? null,
       selectedOptionTextAr: response.selectedOptionTextAr ?? null,
       selectedOptionValue: response.selectedOptionValue ?? null,
       starRatingValue: response.starRatingValue ?? null,
+      rating1To10Value: response.rating1To10Value ?? null,
       smileValue: response.smileValue ?? null,
       textAnswer: response.textAnswer ?? null,
       voiceFileName: response.voiceFileName ?? null,

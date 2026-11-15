@@ -17,7 +17,14 @@ import {
 export type BranchDashboardGroupBy = 'Day' | 'Month';
 export type BranchDashboardRiskLevel = 'Healthy' | 'MediumRisk' | 'HighRisk';
 export type BranchSurveyResponseQuestionType =
-  'SingleChoice' | 'StarRating' | 'Smiles' | 'Complain' | 'FreeText' | 'Voice' | 'Image';
+  | 'SingleChoice'
+  | 'StarRating'
+  | 'Rating1To10'
+  | 'Smiles'
+  | 'Complain'
+  | 'FreeText'
+  | 'Voice'
+  | 'Image';
 
 export interface BranchDashboardQuery {
   from?: string;
@@ -267,6 +274,7 @@ export interface BranchSurveyResponseAnswer {
   selectedOptionTextAr: string | null;
   selectedOptionValue: number | null;
   starRatingValue: number | null;
+  rating1To10Value?: number | null;
   smileValue: number | null;
   textAnswer: string | null;
   voiceFileName: string | null;

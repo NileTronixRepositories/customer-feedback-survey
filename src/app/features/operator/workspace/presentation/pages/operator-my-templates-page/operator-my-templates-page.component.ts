@@ -46,6 +46,7 @@ import {
   QuestionAnswerOption,
   QuestionAnswerType,
   QuestionAnswerTypeInput,
+  RATING_1_TO_10_VALUES,
   SMILE_LEVELS,
   questionAnswerTypeLabelKey,
   toQuestionAnswerType,
@@ -173,6 +174,7 @@ interface OperatorAnswerDraft extends ConditionalQuestionAnswerState {
   templateQuestionId: string;
   questionId: string;
   questionType: string;
+  rating1To10Value: number | null;
   textAnswer: string;
   voiceFile: File | null;
   imageFile: File | null;
@@ -183,7 +185,7 @@ interface OperatorSummaryAnswer {
   answer: string;
 }
 
-type ScaleSelectionKind = 'star' | 'smile';
+type ScaleSelectionKind = 'star' | 'smile' | 'rating1To10';
 
 interface ScaleSelectionAnimation {
   questionId: string;
@@ -246,6 +248,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
   private recordingTimerId: ReturnType<typeof setInterval> | null = null;
   private recordingStartedAt = 0;
   private scaleSelectionAnimationTimer: ReturnType<typeof setTimeout> | null = null;
+  private surveyStartedAt: number | null = null;
 
   readonly arrowLeftIcon = ArrowLeft;
   readonly arrowRightIcon = ArrowRight;
@@ -262,6 +265,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
   readonly starIcon = Star;
   readonly trashIcon = Trash2;
   readonly ratingValues = RATING_VALUES;
+  readonly rating1To10Values = RATING_1_TO_10_VALUES;
   readonly smileLevels = SMILE_LEVELS;
 
   readonly templates = computed<readonly OperatorTemplateView[]>(() =>
@@ -503,6 +507,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
   }
 
   closeResponseWizard(): void {
+    this.surveyStartedAt = null;
     this.clearScaleSelectionAnimation();
     this.stopRecordingResources();
     this.revokeAllVoicePreviews();
@@ -703,11 +708,14 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
       return;
     }
 
+    const duration = this.getAnswerDurationSeconds();
+
     this.operatorTemplatesStore.submitTemplateResponse(
       template.templateId,
       this.toSubmissions(template),
       this.toCustomInputSubmissions(template),
       (response) => {
+        this.surveyStartedAt = null;
         this.submittedResponse.set(response);
         this.responseSubmitted.set(true);
         this.flagDrafts.set([]);
@@ -733,6 +741,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
             brief: flag.brief.trim() || null,
           }))
         : [],
+      duration,
     );
   }
 
@@ -826,6 +835,16 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
     this.updateAnswer(question, { starRatingValue: value });
     this.markQuestionTouched(question.id);
     this.playScaleSelectionAnimation(question.id, value, 'star');
+    const index = this.visibleQuestions().findIndex((q) => q.id === question.id);
+    setTimeout(() => {
+      this.navigateToNextUnanswered(index);
+    }, 280);
+  }
+
+  selectRating1To10(question: OperatorQuestionView, value: number): void {
+    this.updateAnswer(question, { rating1To10Value: value });
+    this.markQuestionTouched(question.id);
+    this.playScaleSelectionAnimation(question.id, value, 'rating1To10');
     const index = this.visibleQuestions().findIndex((q) => q.id === question.id);
     setTimeout(() => {
       this.navigateToNextUnanswered(index);
@@ -987,6 +1006,10 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
     return this.answerDraft(question).starRatingValue;
   }
 
+  rating1To10Value(question: OperatorQuestionView): number | null {
+    return this.answerDraft(question).rating1To10Value;
+  }
+
   smileValue(question: OperatorQuestionView): number | null {
     return this.answerDraft(question).smileValue;
   }
@@ -1058,6 +1081,10 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
 
   isStarRating(question: OperatorQuestionView): boolean {
     return question.answerType === QUESTION_ANSWER_TYPE.StarRating;
+  }
+
+  isRating1To10(question: OperatorQuestionView): boolean {
+    return question.answerType === QUESTION_ANSWER_TYPE.Rating1To10;
   }
 
   isComplain(question: OperatorQuestionView): boolean {
@@ -1266,6 +1293,9 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
     } else if (answerType === QUESTION_ANSWER_TYPE.StarRating) {
       displayAnswer =
         answer.starRatingValue !== null ? `${answer.starRatingValue} / 5` : fallbackAnswer;
+    } else if (answerType === QUESTION_ANSWER_TYPE.Rating1To10) {
+      displayAnswer =
+        answer.rating1To10Value !== null ? `${answer.rating1To10Value} / 10` : fallbackAnswer;
     } else if (
       answerType === QUESTION_ANSWER_TYPE.Complain ||
       answerType === QUESTION_ANSWER_TYPE.FreeText
@@ -1294,10 +1324,23 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
     };
   }
 
+  startSurveyTimer(): void {
+    this.surveyStartedAt = performance.now();
+  }
+
+  getAnswerDurationSeconds(): number | null {
+    if (this.surveyStartedAt === null) {
+      return null;
+    }
+
+    return Math.max(0, Math.floor((performance.now() - this.surveyStartedAt) / 1000));
+  }
+
   private resetResponseState(
     template: OperatorTemplateView,
     hydrateLatestResponse = template.latestResponseSource !== null,
   ): void {
+    this.startSurveyTimer();
     const answers = this.createInitialAnswerDrafts(template);
 
     if (hydrateLatestResponse) {
@@ -1341,6 +1384,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
   }
 
   private closeUnavailableTemplateResponse(): void {
+    this.surveyStartedAt = null;
     this.clearScaleSelectionAnimation();
     this.stopRecordingResources();
     this.revokeAllVoicePreviews();
@@ -1359,6 +1403,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
   }
 
   private closeRuntimeRefreshTemplate(): void {
+    this.surveyStartedAt = null;
     this.clearScaleSelectionAnimation();
     this.stopRecordingResources();
     this.revokeAllVoicePreviews();
@@ -1425,6 +1470,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
         questionType: answer.questionType || question.type,
         selectedQuestionOptionId: answer.selectedQuestionOptionId ?? '',
         starRatingValue: answer.starRatingValue,
+        rating1To10Value: answer.rating1To10Value,
         smileValue: answer.smileValue,
         textAnswer: answer.textAnswer ?? '',
         voiceFile: null,
@@ -1442,6 +1488,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
       questionType: question.type,
       selectedQuestionOptionId: '',
       starRatingValue: null,
+      rating1To10Value: null,
       smileValue: null,
       textAnswer: '',
       voiceFile: null,
@@ -1637,6 +1684,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
     if (this.isVoice(question)) return draft.voiceFile !== null;
     if (this.isImage(question)) return draft.imageFile !== null;
     if (this.isStarRating(question)) return draft.starRatingValue !== null;
+    if (this.isRating1To10(question)) return draft.rating1To10Value !== null;
     if (this.isSmiles(question)) return draft.smileValue !== null;
     return draft.textAnswer.trim().length > 0;
   }
@@ -1688,6 +1736,12 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
 
     if (this.isStarRating(question)) {
       return this.isScaleValue(draft.starRatingValue) ? '' : 'operatorTemplates.starRatingRequired';
+    }
+
+    if (this.isRating1To10(question)) {
+      return this.isRating1To10Value(draft.rating1To10Value)
+        ? ''
+        : 'operatorTemplates.rating1To10Required';
     }
 
     if (this.isTextAnswer(question)) {
@@ -1748,6 +1802,14 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
         submissions.push({
           questionId: question.questionId,
           starRatingValue: draft.starRatingValue ?? undefined,
+        });
+        continue;
+      }
+
+      if (this.isRating1To10(question)) {
+        submissions.push({
+          questionId: question.questionId,
+          rating1To10Value: draft.rating1To10Value ?? undefined,
         });
         continue;
       }
@@ -1817,6 +1879,10 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
       return draft.starRatingValue ? `${draft.starRatingValue} / 5` : '';
     }
 
+    if (this.isRating1To10(question)) {
+      return draft.rating1To10Value !== null ? `${draft.rating1To10Value} / 10` : '';
+    }
+
     if (this.isTextAnswer(question)) {
       return draft.textAnswer.trim();
     }
@@ -1830,6 +1896,10 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
 
   private isScaleValue(value: number | null): boolean {
     return value !== null && value >= 1 && value <= 5;
+  }
+
+  private isRating1To10Value(value: number | null): boolean {
+    return value !== null && Number.isInteger(value) && value >= 1 && value <= 10;
   }
 
   private fileExtension(fileName: string): string {

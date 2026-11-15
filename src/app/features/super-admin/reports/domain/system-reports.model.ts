@@ -20,7 +20,14 @@ import {
 export type SystemReportsGroupBy = 'Day' | 'Month';
 export type SystemReportsRiskLevel = 'Healthy' | 'MediumRisk' | 'HighRisk';
 export type SystemResponseQuestionType =
-  'SingleChoice' | 'StarRating' | 'Smiles' | 'Complain' | 'FreeText' | 'Voice' | 'Image';
+  | 'SingleChoice'
+  | 'StarRating'
+  | 'Rating1To10'
+  | 'Smiles'
+  | 'Complain'
+  | 'FreeText'
+  | 'Voice'
+  | 'Image';
 
 export interface SystemDashboardQuery {
   from?: string;
@@ -288,6 +295,7 @@ export interface SystemResponseAnswer {
   selectedOptionTextAr: string | null;
   selectedOptionValue: number | null;
   starRatingValue: number | null;
+  rating1To10Value?: number | null;
   smileValue: number | null;
   textAnswer: string | null;
   voiceFileName: string | null;

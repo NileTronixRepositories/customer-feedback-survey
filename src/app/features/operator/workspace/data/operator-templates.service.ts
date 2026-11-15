@@ -50,11 +50,12 @@ export class OperatorTemplatesService {
     answers: readonly OperatorTemplateAnswerSubmission[],
     customInputs: readonly OperatorTemplateCustomInputSubmission[],
     flags: readonly OperatorSurveyFlag[] = [],
+    answerDurationSeconds: number | null = null,
   ): Observable<OperatorTemplateResponseResult> {
     return this.http
       .post<OperatorTemplateResponseApiResponse>(
         `${this.myTemplatesUrl}/${templateId}/responses`,
-        this.toResponseFormData(answers, customInputs, flags),
+        this.toResponseFormData(answers, customInputs, flags, answerDurationSeconds),
         {
           context: new HttpContext().set(SKIP_SUCCESS_TOAST, true).set(SKIP_ERROR_TOAST, true),
         },
@@ -184,6 +185,7 @@ export class OperatorTemplatesService {
       selectedOptionTextEn: response.selectedOptionTextEn ?? null,
       selectedOptionTextAr: response.selectedOptionTextAr ?? null,
       starRatingValue: response.starRatingValue ?? null,
+      rating1To10Value: response.rating1To10Value ?? null,
       smileValue: response.smileValue ?? null,
       textAnswer: response.textAnswer ?? null,
       voiceFileName: response.voiceFileName ?? null,
@@ -223,8 +225,19 @@ export class OperatorTemplatesService {
     answers: readonly OperatorTemplateAnswerSubmission[],
     customInputs: readonly OperatorTemplateCustomInputSubmission[],
     flags: readonly OperatorSurveyFlag[] = [],
+    answerDurationSeconds: number | null = null,
   ): FormData {
     const formData = new FormData();
+    if (
+      answerDurationSeconds !== null &&
+      answerDurationSeconds !== undefined &&
+      Number.isFinite(answerDurationSeconds)
+    ) {
+      formData.append(
+        'AnswerDurationSeconds',
+        String(Math.max(0, Math.floor(answerDurationSeconds))),
+      );
+    }
     flags.forEach((flag, index) => {
       formData.append(`Flags[${index}].Type`, String(flag.type));
       if (flag.brief?.trim()) formData.append(`Flags[${index}].Brief`, flag.brief.trim());
@@ -245,6 +258,9 @@ export class OperatorTemplatesService {
       }
       if (answer.starRatingValue !== undefined) {
         formData.append(`${prefix}.StarRatingValue`, String(answer.starRatingValue));
+      }
+      if (answer.rating1To10Value !== undefined) {
+        formData.append(`${prefix}.Rating1To10Value`, String(answer.rating1To10Value));
       }
       if (answer.smileValue !== undefined) {
         formData.append(`${prefix}.SmileValue`, String(answer.smileValue));

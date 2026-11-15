@@ -474,6 +474,7 @@ export class SystemReportsService {
       selectedOptionTextAr: this.readNullableString(item, 'selectedOptionTextAr'),
       selectedOptionValue: this.readNullableNumber(item, 'selectedOptionValue'),
       starRatingValue: this.readNullableNumber(item, 'starRatingValue'),
+      rating1To10Value: this.readNullableNumber(item, 'rating1To10Value'),
       smileValue: this.readNullableNumber(item, 'smileValue'),
       textAnswer: this.readNullableString(item, 'textAnswer'),
       voiceFileName: this.readNullableString(item, 'voiceFileName'),
@@ -532,8 +533,14 @@ export class SystemReportsService {
   }
 
   private toQuestionType(value: string): SystemResponseQuestionType {
+    const normalized = value.replace(/[\s_\-\u2013\u2014]/g, '').toLowerCase();
+    if (normalized === 'rating1to10' || normalized === 'rating110' || value === '8') {
+      return 'Rating1To10';
+    }
+
     return value === 'SingleChoice' ||
       value === 'StarRating' ||
+      value === 'Rating1To10' ||
       value === 'Smiles' ||
       value === 'Complain' ||
       value === 'FreeText' ||
@@ -555,7 +562,7 @@ export class SystemReportsService {
 
   private readString(record: ApiRecord | null, key: string): string {
     const value = record?.[key];
-    return typeof value === 'string' ? value : '';
+    return typeof value === 'string' || typeof value === 'number' ? String(value) : '';
   }
 
   private readNullableString(record: ApiRecord | null, key: string): string | null {

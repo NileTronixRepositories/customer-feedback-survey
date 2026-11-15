@@ -498,6 +498,43 @@
                 </div>
               }
 
+              <!-- RATING 1-10 COMPONENT -->
+              @else if (isRating1To10(question)) {
+                <div class="space-y-2 rounded-xl border border-slate-100 bg-slate-50/70 p-3">
+                  <div class="grid grid-cols-5 gap-2" dir="ltr">
+                    @for (value of rating1To10Values; track value) {
+                      @let isSelected = rating1To10Value(question) === value;
+
+                      <button
+                        type="button"
+                        class="flex h-10 items-center justify-center rounded-xl border text-xs font-extrabold transition-all duration-150"
+                        [class.border-[var(--theme-color-accent)]]="isSelected"
+                        [class.bg-cyan-50/80]="isSelected"
+                        [class.text-[var(--theme-color-accent)]]="isSelected"
+                        [class.ring-2]="isSelected"
+                        [class.ring-[var(--theme-color-accent)]/20]="isSelected"
+                        [class.border-slate-200]="!isSelected"
+                        [class.bg-white]="!isSelected"
+                        [class.text-slate-700]="!isSelected"
+                        (click)="selectRating1To10(question, value)"
+                      >
+                        {{ value }}
+                      </button>
+                    }
+                  </div>
+                  @if (rating1To10Value(question); as rating) {
+                    <span
+                      class="inline-flex items-center gap-1 rounded-lg bg-cyan-50 px-2.5 py-1 text-xs font-bold text-cyan-800 border border-cyan-200"
+                    >
+                      <span>{{ 'questions.previewRating1To10ScaleLabel' | t }}: {{ rating }} / 10</span>
+                    </span>
+                  }
+                  <p class="text-[11px] font-semibold text-slate-500">
+                    {{ 'questions.rating1To10ScaleHint' | t }}
+                  </p>
+                </div>
+              }
+
               <!-- SMILES RATING COMPONENT -->
               @else if (isSmiles(question)) {
                 <div class="space-y-2 rounded-xl border border-slate-100 bg-slate-50/70 p-3">
@@ -551,6 +588,43 @@
                   </div>
                   <p class="text-[11px] font-semibold text-slate-500">
                     {{ 'questions.ratingScaleHint' | t }}
+                  </p>
+                </div>
+              }
+
+              <!-- RATING 1-10 COMPONENT -->
+              @else if (isRating1To10(question)) {
+                <div class="space-y-2 rounded-xl border border-slate-100 bg-slate-50/70 p-3">
+                  <div class="grid grid-cols-5 gap-2" dir="ltr">
+                    @for (value of rating1To10Values; track value) {
+                      @let isSelected = rating1To10Value(question) === value;
+
+                      <button
+                        type="button"
+                        class="flex h-10 items-center justify-center rounded-xl border text-xs font-extrabold transition-all duration-150"
+                        [class.border-[var(--theme-color-accent)]]="isSelected"
+                        [class.bg-cyan-50/80]="isSelected"
+                        [class.text-[var(--theme-color-accent)]]="isSelected"
+                        [class.ring-2]="isSelected"
+                        [class.ring-[var(--theme-color-accent)]/20]="isSelected"
+                        [class.border-slate-200]="!isSelected"
+                        [class.bg-white]="!isSelected"
+                        [class.text-slate-700]="!isSelected"
+                        (click)="selectRating1To10(question, value)"
+                      >
+                        {{ value }}
+                      </button>
+                    }
+                  </div>
+                  @if (rating1To10Value(question); as rating) {
+                    <span
+                      class="inline-flex items-center gap-1 rounded-lg bg-cyan-50 px-2.5 py-1 text-xs font-bold text-cyan-800 border border-cyan-200"
+                    >
+                      <span>{{ 'questions.previewRating1To10ScaleLabel' | t }}: {{ rating }} / 10</span>
+                    </span>
+                  }
+                  <p class="text-[11px] font-semibold text-slate-500">
+                    {{ 'questions.rating1To10ScaleHint' | t }}
                   </p>
                 </div>
               }

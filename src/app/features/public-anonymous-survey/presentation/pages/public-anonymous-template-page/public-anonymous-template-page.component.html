@@ -229,6 +229,45 @@
                     </div>
                   }
 
+                  @case ('rating1To10') {
+                    <div class="space-y-2 pt-1">
+                      <div
+                        class="grid grid-cols-5 sm:grid-cols-10 overflow-hidden rounded-lg border border-slate-200 bg-white"
+                        dir="ltr"
+                        role="radiogroup"
+                        [attr.aria-label]="questionText(question)"
+                      >
+                        @for (value of rating1To10Values; track value) {
+                          @let isSelected = isRating1To10Selected(question.anonymousTemplateQuestionId, value);
+                          <button
+                            type="button"
+                            role="radio"
+                            [attr.aria-checked]="isSelected"
+                            class="inline-flex h-11 items-center justify-center border border-slate-100 px-2 text-sm font-bold transition duration-200 hover:bg-cyan-50"
+                            [class.bg-cyan-50]="isSelected"
+                            [class.text-cyan-800]="isSelected"
+                            [class.ring-2]="isSelected"
+                            [class.ring-inset]="isSelected"
+                            [class.ring-cyan-500]="isSelected"
+                            (click)="setRating1To10Answer(question.anonymousTemplateQuestionId, value)"
+                          >
+                            {{ value }}
+                          </button>
+                        }
+                      </div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold leading-5">
+                        <span class="text-slate-500">
+                          {{ 'publicAnonymousTemplates.rating1To10Help' | t }}
+                        </span>
+                        @if (selectedRating1To10(question.anonymousTemplateQuestionId); as selectedRating) {
+                          <span class="font-bold text-cyan-700">
+                            {{ 'publicAnonymousTemplates.selectedRating1To10' | t }}: {{ selectedRating }} / 10
+                          </span>
+                        }
+                      </div>
+                    </div>
+                  }
+
                   @case ('smiles') {
                     <div class="space-y-2 pt-1">
                       <div

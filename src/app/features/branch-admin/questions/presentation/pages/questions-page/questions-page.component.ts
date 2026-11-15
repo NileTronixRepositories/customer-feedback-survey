@@ -93,6 +93,10 @@ const QUESTION_TYPE_OPTIONS: readonly QuestionTypeOption[] = [
     value: QUESTION_ANSWER_TYPE.FreeText,
     labelKey: QUESTION_ANSWER_TYPE_LABEL_KEYS[QUESTION_ANSWER_TYPE.FreeText],
   },
+  {
+    value: QUESTION_ANSWER_TYPE.Rating1To10,
+    labelKey: QUESTION_ANSWER_TYPE_LABEL_KEYS[QUESTION_ANSWER_TYPE.Rating1To10],
+  },
 ];
 
 type QuestionMainField = 'groupId' | 'textEn' | 'textAr' | 'type';
@@ -716,6 +720,9 @@ export class QuestionsPageComponent implements OnInit {
       return;
     }
 
+    if (optionsControl.length > 0) {
+      optionsControl.clear();
+    }
     optionsControl.disable();
   }
 

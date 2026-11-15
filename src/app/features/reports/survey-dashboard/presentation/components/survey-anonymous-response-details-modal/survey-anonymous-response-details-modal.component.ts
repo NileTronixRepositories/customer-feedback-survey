@@ -98,7 +98,13 @@ export class SurveyAnonymousResponseDetailsModalComponent {
   }
 
   questionTypeLabel(answer: AnonymousTemplateResponseAnswer): string {
-    return answer.questionTypeName || '-';
+    if (answer.questionTypeName) {
+      return answer.questionTypeName;
+    }
+    if (this.isRating1To10(answer)) {
+      return this.i18n.translate('questions.typeRating1To10');
+    }
+    return '-';
   }
 
   isSingleChoice(answer: AnonymousTemplateResponseAnswer): boolean {
@@ -107,6 +113,10 @@ export class SurveyAnonymousResponseDetailsModalComponent {
 
   isStarRating(answer: AnonymousTemplateResponseAnswer): boolean {
     return toQuestionAnswerType(answer.questionTypeName || answer.questionType) === QUESTION_ANSWER_TYPE.StarRating;
+  }
+
+  isRating1To10(answer: AnonymousTemplateResponseAnswer): boolean {
+    return toQuestionAnswerType(answer.questionTypeName || answer.questionType) === QUESTION_ANSWER_TYPE.Rating1To10;
   }
 
   isSmiles(answer: AnonymousTemplateResponseAnswer): boolean {
@@ -144,6 +154,11 @@ export class SurveyAnonymousResponseDetailsModalComponent {
     }
     if (answerType === QUESTION_ANSWER_TYPE.StarRating) {
       return answer.starRatingValue === null ? '-' : `${answer.starRatingValue} / 5`;
+    }
+    if (answerType === QUESTION_ANSWER_TYPE.Rating1To10) {
+      return answer.rating1To10Value === null || answer.rating1To10Value === undefined
+        ? '-'
+        : `${answer.rating1To10Value} / 10`;
     }
     if (answerType === QUESTION_ANSWER_TYPE.Smiles) {
       return answer.smileValue === null ? '-' : `${answer.smileValue} / 5`;

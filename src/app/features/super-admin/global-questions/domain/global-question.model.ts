@@ -16,6 +16,7 @@ export const GLOBAL_QUESTION_TYPE = {
   Smiles: 5,
   Image: 6,
   FreeText: 7,
+  Rating1To10: 8,
 } as const;
 
 export type GlobalQuestionType = (typeof GLOBAL_QUESTION_TYPE)[keyof typeof GLOBAL_QUESTION_TYPE];
@@ -53,6 +54,10 @@ export const GLOBAL_QUESTION_TYPE_OPTIONS: readonly GlobalQuestionTypeOption[] =
   {
     value: GLOBAL_QUESTION_TYPE.FreeText,
     labelKey: 'questions.typeFreeText',
+  },
+  {
+    value: GLOBAL_QUESTION_TYPE.Rating1To10,
+    labelKey: 'questions.typeRating1To10',
   },
 ];
 
@@ -144,7 +149,7 @@ export function toGlobalQuestionType(
       return toGlobalQuestionType(numericValue);
     }
 
-    const normalized = value.replace(/[\s_-]/g, '').toLowerCase();
+    const normalized = value.replace(/[\s_\-\u2013\u2014]/g, '').toLowerCase();
     if (normalized === 'singlechoice' || normalized === 'multichoice' || normalized === 'multiplechoice') {
       return GLOBAL_QUESTION_TYPE.SingleChoice;
     }
@@ -167,6 +172,10 @@ export function toGlobalQuestionType(
       return GLOBAL_QUESTION_TYPE.Image;
     }
 
+    if (normalized === 'rating1to10' || normalized === 'rating110') {
+      return GLOBAL_QUESTION_TYPE.Rating1To10;
+    }
+
     return null;
   }
 
@@ -179,7 +188,8 @@ export function toGlobalQuestionType(
     numericValue === GLOBAL_QUESTION_TYPE.Complain ||
     numericValue === GLOBAL_QUESTION_TYPE.Voice ||
     numericValue === GLOBAL_QUESTION_TYPE.Image ||
-    numericValue === GLOBAL_QUESTION_TYPE.FreeText
+    numericValue === GLOBAL_QUESTION_TYPE.FreeText ||
+    numericValue === GLOBAL_QUESTION_TYPE.Rating1To10
   ) {
     return numericValue;
   }

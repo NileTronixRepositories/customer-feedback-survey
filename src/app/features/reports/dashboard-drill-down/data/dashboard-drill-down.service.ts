@@ -310,6 +310,7 @@ export class DashboardDrillDownService {
       : this.readNullableString(item, 'questionTextAr');
 
     const starRatingValue = this.readNullableNumber(item, 'starRatingValue');
+    const rating1To10Value = this.readNullableNumber(item, 'rating1To10Value');
     const smileValue = this.readNullableNumber(item, 'smileValue');
     const selectedOptionValue = this.readNullableNumber(item, 'selectedOptionValue');
     const questionOrder = this.readNullableNumber(item, 'questionOrder') ?? undefined;
@@ -322,6 +323,7 @@ export class DashboardDrillDownService {
       this.readString(item, 'selectedOptionTextEn') ||
       customInputDisplayValue(item) ||
       (starRatingValue !== null ? `${starRatingValue} / 5` : '') ||
+      (rating1To10Value !== null ? `${rating1To10Value} / 10` : '') ||
       (smileValue !== null ? `${smileValue} / 5` : '');
 
     const type =
@@ -349,6 +351,7 @@ export class DashboardDrillDownService {
       type,
       questionType,
       starRatingValue,
+      rating1To10Value,
       smileValue,
       selectedOptionValue,
       questionOrder,

@@ -5,6 +5,7 @@ import {
   QUESTION_ANSWER_TYPE,
   QuestionAnswerOption,
   QuestionAnswerTypeInput,
+  RATING_1_TO_10_VALUES,
   SMILE_LEVELS,
   toQuestionAnswerType,
 } from '../../models/question-answer.model';
@@ -39,12 +40,14 @@ export class QuestionAnswerPreviewComponent {
   readonly starIcon = Star;
   readonly imageIcon = ImageIcon;
   readonly previewItems = [1, 2, 3, 4, 5] as const;
+  readonly rating1To10Slots = RATING_1_TO_10_VALUES;
   readonly smileLevels = SMILE_LEVELS;
 
   readonly answerType = computed(() => toQuestionAnswerType(this.type()));
   readonly isSingleChoice = computed(() => this.answerType() === QUESTION_ANSWER_TYPE.SingleChoice);
   readonly isVoice = computed(() => this.answerType() === QUESTION_ANSWER_TYPE.Voice);
   readonly isStarRating = computed(() => this.answerType() === QUESTION_ANSWER_TYPE.StarRating);
+  readonly isRating1To10 = computed(() => this.answerType() === QUESTION_ANSWER_TYPE.Rating1To10);
   readonly isComplain = computed(() => this.answerType() === QUESTION_ANSWER_TYPE.Complain);
   readonly isFreeText = computed(() => this.answerType() === QUESTION_ANSWER_TYPE.FreeText);
   readonly isSmiles = computed(() => this.answerType() === QUESTION_ANSWER_TYPE.Smiles);

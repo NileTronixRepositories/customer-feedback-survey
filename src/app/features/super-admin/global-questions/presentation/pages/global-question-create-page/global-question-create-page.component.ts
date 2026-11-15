@@ -588,6 +588,9 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
       return;
     }
 
+    if (this.options.length > 0) {
+      this.options.clear();
+    }
     this.options.disable();
   }
 

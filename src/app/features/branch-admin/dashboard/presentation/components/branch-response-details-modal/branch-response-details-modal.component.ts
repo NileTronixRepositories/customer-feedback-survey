@@ -121,6 +121,8 @@ export class BranchResponseDetailsModalComponent {
         return this.i18n.translate('questions.typeSingleChoice');
       case 'StarRating':
         return this.i18n.translate('questions.typeStarRating');
+      case 'Rating1To10':
+        return this.i18n.translate('questions.typeRating1To10');
       case 'Smiles':
         return this.i18n.translate('questions.typeSmiles');
       case 'Complain':
@@ -149,6 +151,10 @@ export class BranchResponseDetailsModalComponent {
 
     if (answer.questionType === 'StarRating') {
       return `${answer.starRatingValue ?? '-'} / 5`;
+    }
+
+    if (answer.questionType === 'Rating1To10') {
+      return `${answer.rating1To10Value ?? '-'} / 10`;
     }
 
     if (answer.questionType === 'Smiles') {
