@@ -318,6 +318,7 @@
                       >
                         {{ questionDisplayText(question) }}
                       </h4>
+              <span class="text-xs text-slate-600">{{ (question.isRequired === false ? 'surveyQuestions.optional' : 'surveyQuestions.required') | t }}</span>
                       @if (hasSecondaryText(question)) {
                         <p
                           class="break-words text-xs text-slate-400 font-medium [overflow-wrap:anywhere]"

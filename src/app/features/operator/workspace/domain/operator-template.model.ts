@@ -73,6 +73,7 @@ export interface OperatorLatestTemplateResponse {
 }
 
 export interface OperatorLatestTemplateScore {
+  isScored?: boolean;
   actualScore: number;
   maxScore: number;
   percentage: number;
@@ -95,6 +96,7 @@ export interface OperatorLatestTemplateAnswer {
 }
 
 export interface OperatorAssignedTemplateQuestion extends ScopeState {
+  isRequired?: boolean;
   templateQuestionId: string;
   questionId: string;
   questionBranchId: string | null;
@@ -125,6 +127,7 @@ export interface OperatorTemplateCustomInputSubmission {
 }
 
 export interface OperatorTemplateResponseResult {
+  isScored?: boolean;
   surveyResponseId: string;
   operatorId: string;
   templateId: string;
@@ -207,6 +210,7 @@ export interface OperatorLatestTemplateResponseApiResponse {
 }
 
 export interface OperatorLatestTemplateScoreApiResponse {
+  isScored?: boolean;
   actualScore?: number | null;
   maxScore?: number | null;
   percentage?: number | null;
@@ -229,6 +233,7 @@ export interface OperatorLatestTemplateAnswerApiResponse {
 }
 
 export interface OperatorAssignedTemplateQuestionApiResponse extends ScopeApiFields {
+  isRequired?: boolean;
   templateQuestionId?: string | number;
   questionId?: string | number;
   questionBranchId?: string | number | null;
@@ -245,6 +250,7 @@ export interface OperatorAssignedTemplateQuestionApiResponse extends ScopeApiFie
 }
 
 export interface OperatorTemplateResponseApiResponse {
+  isScored?: boolean;
   surveyResponseId?: string | number;
   operatorId?: string | number;
   templateId?: string | number;

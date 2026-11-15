@@ -10,7 +10,7 @@ import { DashboardDrillDownService } from '../../reports/dashboard-drill-down/da
 @Component({
   selector: 'app-dashboard-feedback-counts',
   imports: [TranslatePipe],
-  template: `<dl class="flex flex-wrap items-center gap-2">
+  template: `<dl class="flex flex-wrap items-center gap-2" [attr.dir]="i18n.direction()">
     @for (metric of metrics; track metric) {
       <div
         class="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/70 px-2.5 py-1 text-xs text-slate-700 shadow-2xs transition hover:bg-slate-100 hover:border-slate-300"
@@ -48,7 +48,7 @@ export class DashboardFeedbackCountsComponent {
   readonly compact = input(false);
   readonly metrics = ['suggestions', 'comments'] as const;
   private readonly drillDown = inject(DashboardDrillDownService);
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
   open(metric: string, navigation: DashboardDetailsNavigation): void {
     this.drillDown.open({ title: this.i18n.translate(`flags.${metric}`), navigation });
   }

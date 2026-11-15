@@ -306,6 +306,7 @@ export class BranchTemplatesService {
     const questionId = this.readRecordId(response.questionId);
 
     return {
+      isRequired: response.isRequired ?? true,
       ...toEditableScopeState(response),
       templateQuestionId: this.readRecordId(response.templateQuestionId),
       questionId,
@@ -388,6 +389,7 @@ export class BranchTemplatesService {
     const questionId = this.readRecordId(response.questionId);
 
     return {
+      isRequired: response.isSelected ? (response.isRequired ?? true) : null,
       ...toSelectableEditableScopeState(response),
       questionId,
       templateQuestionId: this.readNullableRecordId(response.templateQuestionId),
@@ -424,6 +426,7 @@ export class BranchTemplatesService {
     response: UpdatedBranchTemplateQuestionApiResponse,
   ): UpdatedBranchTemplateQuestion {
     return {
+      isRequired: response.isRequired ?? true,
       ...toScopeState(response),
       templateQuestionId: this.readRecordId(response.templateQuestionId),
       questionId: this.readRecordId(response.questionId),

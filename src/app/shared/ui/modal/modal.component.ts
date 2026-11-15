@@ -10,6 +10,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
+import { I18nService } from '../../../core/services/i18n.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
@@ -24,6 +25,7 @@ export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
   host: { '(document:keydown)': 'onKeydown($event)' },
 })
 export class ModalComponent {
+  readonly i18n = inject(I18nService);
   private readonly document = inject(DOCUMENT);
   private readonly dialog = viewChild<ElementRef<HTMLElement>>('dialog');
   private activeDialog: HTMLElement | null = null;

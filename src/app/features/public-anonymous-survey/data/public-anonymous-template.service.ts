@@ -132,6 +132,7 @@ export class PublicAnonymousTemplateService {
     response: PublicAnonymousTemplateQuestionApiResponse,
   ): PublicAnonymousTemplateQuestion {
     return {
+      isRequired: response.isRequired ?? true,
       ...toScopeState(response),
       anonymousTemplateQuestionId: this.readRecordId(response.anonymousTemplateQuestionId),
       questionId: this.readRecordId(response.questionId),
@@ -209,6 +210,7 @@ export class PublicAnonymousTemplateService {
       actualScore: response.actualScore ?? null,
       maxScore: response.maxScore ?? null,
       scorePercentage: response.scorePercentage ?? null,
+      isScored: response.isScored ?? (response.maxScore ?? 0) > 0,
       visibleQuestionsCount: response.visibleQuestionsCount ?? 0,
       answersCount: response.answersCount ?? 0,
       customInputValuesCount: response.customInputValuesCount ?? 0,

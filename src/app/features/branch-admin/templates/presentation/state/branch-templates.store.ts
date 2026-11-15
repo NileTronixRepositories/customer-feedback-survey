@@ -630,6 +630,7 @@ export class BranchTemplatesStore {
           return {
             ...question,
             isSelected: false,
+            isRequired: null,
             templateQuestionId: null,
             order: null,
           };
@@ -638,6 +639,7 @@ export class BranchTemplatesStore {
         return {
           ...question,
           isSelected: true,
+          isRequired: selectedQuestion.isRequired ?? question.isRequired ?? true,
           templateQuestionId: selectedQuestion.templateQuestionId || question.templateQuestionId,
           order:
             selectedQuestion.order ||

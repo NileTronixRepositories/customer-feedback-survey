@@ -79,6 +79,7 @@ export interface AnonymousTemplateSummary {
 }
 
 export interface AnonymousTemplateQuestion extends ScopeState {
+  isRequired?: boolean;
   anonymousTemplateQuestionId: string;
   questionId: string;
   branchId: string | null;
@@ -115,6 +116,7 @@ export interface AnonymousTemplateQuestionsSelection extends ScopeState {
 }
 
 export interface AnonymousTemplateQuestionSelectionItem extends SelectableEditableScopeState {
+  isRequired?: boolean | null;
   questionId: string;
   anonymousTemplateQuestionId: string | null;
   branchId: string | null;
@@ -136,6 +138,7 @@ export interface AssignAnonymousTemplateQuestionsPayload {
 }
 
 export interface AssignAnonymousTemplateQuestionPayload {
+  isRequired?: boolean | null;
   questionId: string;
   order: number;
 }
@@ -148,6 +151,7 @@ export interface AssignAnonymousTemplateQuestionsResult extends ScopeState {
 }
 
 export interface AnonymousTemplateAssignedQuestion extends ScopeState {
+  isRequired?: boolean;
   anonymousTemplateQuestionId: string;
   questionId: string;
   branchId: string | null;
@@ -502,6 +506,7 @@ export interface AnonymousTemplateCustomInputApiResponse {
 }
 
 export interface AnonymousTemplateQuestionApiResponse extends ScopeApiFields {
+  isRequired?: boolean | null;
   anonymousTemplateQuestionId?: string | number;
   questionId?: string | number;
   branchId?: string | number | null;
@@ -528,6 +533,7 @@ export interface AnonymousTemplateQuestionsSelectionApiResponse extends ScopeApi
 }
 
 export interface AnonymousTemplateQuestionSelectionItemApiResponse extends SelectableEditableScopeApiFields {
+  isRequired?: boolean | null;
   questionId?: string | number;
   anonymousTemplateQuestionId?: string | number | null;
   branchId?: string | number | null;
@@ -552,6 +558,7 @@ export interface AssignAnonymousTemplateQuestionsApiResponse extends ScopeApiFie
 }
 
 export interface AnonymousTemplateAssignedQuestionApiResponse extends ScopeApiFields {
+  isRequired?: boolean | null;
   anonymousTemplateQuestionId?: string | number;
   questionId?: string | number;
   branchId?: string | number | null;

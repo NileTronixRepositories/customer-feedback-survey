@@ -13,35 +13,51 @@ import { ButtonComponent } from '../../../shared/ui/button/button.component';
   selector: 'app-response-flag-card',
   imports: [DatePipe, TranslatePipe, ButtonComponent],
   styleUrl: './feedback.css',
-  template: `<article class="feedback-panel space-y-4">
+  template: `<article class="feedback-panel space-y-4" [attr.dir]="i18n.direction()">
     <h3 class="font-bold">{{ typeKey(flag().type) | t }}</h3>
     <dl class="space-y-3 text-sm">
       <div>
         <dt class="font-semibold">{{ 'flags.brief' | t }}</dt>
-        <dd class="feedback-text">{{ flag().brief || ('flags.noBrief' | t) }}</dd>
+        <dd class="feedback-text" dir="auto">{{ flag().brief || ('flags.noBrief' | t) }}</dd>
       </div>
       <div>
         <dt class="font-semibold">{{ 'flags.answer' | t }}</dt>
-        <dd class="feedback-text">{{ flag().answer || ('flags.unanswered' | t) }}</dd>
+        <dd class="feedback-text" dir="auto">{{ flag().answer || ('flags.unanswered' | t) }}</dd>
       </div>
     </dl>
     <dl class="row g-3 text-xs text-slate-600">
       <div class="col-12 col-md-4">
         <dt>{{ 'flags.createdBy' | t }}</dt>
-        <dd>{{ actor(flag().createdBy) }} · {{ flag().createdOnUtc | date: 'medium' }}</dd>
+        <dd class="flex flex-wrap items-center gap-1.5">
+          <bdi>{{ actor(flag().createdBy) }}</bdi>
+          <span aria-hidden="true">·</span>
+          <span dir="ltr" class="[unicode-bidi:isolate]">{{
+            flag().createdOnUtc | date: 'medium'
+          }}</span>
+        </dd>
       </div>
       @if (flag().briefUpdatedBy) {
         <div class="col-12 col-md-4">
           <dt>{{ 'flags.briefUpdatedBy' | t }}</dt>
-          <dd>
-            {{ actor(flag().briefUpdatedBy) }} · {{ flag().briefUpdatedOnUtc | date: 'medium' }}
+          <dd class="flex flex-wrap items-center gap-1.5">
+            <bdi>{{ actor(flag().briefUpdatedBy) }}</bdi>
+            <span aria-hidden="true">·</span>
+            <span dir="ltr" class="[unicode-bidi:isolate]">{{
+              flag().briefUpdatedOnUtc | date: 'medium'
+            }}</span>
           </dd>
         </div>
       }
       @if (flag().answeredBy) {
         <div class="col-12 col-md-4">
           <dt>{{ 'flags.answeredBy' | t }}</dt>
-          <dd>{{ actor(flag().answeredBy) }} · {{ flag().answeredOnUtc | date: 'medium' }}</dd>
+          <dd class="flex flex-wrap items-center gap-1.5">
+            <bdi>{{ actor(flag().answeredBy) }}</bdi>
+            <span aria-hidden="true">·</span>
+            <span dir="ltr" class="[unicode-bidi:isolate]">{{
+              flag().answeredOnUtc | date: 'medium'
+            }}</span>
+          </dd>
         </div>
       }
     </dl>
@@ -66,7 +82,7 @@ export class ResponseFlagCardComponent {
   readonly canAnswer = input(false);
   readonly edit = output<'brief' | 'answer'>();
   readonly typeKey = flagTypeKey;
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
   actor(value: FlagActor | null): string {
     return (
       (this.i18n.language() === 'ar'

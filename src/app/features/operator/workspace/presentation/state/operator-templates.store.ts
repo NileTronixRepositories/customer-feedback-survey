@@ -342,6 +342,7 @@ export class OperatorTemplatesStore {
         actualScore: response.actualScore,
         maxScore: response.maxScore,
         percentage: response.scorePercentage,
+        isScored: response.isScored ?? response.maxScore > 0,
       },
       customInputs: response.customInputs,
       answers: answers.map((answer) => {

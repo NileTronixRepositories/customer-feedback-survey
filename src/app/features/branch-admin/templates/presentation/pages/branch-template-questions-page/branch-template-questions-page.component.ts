@@ -18,6 +18,7 @@ import {
   GripVertical,
   ListChecks,
   Plus,
+  RotateCcw,
   Save,
   Search,
   Trash2,
@@ -85,7 +86,7 @@ type TemplateBuilderTab = 'questions' | 'preview';
 export class BranchTemplateQuestionsPageComponent implements OnInit {
   readonly templatesStore = inject(BranchTemplatesStore);
   private readonly authStore = inject(AuthStore);
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
   private readonly location = inject(Location);
   private readonly route = inject(ActivatedRoute);
 
@@ -97,6 +98,7 @@ export class BranchTemplateQuestionsPageComponent implements OnInit {
   readonly gripIcon = GripVertical;
   readonly listChecksIcon = ListChecks;
   readonly plusIcon = Plus;
+  readonly resetIcon = RotateCcw;
   readonly saveIcon = Save;
   readonly searchIcon = Search;
   readonly trashIcon = Trash2;
@@ -222,10 +224,17 @@ export class BranchTemplateQuestionsPageComponent implements OnInit {
 
     this.selectedQuestions.update((questions) => [
       ...questions,
-      { ...question, isSelected: true, order: questions.length + 1 },
+      { ...question, isSelected: true, isRequired: true, order: questions.length + 1 },
     ]);
-    // Keep group open so user can easily add multiple questions
-    // this.collapseAvailableGroup(question.groupId);
+  }
+
+  setQuestionRequired(questionId: string, event: Event): void {
+    if (!this.canAssignQuestions() || this.savingTemplateFlow()) return;
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    this.selectedQuestions.update((questions) => questions.map((question) =>
+      question.questionId === questionId ? { ...question, isRequired: target.checked } : question,
+    ));
   }
 
   removeQuestion(questionId: string): void {
@@ -250,7 +259,7 @@ export class BranchTemplateQuestionsPageComponent implements OnInit {
 
     this.selectedQuestions.update((questions) => [
       ...questions,
-      { ...question, isSelected: true, order: questions.length + 1 },
+      { ...question, isSelected: true, isRequired: true, order: questions.length + 1 },
     ]);
   }
 
@@ -462,6 +471,10 @@ export class BranchTemplateQuestionsPageComponent implements OnInit {
   private toQuestionsPayload(): UpdateBranchTemplateQuestionsPayload {
     return {
       questionIds: this.selectedQuestions().map((question) => question.questionId),
+      questionRequirements: this.selectedQuestions().map((question) => ({
+        questionId: question.questionId,
+        isRequired: question.isRequired ?? true,
+      })),
     };
   }
 
@@ -551,7 +564,7 @@ export class BranchTemplateQuestionsPageComponent implements OnInit {
 
   private toSelectedIdsKey(): string {
     return this.selectedQuestions()
-      .map((question) => question.questionId)
+      .map((question) => `${question.questionId}:${question.isRequired ?? true}`)
       .join('|');
   }
 
@@ -562,7 +575,7 @@ export class BranchTemplateQuestionsPageComponent implements OnInit {
         (first, second) =>
           (first.order ?? Number.MAX_SAFE_INTEGER) - (second.order ?? Number.MAX_SAFE_INTEGER),
       )
-      .map((question) => question.questionId)
+      .map((question) => `${question.questionId}:${question.isRequired ?? true}`)
       .join('|');
   }
 

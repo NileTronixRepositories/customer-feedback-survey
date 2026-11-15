@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { I18nService } from '../../../core/services/i18n.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { FLAG_TYPES, flagTypeKey } from '../../../shared/models/response-flag.model';
 
@@ -18,6 +19,7 @@ export interface OperatorFlagDraft {
   template: `
     <section
       class="scroll-mt-16 rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-2xs space-y-4 transition hover:border-teal-200/80"
+      [attr.dir]="i18n.direction()"
       aria-labelledby="operator-flags-heading"
     >
       <!-- Header of Flags Section -->
@@ -202,6 +204,7 @@ export interface OperatorFlagDraft {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OperatorFlagsInputComponent {
+  readonly i18n = inject(I18nService);
   readonly flags = model<readonly OperatorFlagDraft[]>([]);
   readonly types = FLAG_TYPES;
   readonly typeKey = flagTypeKey;

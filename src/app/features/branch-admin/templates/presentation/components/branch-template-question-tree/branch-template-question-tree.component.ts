@@ -18,6 +18,7 @@ import { IconComponent } from '../../../../../../shared/ui/icon/icon.component';
 import { I18nService } from '../../../../../../core/services/i18n.service';
 
 export interface BranchTemplateQuestionTreeItem extends ConditionalQuestionNode {
+  isRequired?: boolean;
   questionId: string;
   textEn: string;
   textAr: string | null;

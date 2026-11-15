@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   computed,
   forwardRef,
   inject,
@@ -29,15 +30,43 @@ import { IconComponent } from '../icon/icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InputComponent implements ControlValueAccessor {
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly label = input.required<string>();
   readonly type = input<'text' | 'email' | 'password'>('text');
+  readonly dir = input<'ltr' | 'rtl' | 'auto' | null>(null);
   readonly size = input<'sm' | 'md'>('md');
   readonly placeholder = input('');
   readonly hint = input('');
   readonly error = input('');
   readonly showPasswordToggle = input(true);
+
+  readonly effectiveDir = computed<'ltr' | 'rtl' | 'auto'>(() => {
+    const explicit = this.dir();
+    if (explicit) {
+      return explicit;
+    }
+    const controlName = (this.el.nativeElement.getAttribute('formControlName') ?? '').toLowerCase();
+    if (
+      controlName.endsWith('en') ||
+      controlName === 'code' ||
+      controlName === 'email' ||
+      controlName === 'username' ||
+      controlName === 'usernameoremail' ||
+      controlName === 'phonenumber' ||
+      controlName === 'phone'
+    ) {
+      return 'ltr';
+    }
+    if (controlName.endsWith('ar')) {
+      return 'rtl';
+    }
+    if (this.type() === 'email') {
+      return 'ltr';
+    }
+    return this.i18n.direction();
+  });
 
   readonly invalid = computed(() => this.error().length > 0);
   readonly isPassword = computed(() => this.type() === 'password');

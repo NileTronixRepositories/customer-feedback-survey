@@ -111,7 +111,7 @@ const SCALE_VALUES = [1, 2, 3, 4, 5] as const;
 })
 export class AnonymousTemplateConditionalLogicComponent {
   readonly anonymousTemplatesStore = inject(AnonymousTemplatesStore);
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
 
   readonly questions = input<readonly AnonymousTemplateQuestionSelectionItem[]>([]);
   readonly candidateQuestions = input<readonly AnonymousTemplateQuestionSelectionItem[]>([]);
@@ -495,8 +495,8 @@ export class AnonymousTemplateConditionalLogicComponent {
 
   treeNodeContainerClass(node: ConditionTreeNodeView): string {
     return node.depth === 0
-      ? 'relative overflow-hidden rounded-lg border border-cyan-200 bg-white p-2.5 pt-3 shadow-sm shadow-cyan-100/60'
-      : 'relative overflow-hidden rounded-lg border border-emerald-200 bg-emerald-50/25 p-2.5 pt-3 shadow-sm shadow-emerald-100/50';
+      ? 'relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3.5 pt-4 shadow-2xs transition hover:border-cyan-200/90'
+      : 'relative overflow-hidden rounded-2xl border border-emerald-200/80 bg-emerald-50/25 p-3.5 pt-4 shadow-2xs';
   }
 
   nodeConditionsCount(node: ConditionTreeNodeView): number {

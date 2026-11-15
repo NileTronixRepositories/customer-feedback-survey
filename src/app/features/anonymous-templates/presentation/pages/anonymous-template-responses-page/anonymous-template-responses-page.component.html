@@ -273,6 +273,15 @@
           />
         </label>
 
+        <label class="filter-label">
+          <span class="filter-label-text">{{ 'surveyQuestions.scoreStatus' | t }}</span>
+          <select class="filter-control filter-select" formControlName="isScored">
+            <option value="">{{ 'surveyQuestions.allResponses' | t }}</option>
+            <option value="true">{{ 'anonymousDashboard.scored' | t }}</option>
+            <option value="false">{{ 'surveyQuestions.notScored' | t }}</option>
+          </select>
+        </label>
+
         <!-- Page Size -->
         <label class="filter-label">
           <span class="filter-label-text">{{ 'globalQuestionGroups.pageSize' | t }}</span>

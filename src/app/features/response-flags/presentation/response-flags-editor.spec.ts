@@ -73,16 +73,14 @@ describe('Feedback editor regressions', () => {
     ];
     const api = {
       list: vi.fn().mockReturnValue(of({ currentPage: 1, pageSize: 10, totalItems: 0, data: [] })),
-      details: vi
-        .fn()
-        .mockReturnValue(
-          of({
-            flagOfficerId: 'officer',
-            nameEn: 'Officer',
-            email: 'officer@example.com',
-            roles: [roles[0]],
-          }),
-        ),
+      details: vi.fn().mockReturnValue(
+        of({
+          flagOfficerId: 'officer',
+          nameEn: 'Officer',
+          email: 'officer@example.com',
+          roles: [roles[0]],
+        }),
+      ),
       roles: vi.fn().mockReturnValue(of(roles)),
       assignRoles: vi.fn().mockReturnValue(of(roles)),
     };

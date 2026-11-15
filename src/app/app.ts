@@ -9,8 +9,12 @@ import { I18nService } from './core/services/i18n.service';
   imports: [RouterOutlet, ToastContainerComponent, ConfirmDialogComponent],
   templateUrl: './app.html',
   styleUrl: './app.css',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.dir]': 'i18n.direction()',
+    '[attr.lang]': 'i18n.language()',
+  },
 })
 export class App {
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
 }

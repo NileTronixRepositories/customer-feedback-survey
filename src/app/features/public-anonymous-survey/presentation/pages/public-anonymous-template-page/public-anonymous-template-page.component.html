@@ -124,6 +124,9 @@
                     class="min-w-0 flex-1 break-words text-sm font-extrabold leading-6 text-slate-950 sm:text-base sm:leading-7"
                   >
                     {{ questionText(question) }}
+                    @if (question.isRequired !== false) {
+                      <span class="text-danger" [attr.aria-label]="'surveyQuestions.required' | t">*</span>
+                    }
                   </h2>
                   <span
                     class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--theme-color-accent-subtle)] text-sm font-extrabold text-[var(--theme-color-accent)] ring-1 ring-[var(--theme-color-accent-soft)]/60"

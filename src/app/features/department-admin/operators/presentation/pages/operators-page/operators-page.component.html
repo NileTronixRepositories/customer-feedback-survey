@@ -1,4 +1,4 @@
-<div class="w-full space-y-4 sm:space-y-5 animate-enter">
+<div class="w-full space-y-4 sm:space-y-5 animate-enter" [attr.dir]="i18n.direction()">
   <!-- 1. EXECUTIVE HERO HEADER -->
   <section class="executive-hero-card rounded-3xl border border-slate-200/90 bg-white p-4.5 sm:p-6 shadow-xs relative overflow-hidden">
     <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between relative z-10">
@@ -153,7 +153,8 @@
                 <input
                   type="text"
                   formControlName="searchText"
-                  class="h-full w-full bg-transparent border-0 p-0 text-xs font-bold text-slate-800 placeholder:text-slate-400 outline-none focus:outline-none focus:ring-0 leading-normal"
+                  [attr.dir]="i18n.direction()"
+                  class="h-full w-full bg-transparent border-0 p-0 text-xs font-bold text-slate-800 placeholder:text-slate-400 outline-none focus:outline-none focus:ring-0 leading-normal text-start"
                   [placeholder]="'operators.searchPlaceholder' | t"
                 />
                 @if (searchForm.controls.searchText.value) {
@@ -179,6 +180,7 @@
                 <div class="relative flex items-center">
                   <select
                     formControlName="departmentId"
+                    [attr.dir]="i18n.direction()"
                     class="form-select-executive"
                     [disabled]="!isSuperAdmin()"
                   >
@@ -207,7 +209,7 @@
                 {{ 'questionGroups.pageSize' | t }}
               </label>
               <div class="relative flex items-center">
-                <select formControlName="pageSize" class="form-select-executive">
+                <select formControlName="pageSize" [attr.dir]="i18n.direction()" class="form-select-executive">
                   <option value="10">10</option>
                   <option value="25">25</option>
                   <option value="50">50</option>
@@ -233,7 +235,13 @@
                   (click)="clearOperatorSearch()"
                   [title]="'branches.clearSearch' | t"
                 >
-                  <i class="fa-solid fa-arrow-rotate-left text-xs text-slate-500"></i>
+                  <i
+                    [class]="
+                      i18n.isRtl()
+                        ? 'fa-solid fa-arrow-rotate-right text-xs text-slate-500'
+                        : 'fa-solid fa-arrow-rotate-left text-xs text-slate-500'
+                    "
+                  ></i>
                   <span>{{ 'branches.clearSearch' | t }}</span>
                 </button>
                 <button
@@ -365,7 +373,7 @@
 
                   <!-- Username -->
                   <td class="px-3.5 py-3.5">
-                    <span class="inline-flex items-center gap-1 rounded-lg bg-slate-100/90 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-700 border border-slate-200/60">
+                    <span dir="ltr" class="inline-flex items-center gap-1 rounded-lg bg-slate-100/90 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-700 border border-slate-200/60">
                       <i class="fa-solid fa-at text-[10px] text-slate-400"></i>
                       <span>{{ operator.userName }}</span>
                     </span>
@@ -425,7 +433,7 @@
                         class="flex items-center gap-1.5 text-[11px] font-bold text-slate-600 hover:text-[var(--theme-color-primary,#148496)] transition"
                       >
                         <i class="fa-solid fa-envelope text-[11px] text-slate-400 shrink-0"></i>
-                        <span class="truncate max-w-[170px]">{{ operator.email }}</span>
+                        <span dir="ltr" class="truncate max-w-[170px]">{{ operator.email }}</span>
                       </a>
                       @if (operator.phoneNumber) {
                         <a
@@ -433,7 +441,7 @@
                           class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-slate-800 transition"
                         >
                           <i class="fa-solid fa-phone text-[11px] text-slate-400 shrink-0"></i>
-                          <span>{{ operator.phoneNumber }}</span>
+                          <span dir="ltr">{{ operator.phoneNumber }}</span>
                         </a>
                       }
                     </div>
@@ -443,11 +451,11 @@
                   <td class="px-3.5 py-3.5">
                     <span class="inline-flex items-center gap-1.5 font-bold text-slate-700">
                       <i class="fa-solid fa-building text-xs text-teal-600/70 shrink-0"></i>
-                      <span class="truncate">{{ operator.departmentNameEn || '-' }}</span>
+                      <span class="truncate"><bdi>{{ operator.departmentNameEn || '-' }}</bdi></span>
                     </span>
                     @if (operator.departmentNameAr) {
                       <span class="block text-[10px] text-slate-400 ps-4.5 truncate">
-                        {{ operator.departmentNameAr }}
+                        <bdi>{{ operator.departmentNameAr }}</bdi>
                       </span>
                     }
                   </td>
@@ -456,7 +464,7 @@
                   <td class="px-3.5 py-3.5 text-slate-600">
                     <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
                       <i class="fa-solid fa-user-pen text-[10px] text-slate-400 shrink-0"></i>
-                      <span class="truncate">{{ createdByName(operator) }}</span>
+                      <span class="truncate"><bdi>{{ createdByName(operator) }}</bdi></span>
                     </span>
                   </td>
 
@@ -464,7 +472,7 @@
                   <td class="px-3.5 py-3.5 text-slate-700 whitespace-nowrap text-[11px] font-medium">
                     <span class="inline-flex items-center gap-1.5">
                       <i class="fa-solid fa-calendar-days text-[10px] text-slate-400 shrink-0"></i>
-                      <span>{{ operator.createdOnUtc ? (operator.createdOnUtc | date: 'mediumDate') : '-' }}</span>
+                      <span dir="ltr" class="[unicode-bidi:isolate]">{{ operator.createdOnUtc ? (operator.createdOnUtc | date: 'mediumDate') : '-' }}</span>
                     </span>
                   </td>
 
@@ -598,7 +606,7 @@
                     </p>
                   }
                   <div class="flex items-center gap-1.5 mt-0.5">
-                    <span class="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-600">
+                    <span dir="ltr" class="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-600">
                       @{{ operator.userName }}
                     </span>
                     <span class="text-[10px] text-slate-400">·</span>
@@ -660,25 +668,25 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1 border-t border-slate-100">
               <div class="flex items-center gap-2 text-slate-700">
                 <i class="fa-solid fa-building text-teal-600/70 text-xs w-4 text-center shrink-0"></i>
-                <span class="font-bold truncate">{{ operator.departmentNameEn || '-' }}</span>
+                <span class="font-bold truncate"><bdi>{{ operator.departmentNameEn || '-' }}</bdi></span>
               </div>
               <div class="flex items-center gap-2 text-slate-600">
                 <i class="fa-solid fa-envelope text-slate-400 text-xs w-4 text-center shrink-0"></i>
-                <a [href]="'mailto:' + operator.email" class="font-medium text-slate-600 hover:text-teal-600 truncate">{{ operator.email }}</a>
+                <a [href]="'mailto:' + operator.email" dir="ltr" class="font-medium text-slate-600 hover:text-teal-600 truncate">{{ operator.email }}</a>
               </div>
               @if (operator.phoneNumber) {
                 <div class="flex items-center gap-2 text-slate-600">
                   <i class="fa-solid fa-phone text-slate-400 text-xs w-4 text-center shrink-0"></i>
-                  <a [href]="'tel:' + operator.phoneNumber" class="font-medium text-slate-600">{{ operator.phoneNumber }}</a>
+                  <a [href]="'tel:' + operator.phoneNumber" dir="ltr" class="font-medium text-slate-600">{{ operator.phoneNumber }}</a>
                 </div>
               }
               <div class="flex items-center gap-2 text-slate-500 text-[11px]">
                 <i class="fa-solid fa-user-pen text-slate-400 text-xs w-4 text-center shrink-0"></i>
-                <span class="truncate">{{ createdByName(operator) }}</span>
+                <span class="truncate"><bdi>{{ createdByName(operator) }}</bdi></span>
               </div>
               <div class="flex items-center gap-2 text-slate-500 text-[11px]">
                 <i class="fa-solid fa-calendar-days text-slate-400 text-xs w-4 text-center shrink-0"></i>
-                <span>{{ operator.createdOnUtc ? (operator.createdOnUtc | date: 'mediumDate') : '-' }}</span>
+                <span dir="ltr" class="[unicode-bidi:isolate]">{{ operator.createdOnUtc ? (operator.createdOnUtc | date: 'mediumDate') : '-' }}</span>
               </div>
             </div>
 
@@ -1330,6 +1338,7 @@
                         <app-icon
                           [icon]="group.expanded ? chevronDownIcon : chevronRightIcon"
                           [size]="14"
+                          [flipRtl]="!group.expanded"
                         />
                       </span>
                       <span class="min-w-0">

@@ -631,6 +631,7 @@ export class BranchTemplateDetailsPageComponent implements OnInit {
       )
       .map((question) => ({
         templateQuestionId: question.templateQuestionId,
+        isRequired: question.isRequired ?? true,
         questionId: question.questionId,
         textEn: question.textEn,
         textAr: question.textAr,

@@ -76,6 +76,7 @@ import {
 import { OperatorTemplatesStore } from '../../state/operator-templates.store';
 
 interface OperatorQuestionView {
+  isRequired: boolean;
   id: string;
   questionId: string;
   questionBranchId: string | null;
@@ -234,7 +235,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
   readonly customInputDisplayValue = customInputDisplayValue;
 
   readonly operatorTemplatesStore = inject(OperatorTemplatesStore);
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
   private audioContext: AudioContext | null = null;
   private audioSource: MediaStreamAudioSourceNode | null = null;
   private audioProcessor: ScriptProcessorNode | null = null;
@@ -353,7 +354,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
       .filter((question): question is OperatorQuestionView => question !== undefined);
   });
   readonly answeredQuestionsCount = computed(() => {
-    return this.visibleQuestions().filter((question) => this.isQuestionValid(question)).length;
+    return this.visibleQuestions().filter((question) => this.hasQuestionAnswer(question)).length;
   });
   readonly allCustomInputsValid = computed(() => {
     const template = this.activeTemplate();
@@ -365,7 +366,6 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
   readonly allQuestionsValid = computed(() => {
     return (
       this.activeTemplate() !== null &&
-      this.visibleQuestions().length > 0 &&
       this.visibleQuestions().every((question) => this.isQuestionValid(question)) &&
       this.allCustomInputsValid()
     );
@@ -1181,6 +1181,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
       scopeName: question.scopeName,
       isGlobal: question.isGlobal,
       answerType: toQuestionAnswerType(question.type),
+      isRequired: question.isRequired ?? true,
       options: question.options,
       groupId: question.groupId,
       groupBranchId: question.groupBranchId,
@@ -1630,7 +1631,18 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
     return '';
   }
 
+  private hasQuestionAnswer(question: OperatorQuestionView): boolean {
+    const draft = this.answerDraft(question);
+    if (this.isSingleChoice(question)) return draft.selectedQuestionOptionId.length > 0;
+    if (this.isVoice(question)) return draft.voiceFile !== null;
+    if (this.isImage(question)) return draft.imageFile !== null;
+    if (this.isStarRating(question)) return draft.starRatingValue !== null;
+    if (this.isSmiles(question)) return draft.smileValue !== null;
+    return draft.textAnswer.trim().length > 0;
+  }
+
   private questionError(question: OperatorQuestionView): string {
+    if (!question.isRequired && !this.hasQuestionAnswer(question)) return '';
     const draft = this.answerDraft(question);
 
     if (this.isSingleChoice(question)) {
@@ -1702,7 +1714,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
     const submissions: OperatorTemplateAnswerSubmission[] = [];
 
     for (const question of this.visibleQuestions()) {
-      if (submittedQuestionIds.has(question.questionId)) {
+      if (!this.hasQuestionAnswer(question) || submittedQuestionIds.has(question.questionId)) {
         continue;
       }
       submittedQuestionIds.add(question.questionId);

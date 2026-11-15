@@ -1,11 +1,12 @@
-<label class="block">
+<label class="block" [attr.dir]="i18n.direction()">
   <span [class]="labelClasses()">{{ label() }}</span>
-  <div class="relative">
+  <div class="relative" [attr.dir]="effectiveDir()">
     <input
       [class]="inputClasses()"
       [class.border-slate-200]="!invalid()"
       [style.border-color]="invalid() ? 'var(--theme-color-danger)' : null"
       [type]="inputType()"
+      [attr.dir]="effectiveDir()"
       [placeholder]="placeholder()"
       [disabled]="disabled()"
       [value]="value()"

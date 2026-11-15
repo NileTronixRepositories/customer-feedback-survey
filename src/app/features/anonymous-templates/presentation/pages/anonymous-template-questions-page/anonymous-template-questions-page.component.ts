@@ -17,6 +17,7 @@ import {
   GripVertical,
   ListChecks,
   Plus,
+  RotateCcw,
   Save,
   Search,
   Trash2,
@@ -79,6 +80,7 @@ export class AnonymousTemplateQuestionsPageComponent implements OnInit {
   readonly gripIcon = GripVertical;
   readonly listChecksIcon = ListChecks;
   readonly plusIcon = Plus;
+  readonly resetIcon = RotateCcw;
   readonly saveIcon = Save;
   readonly searchIcon = Search;
   readonly trashIcon = Trash2;
@@ -149,10 +151,14 @@ export class AnonymousTemplateQuestionsPageComponent implements OnInit {
       this.anonymousTemplatesStore.managingQuestionConditions(),
   );
   readonly canAssignQuestions = computed(() =>
-    this.authStore.canManageAnonymousTemplates('AssignQuestions'),
+    this.authStore.canManageAnonymousTemplates('AssignQuestions') &&
+    this.anonymousTemplatesStore.selectedTemplate() !== null &&
+    !this.anonymousTemplatesStore.selectedTemplate()?.isManagedGlobalCopy,
   );
   readonly canManageQuestionConditions = computed(() =>
-    this.authStore.canManageAnonymousTemplates('ManageQuestionConditions'),
+    this.authStore.canManageAnonymousTemplates('ManageQuestionConditions') &&
+    this.anonymousTemplatesStore.selectedTemplate() !== null &&
+    !this.anonymousTemplatesStore.selectedTemplate()?.isManagedGlobalCopy,
   );
   readonly canSave = computed(
     () =>
@@ -279,6 +285,7 @@ export class AnonymousTemplateQuestionsPageComponent implements OnInit {
       {
         ...question,
         isSelected: true,
+        isRequired: true,
         selectedOrder: questions.length + 1,
       },
     ]);
@@ -286,6 +293,15 @@ export class AnonymousTemplateQuestionsPageComponent implements OnInit {
 
   addRelatedQuestion(question: AnonymousTemplateQuestionSelectionItem): void {
     this.addQuestion(question);
+  }
+
+  setQuestionRequired(questionId: string, event: Event): void {
+    if (!this.canAssignQuestions() || this.savingTemplateFlow()) return;
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    this.selectedQuestions.update((questions) => questions.map((question) =>
+      question.questionId === questionId ? { ...question, isRequired: target.checked } : question,
+    ));
   }
 
   removeQuestion(questionId: string): void {
@@ -390,6 +406,7 @@ export class AnonymousTemplateQuestionsPageComponent implements OnInit {
     const questionsPayload = {
       questions: this.selectedQuestions().map((question, index) => ({
         questionId: question.questionId,
+        isRequired: question.isRequired ?? true,
         order: index + 1,
       })),
     };
@@ -495,7 +512,7 @@ export class AnonymousTemplateQuestionsPageComponent implements OnInit {
 
   private toSelectedIdsKey(): string {
     return this.selectedQuestions()
-      .map((question) => question.questionId)
+      .map((question) => `${question.questionId}:${question.isRequired ?? true}`)
       .join('|');
   }
 
@@ -503,7 +520,7 @@ export class AnonymousTemplateQuestionsPageComponent implements OnInit {
     return this.toSelectedQuestions(
       this.anonymousTemplatesStore.questionsSelection()?.questions ?? [],
     )
-      .map((question) => question.questionId)
+      .map((question) => `${question.questionId}:${question.isRequired ?? true}`)
       .join('|');
   }
 

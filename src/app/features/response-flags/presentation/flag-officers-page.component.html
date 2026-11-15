@@ -1,4 +1,4 @@
-<div class="space-y-4 sm:space-y-5 animate-enter">
+<div class="space-y-4 sm:space-y-5 animate-enter" [attr.dir]="i18n.direction()">
   <!-- 1. EXECUTIVE HERO HEADER -->
   <section
     class="executive-hero-card rounded-3xl border border-slate-200/90 bg-white p-4.5 sm:p-6 shadow-xs relative overflow-hidden"
@@ -180,7 +180,8 @@
             <input
               type="text"
               formControlName="searchText"
-              class="h-full w-full bg-transparent border-0 p-0 text-xs font-bold text-slate-800 placeholder:text-slate-400 outline-none focus:outline-none focus:ring-0 leading-normal"
+              [attr.dir]="i18n.direction()"
+              class="h-full w-full bg-transparent border-0 p-0 text-xs font-bold text-slate-800 placeholder:text-slate-400 outline-none focus:outline-none focus:ring-0 leading-normal text-start"
               [placeholder]="'flags.search' | t"
             />
             @if (filters.controls.searchText.value) {
@@ -206,7 +207,11 @@
               {{ 'flags.department' | t }}
             </label>
             <div class="relative flex items-center">
-              <select formControlName="departmentId" class="form-select-executive">
+              <select
+                formControlName="departmentId"
+                [attr.dir]="i18n.direction()"
+                class="form-select-executive"
+              >
                 <option value="">{{ 'flags.allDepartments' | t }}</option>
                 @for (department of departments(); track department.id) {
                   <option [value]="department.id">
@@ -236,7 +241,11 @@
             {{ 'flags.sort' | t }}
           </label>
           <div class="relative flex items-center">
-            <select formControlName="orderSort" class="form-select-executive">
+            <select
+              formControlName="orderSort"
+              [attr.dir]="i18n.direction()"
+              class="form-select-executive"
+            >
               <option value="Newest">{{ 'flags.newest' | t }}</option>
               <option value="Oldest">{{ 'flags.oldest' | t }}</option>
             </select>
@@ -265,7 +274,13 @@
               (click)="clear()"
               [title]="'flags.clear' | t"
             >
-              <i class="fa-solid fa-arrow-rotate-left text-xs text-slate-500"></i>
+              <i
+                [class]="
+                  i18n.isRtl()
+                    ? 'fa-solid fa-arrow-rotate-right text-xs text-slate-500'
+                    : 'fa-solid fa-arrow-rotate-left text-xs text-slate-500'
+                "
+              ></i>
               <span>{{ 'flags.clear' | t }}</span>
             </button>
             <button
@@ -381,9 +396,12 @@
                       </div>
                       <div class="min-w-0">
                         <span class="block font-black text-slate-900 truncate">
-                          {{ localized(officer.nameEn, officer.nameAr) }}
+                          <bdi>{{ localized(officer.nameEn, officer.nameAr) }}</bdi>
                         </span>
-                        <span class="block text-[10px] font-semibold text-slate-400 mt-0.5">
+                        <span
+                          dir="ltr"
+                          class="block text-[10px] font-semibold text-slate-400 mt-0.5 [unicode-bidi:isolate]"
+                        >
                           {{ officer.createdOnUtc | date: 'mediumDate' }}
                         </span>
                       </div>
@@ -393,6 +411,7 @@
                   <!-- Username -->
                   <td class="px-4 py-3.5">
                     <span
+                      dir="ltr"
                       class="inline-flex items-center gap-1 rounded-lg bg-slate-100/90 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-700 border border-slate-200/60"
                     >
                       <i class="fa-solid fa-at text-[10px] text-slate-400"></i>
@@ -404,9 +423,9 @@
                   <td class="px-4 py-3.5">
                     <span class="inline-flex items-center gap-1.5 font-bold text-slate-700">
                       <i class="fa-solid fa-building text-xs text-teal-600/70 shrink-0"></i>
-                      <span class="truncate">{{
+                      <span class="truncate"><bdi>{{
                         localized(officer.departmentNameEn, officer.departmentNameAr)
-                      }}</span>
+                      }}</bdi></span>
                     </span>
                   </td>
 
@@ -418,7 +437,7 @@
                         class="flex items-center gap-1.5 text-[11px] font-bold text-slate-600 hover:text-[var(--theme-color-primary,#148496)] transition"
                       >
                         <i class="fa-solid fa-envelope text-[11px] text-slate-400 shrink-0"></i>
-                        <span class="truncate max-w-[180px]">{{ officer.email }}</span>
+                        <span dir="ltr" class="truncate max-w-[180px]">{{ officer.email }}</span>
                       </a>
                       @if (officer.phoneNumber) {
                         <a
@@ -426,7 +445,7 @@
                           class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-slate-800 transition"
                         >
                           <i class="fa-solid fa-phone text-[11px] text-slate-400 shrink-0"></i>
-                          <span>{{ officer.phoneNumber }}</span>
+                          <span dir="ltr">{{ officer.phoneNumber }}</span>
                         </a>
                       }
                     </div>
@@ -562,7 +581,13 @@
                             class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-50 cursor-pointer"
                             (click)="clear()"
                           >
-                            <i class="fa-solid fa-arrow-rotate-left text-xs"></i>
+                            <i
+                              [class]="
+                                i18n.isRtl()
+                                  ? 'fa-solid fa-arrow-rotate-right text-xs'
+                                  : 'fa-solid fa-arrow-rotate-left text-xs'
+                              "
+                            ></i>
                             <span>{{ 'flags.clear' | t }}</span>
                           </button>
                         } @else if (can('Create')) {
@@ -606,16 +631,17 @@
                 </div>
                 <div class="min-w-0">
                   <h3 class="font-black text-sm text-slate-900 truncate">
-                    {{ localized(officer.nameEn, officer.nameAr) }}
+                    <bdi>{{ localized(officer.nameEn, officer.nameAr) }}</bdi>
                   </h3>
                   <div class="flex items-center gap-1.5 mt-0.5">
                     <span
+                      dir="ltr"
                       class="inline-flex items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-600"
                     >
                       @{{ officer.userName }}
                     </span>
                     <span class="text-[10px] text-slate-400">·</span>
-                    <span class="text-[10px] text-slate-400">{{
+                    <span dir="ltr" class="text-[10px] text-slate-400 [unicode-bidi:isolate]">{{
                       officer.createdOnUtc | date: 'shortDate'
                     }}</span>
                   </div>
@@ -648,14 +674,15 @@
                 <i
                   class="fa-solid fa-building text-teal-600/70 text-xs w-4 text-center shrink-0"
                 ></i>
-                <span class="font-bold truncate">{{
+                <span class="font-bold truncate"><bdi>{{
                   localized(officer.departmentNameEn, officer.departmentNameAr)
-                }}</span>
+                }}</bdi></span>
               </div>
               <div class="flex items-center gap-2 text-slate-600">
                 <i class="fa-solid fa-envelope text-slate-400 text-xs w-4 text-center shrink-0"></i>
                 <a
                   [href]="'mailto:' + officer.email"
+                  dir="ltr"
                   class="font-medium text-slate-600 hover:text-teal-600 truncate"
                   >{{ officer.email }}</a
                 >
@@ -663,9 +690,12 @@
               @if (officer.phoneNumber) {
                 <div class="flex items-center gap-2 text-slate-600">
                   <i class="fa-solid fa-phone text-slate-400 text-xs w-4 text-center shrink-0"></i>
-                  <a [href]="'tel:' + officer.phoneNumber" class="font-medium text-slate-600">{{
-                    officer.phoneNumber
-                  }}</a>
+                  <a
+                    [href]="'tel:' + officer.phoneNumber"
+                    dir="ltr"
+                    class="font-medium text-slate-600"
+                    >{{ officer.phoneNumber }}</a
+                  >
                 </div>
               }
             </div>
@@ -781,7 +811,13 @@
                   class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-50 cursor-pointer"
                   (click)="clear()"
                 >
-                  <i class="fa-solid fa-arrow-rotate-left text-xs"></i>
+                  <i
+                    [class]="
+                      i18n.isRtl()
+                        ? 'fa-solid fa-arrow-rotate-right text-xs'
+                        : 'fa-solid fa-arrow-rotate-left text-xs'
+                    "
+                  ></i>
                   <span>{{ 'flags.clear' | t }}</span>
                 </button>
               } @else if (can('Create')) {
@@ -846,7 +882,11 @@
   @if (!detailLoading() && (selected() || mode() === 'create')) {
     <!-- ROLES PERMISSIONS MODAL -->
     @if (mode() === 'roles') {
-      <form class="space-y-3.5" (submit)="$event.preventDefault(); saveRoles()">
+      <form
+        class="space-y-3.5"
+        [attr.dir]="i18n.direction()"
+        (submit)="$event.preventDefault(); saveRoles()"
+      >
         <div class="space-y-2.5">
           @for (role of roleOptions(); track role.roleId) {
             <label
@@ -905,7 +945,7 @@
     } @else if (mode() === 'view') {
       <!-- VIEW DETAILS MODAL -->
       @if (selected(); as officer) {
-        <div class="space-y-3.5 text-xs">
+        <div class="space-y-3.5 text-xs" [attr.dir]="i18n.direction()">
           <!-- Header Identity Banner -->
           <div
             class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-gradient-to-r from-teal-50/70 via-cyan-50/40 to-slate-50 border border-teal-100"
@@ -918,7 +958,7 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
                 <h3 class="font-black text-sm text-slate-900 truncate">
-                  {{ localized(officer.nameEn, officer.nameAr) }}
+                  <bdi>{{ localized(officer.nameEn, officer.nameAr) }}</bdi>
                 </h3>
                 <span
                   class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black"
@@ -939,7 +979,10 @@
                   {{ (officer.isActive ? 'flags.active' : 'flags.inactive') | t }}
                 </span>
               </div>
-              <span class="block font-mono text-[11px] font-bold text-slate-500 mt-0.5">
+              <span
+                dir="ltr"
+                class="block font-mono text-[11px] font-bold text-slate-500 mt-0.5 w-fit"
+              >
                 @{{ officer.userName }}
               </span>
             </div>
@@ -952,9 +995,9 @@
                 <i class="fa-solid fa-building text-[10px] me-1"></i>
                 {{ 'flags.department' | t }}
               </span>
-              <span class="font-black text-slate-800">{{
+              <span class="font-black text-slate-800"><bdi>{{
                 localized(officer.departmentNameEn, officer.departmentNameAr)
-              }}</span>
+              }}</bdi></span>
             </div>
 
             <div class="rounded-xl border border-slate-200/70 bg-slate-50/80 p-3.5">
@@ -962,7 +1005,9 @@
                 <i class="fa-solid fa-envelope text-[10px] me-1"></i>
                 {{ 'flags.email' | t }}
               </span>
-              <span class="font-bold text-slate-800 truncate block">{{ officer.email }}</span>
+              <span dir="ltr" class="font-bold text-slate-800 truncate block text-start">{{
+                officer.email
+              }}</span>
             </div>
 
             <div class="rounded-xl border border-slate-200/70 bg-slate-50/80 p-3.5">
@@ -970,7 +1015,9 @@
                 <i class="fa-solid fa-phone text-[10px] me-1"></i>
                 {{ 'flags.phone' | t }}
               </span>
-              <span class="font-bold text-slate-800">{{ officer.phoneNumber || '—' }}</span>
+              <span dir="ltr" class="font-bold text-slate-800 block w-fit">{{
+                officer.phoneNumber || '—'
+              }}</span>
             </div>
 
             <div class="rounded-xl border border-slate-200/70 bg-slate-50/80 p-3.5">
@@ -978,7 +1025,7 @@
                 <i class="fa-solid fa-calendar-days text-[10px] me-1"></i>
                 {{ 'flags.createdOn' | t }}
               </span>
-              <span class="font-bold text-slate-700">{{
+              <span dir="ltr" class="font-bold text-slate-700 block w-fit">{{
                 officer.createdOnUtc | date: 'medium'
               }}</span>
             </div>
@@ -1020,7 +1067,12 @@
       }
     } @else {
       <!-- CREATE / EDIT PROFILE FORM MODAL -->
-      <form class="space-y-3.5" [formGroup]="form" (ngSubmit)="saveProfile()">
+      <form
+        class="space-y-3.5"
+        [attr.dir]="i18n.direction()"
+        [formGroup]="form"
+        (ngSubmit)="saveProfile()"
+      >
         <!-- Department (if SuperAdmin and create mode) -->
         @if (mode() === 'create' && auth.userType() === 'SuperAdmin') {
           <div class="space-y-1.5">
@@ -1034,6 +1086,7 @@
             <div class="relative flex items-center">
               <select
                 formControlName="departmentId"
+                [attr.dir]="i18n.direction()"
                 class="form-select-executive"
                 [attr.aria-invalid]="fieldError('departmentId')"
               >
@@ -1072,6 +1125,7 @@
               <input
                 type="text"
                 formControlName="userName"
+                dir="ltr"
                 maxlength="100"
                 autocomplete="off"
                 placeholder="e.g. officer.john"
@@ -1095,7 +1149,7 @@
                 <span>{{ 'flags.password' | t }}</span>
                 <span class="text-rose-500">*</span>
               </label>
-              <div class="relative flex items-center">
+              <div class="relative flex items-center" [attr.dir]="i18n.direction()">
                 <input
                   [type]="showPassword() ? 'text' : 'password'"
                   formControlName="password"
@@ -1141,6 +1195,7 @@
             <input
               type="text"
               formControlName="nameEn"
+              dir="ltr"
               maxlength="200"
               placeholder="e.g. John Doe"
               class="form-input-executive"
@@ -1165,6 +1220,7 @@
             <input
               type="text"
               formControlName="nameAr"
+              dir="rtl"
               maxlength="200"
               placeholder="مثال: جون دو"
               class="form-input-executive"
@@ -1186,6 +1242,7 @@
             <input
               type="email"
               formControlName="email"
+              dir="ltr"
               maxlength="200"
               placeholder="officer@company.com"
               class="form-input-executive"
@@ -1210,6 +1267,7 @@
             <input
               type="tel"
               formControlName="phoneNumber"
+              dir="ltr"
               maxlength="30"
               placeholder="+966 50 123 4567"
               class="form-input-executive"
@@ -1249,7 +1307,7 @@
 <app-reset-password-modal
   [open]="resetTarget() !== null"
   [loading]="saving()"
-  [selectedUserLabel]="resetTarget()?.nameEn || ''"
+  [selectedUserLabel]="resetTarget() ? localized(resetTarget()!.nameEn, resetTarget()!.nameAr) : ''"
   (closed)="resetTarget.set(null)"
   (confirmed)="resetPassword($event)"
 />

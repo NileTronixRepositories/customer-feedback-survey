@@ -32,6 +32,7 @@
               <h3 class="break-words text-xs font-bold text-slate-900">
                 {{ questionText(node.question) }}
               </h3>
+              <span class="text-xs text-slate-600">{{ (node.question.isRequired === false ? 'surveyQuestions.optional' : 'surveyQuestions.required') | t }}</span>
               <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
                 {{ answerTypeLabel(node.question) }}
               </span>

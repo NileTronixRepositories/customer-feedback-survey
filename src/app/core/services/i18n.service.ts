@@ -8,6 +8,11 @@ const LANGUAGE_KEY = 'cfs_language';
 
 const TRANSLATIONS: Record<Language, Record<string, string>> = {
   en: {
+    'surveyQuestions.required': 'Required',
+    'surveyQuestions.optional': 'Optional',
+    'surveyQuestions.notScored': 'Not Scored',
+    'surveyQuestions.scoreStatus': 'Score status',
+    'surveyQuestions.allResponses': 'All responses',
     "flags.officers": "Flag Officers",
     "flags.officer": "Flag Officer",
     "flags.officersHint": "Manage accounts and follow-up capabilities.",
@@ -282,7 +287,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'publicAnonymousTemplates.questionRequiredError':
       'Answer this visible question before submitting.',
     'publicAnonymousTemplates.validationError':
-      'Complete required respondent details and all visible questions before submitting.',
+      'Complete required details and visible required questions, and check your answers before submitting.',
     'publicAnonymousTemplates.submitNote': 'Review your answers, then submit your feedback.',
     'publicAnonymousTemplates.submitAction': 'Submit response',
     'publicAnonymousTemplates.submitting': 'Submitting...',
@@ -1151,7 +1156,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
       'This template has not started yet. The templates list was refreshed.',
     'operatorTemplates.templateExpired':
       'This template has expired. The templates list was refreshed.',
-    'operatorTemplates.visibleQuestionsRequired': 'Answer all visible questions before submitting.',
+    'operatorTemplates.visibleQuestionsRequired': 'Answer all visible required questions before submitting.',
     'operatorTemplates.hiddenQuestionAnswerNotAllowed':
       'A hidden question answer cannot be submitted.',
     'operatorTemplates.responseSubmittedTitle': 'Response submitted',
@@ -3087,6 +3092,11 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'anonymousTemplates.noFilteredResponses': 'No responses match the selected filters.',
   },
   ar: {
+    'surveyQuestions.required': 'إلزامي',
+    'surveyQuestions.optional': 'اختياري',
+    'surveyQuestions.notScored': 'غير مُقيّم',
+    'surveyQuestions.scoreStatus': 'حالة التقييم',
+    'surveyQuestions.allResponses': 'كل الردود',
     "flags.officers": "مسؤولو الشكاوى",
     "flags.officer": "مسؤول الشكاوى",
     "flags.officersHint": "إدارة الحسابات وصلاحيات متابعة الملاحظات.",
@@ -3355,7 +3365,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'publicAnonymousTemplates.imageTooLarge': 'حجم الصورة يجب ألا يتجاوز 5 ميجابايت.',
     'publicAnonymousTemplates.questionRequiredError': 'أجب على هذا السؤال قبل الإرسال.',
     'publicAnonymousTemplates.validationError':
-      'أكمل البيانات المطلوبة وكل الأسئلة الظاهرة قبل الإرسال.',
+      'أكمل البيانات والأسئلة الإلزامية الظاهرة، وتحقق من صحة إجاباتك قبل الإرسال.',
     'publicAnonymousTemplates.submitNote': 'راجع إجاباتك ثم أرسل التقييم.',
     'publicAnonymousTemplates.submitAction': 'إرسال التقييم',
     'publicAnonymousTemplates.submitting': 'جاري الإرسال...',
@@ -4129,7 +4139,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'operatorTemplates.templateInactive': 'هذا النموذج غير نشط. يرجى تحديث النماذج.',
     'operatorTemplates.templateNotStartedYet': 'هذا النموذج لم يبدأ بعد. تم تحديث قائمة النماذج.',
     'operatorTemplates.templateExpired': 'انتهت صلاحية هذا النموذج. تم تحديث قائمة النماذج.',
-    'operatorTemplates.visibleQuestionsRequired': 'أجب عن كل الأسئلةة قبل الإرسال.',
+    'operatorTemplates.visibleQuestionsRequired': 'أجب عن كل الأسئلة الإلزامية الظاهرة قبل الإرسال.',
     'operatorTemplates.hiddenQuestionAnswerNotAllowed': 'لا يمكن إرسال إجابة سؤال مخفي.',
     'operatorTemplates.responseSubmittedTitle': 'تم إرسال الاستجابة',
     'operatorTemplates.responseSubmittedDescription':

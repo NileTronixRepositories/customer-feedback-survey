@@ -377,7 +377,22 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
   }
 
   hasAnswer(question: PublicAnonymousTemplateQuestion): boolean {
-    return this.questionAnswerError(question).length === 0;
+    const answer = this.answerFor(question.anonymousTemplateQuestionId);
+    switch (this.questionKind(question)) {
+      case 'singleChoice':
+        return answer.selectedQuestionOptionId.length > 0;
+      case 'starRating':
+        return answer.starRatingValue !== null;
+      case 'smiles':
+        return answer.smileValue !== null;
+      case 'complain':
+      case 'freeText':
+        return answer.textAnswer.trim().length > 0;
+      case 'image':
+        return answer.imageFile !== null;
+      case 'voice':
+        return answer.voiceFileName.length > 0;
+    }
   }
 
   questionError(question: PublicAnonymousTemplateQuestion): string {
@@ -433,7 +448,9 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
       customInputValues: template.customInputs
         .map((input) => this.toCustomInputValuePayload(input))
         .filter((value): value is PublicAnonymousCustomInputValuePayload => value !== null),
-      answers: this.visibleQuestions().map((question) => this.toAnswerPayload(question)),
+      answers: this.visibleQuestions()
+        .filter((question) => this.hasAnswer(question))
+        .map((question) => this.toAnswerPayload(question)),
     };
   }
 
@@ -470,6 +487,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
   }
 
   private questionAnswerError(question: PublicAnonymousTemplateQuestion): string {
+    if (question.isRequired === false && !this.hasAnswer(question)) return '';
     const answer = this.answers()[question.anonymousTemplateQuestionId];
     if (!answer) {
       return 'publicAnonymousTemplates.questionRequiredError';
@@ -478,17 +496,22 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
     const kind = this.questionKind(question);
 
     if (kind === 'singleChoice') {
-      return answer.selectedQuestionOptionId.length > 0
+      return question.options.some((option) => option.optionId === answer.selectedQuestionOptionId)
         ? ''
         : 'publicAnonymousTemplates.questionRequiredError';
     }
     if (kind === 'starRating') {
-      return answer.starRatingValue !== null ? '' : 'publicAnonymousTemplates.questionRequiredError';
+      return RATING_VALUES.some((value) => value === answer.starRatingValue)
+        ? ''
+        : 'publicAnonymousTemplates.questionRequiredError';
     }
     if (kind === 'smiles') {
-      return answer.smileValue !== null ? '' : 'publicAnonymousTemplates.questionRequiredError';
+      return RATING_VALUES.some((value) => value === answer.smileValue)
+        ? ''
+        : 'publicAnonymousTemplates.questionRequiredError';
     }
     if (kind === 'complain' || kind === 'freeText') {
+      if (answer.textAnswer.trim().length > 4000) return 'operatorTemplates.complainTextMaxLength';
       return answer.textAnswer.trim().length > 0
         ? ''
         : 'publicAnonymousTemplates.questionRequiredError';
@@ -668,7 +691,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
       (input) => this.customInputError(input).length === 0,
     );
     const visibleQuestionsValid = this.visibleQuestions().every((question) =>
-      this.hasAnswer(question),
+      this.questionAnswerError(question).length === 0,
     );
 
     return customInputsValid && visibleQuestionsValid;

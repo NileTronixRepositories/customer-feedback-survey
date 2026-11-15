@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { LucideIconData } from 'lucide-angular';
+import { I18nService } from '../../../core/services/i18n.service';
 import { BackButtonComponent } from '../back-button/back-button.component';
 import { IconComponent } from '../icon/icon.component';
 
@@ -12,6 +13,7 @@ import { IconComponent } from '../icon/icon.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PageHeaderComponent {
+  readonly i18n = inject(I18nService);
   readonly title = input.required<string>();
   readonly description = input('');
   readonly icon = input<LucideIconData | null>(null);

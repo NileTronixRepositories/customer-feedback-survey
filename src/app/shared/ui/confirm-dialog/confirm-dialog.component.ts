@@ -12,6 +12,7 @@ import {
   TriangleAlert,
   X,
 } from 'lucide-angular';
+import { I18nService } from '../../../core/services/i18n.service';
 import { IconComponent } from '../icon/icon.component';
 import { ConfirmDialogVariant } from './confirm-dialog.model';
 import { ConfirmDialogService } from './confirm-dialog.service';
@@ -26,6 +27,7 @@ import { ConfirmDialogService } from './confirm-dialog.service';
 })
 export class ConfirmDialogComponent {
   readonly confirmService = inject(ConfirmDialogService);
+  readonly i18n = inject(I18nService);
   readonly closeIcon = X;
 
   @HostListener('document:keydown.escape')

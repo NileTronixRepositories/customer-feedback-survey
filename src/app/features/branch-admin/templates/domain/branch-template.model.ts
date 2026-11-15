@@ -64,6 +64,7 @@ export interface BranchTemplateCustomInput {
 }
 
 export interface BranchTemplateDetailsQuestion extends EditableScopeState {
+  isRequired?: boolean;
   templateQuestionId: string;
   questionId: string;
   questionBranchId: string | null;
@@ -127,6 +128,7 @@ export interface BranchTemplateQuestionGroupSelection extends SelectableScopeSta
 }
 
 export interface BranchTemplateQuestionSelectionItem extends SelectableEditableScopeState {
+  isRequired?: boolean | null;
   questionId: string;
   templateQuestionId: string | null;
   branchId: string | null;
@@ -142,6 +144,7 @@ export interface BranchTemplateQuestionSelectionItem extends SelectableEditableS
 }
 
 export interface UpdateBranchTemplateQuestionsPayload {
+  questionRequirements?: readonly { questionId: string; isRequired?: boolean | null }[];
   questionIds: readonly string[];
 }
 
@@ -155,6 +158,7 @@ export interface UpdateBranchTemplateQuestionsResult {
 }
 
 export interface UpdatedBranchTemplateQuestion extends ScopeState {
+  isRequired?: boolean;
   templateQuestionId: string;
   questionId: string;
   questionBranchId: string | null;
@@ -245,6 +249,7 @@ export interface BranchTemplateSummaryApiResponse {
 }
 
 export interface BranchTemplateDetailsQuestionApiResponse extends EditableScopeApiFields {
+  isRequired?: boolean | null;
   templateQuestionId?: string | number;
   questionId?: string | number;
   questionBranchId?: string | number | null;
@@ -301,6 +306,7 @@ export interface BranchTemplateQuestionGroupSelectionApiResponse extends Selecta
 }
 
 export interface BranchTemplateQuestionSelectionItemApiResponse extends SelectableEditableScopeApiFields {
+  isRequired?: boolean | null;
   questionId?: string | number;
   templateQuestionId?: string | number | null;
   branchId?: string | number | null;
@@ -325,6 +331,7 @@ export interface UpdateBranchTemplateQuestionsApiResponse {
 }
 
 export interface UpdatedBranchTemplateQuestionApiResponse extends ScopeApiFields {
+  isRequired?: boolean | null;
   templateQuestionId?: string | number;
   questionId?: string | number;
   questionBranchId?: string | number | null;

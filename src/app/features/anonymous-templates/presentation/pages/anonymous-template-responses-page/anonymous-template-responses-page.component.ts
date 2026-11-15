@@ -114,6 +114,7 @@ export class AnonymousTemplateResponsesPageComponent implements OnInit {
     maxScorePercentage: [''],
     pageSize: ['10'],
     orderSort: [''],
+    isScored: [''],
   });
 
   ngOnInit(): void {
@@ -143,6 +144,7 @@ export class AnonymousTemplateResponsesPageComponent implements OnInit {
       this.toEndOfDayUtc(value.toDate),
       this.toScoreFilter(value.minScorePercentage),
       this.toScoreFilter(value.maxScorePercentage),
+      value.isScored === '' ? undefined : value.isScored === 'true',
     );
   }
 
@@ -154,6 +156,7 @@ export class AnonymousTemplateResponsesPageComponent implements OnInit {
       maxScorePercentage: '',
       pageSize: '10',
       orderSort: '',
+      isScored: '',
     });
 
     if (this.anonymousTemplateId.length > 0 && this.canViewResponses()) {

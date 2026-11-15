@@ -1,6 +1,7 @@
 @if (open()) {
   <div
     class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 backdrop-blur-[4px] transition-opacity duration-200"
+    [attr.dir]="i18n.direction()"
     (click)="onBackdropClick($event)"
   >
     <section
@@ -8,6 +9,7 @@
       tabindex="-1"
       role="dialog"
       aria-modal="true"
+      [attr.dir]="i18n.direction()"
       [attr.aria-label]="title()"
       class="modal-dialog flex w-full flex-col overflow-hidden border border-slate-200/90 bg-white shadow-2xl shadow-slate-950/25 transition-all duration-200"
       [class.max-w-md]="size() === 'sm'"

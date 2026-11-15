@@ -738,7 +738,7 @@ export class AnonymousTemplatesService {
       actualScore: response.actualScore ?? null,
       maxScore: response.maxScore ?? null,
       scorePercentage: response.scorePercentage ?? null,
-      isScored: response.isScored ?? (response.scorePercentage ?? null) !== null,
+      isScored: response.isScored ?? (response.maxScore != null ? response.maxScore > 0 : response.scorePercentage != null),
       answersCount: response.answersCount ?? answers.length,
       customInputValuesCount: response.customInputValuesCount ?? customInputs.length,
       requestedModeAvailable: response.requestedModeAvailable ?? true,
@@ -965,6 +965,7 @@ export class AnonymousTemplatesService {
       .sort((first, second) => first.order - second.order);
 
     return {
+      isRequired: response.isRequired ?? true,
       ...toScopeState(response),
       anonymousTemplateQuestionId: this.readRecordId(response.anonymousTemplateQuestionId),
       questionId: this.readRecordId(response.questionId),
@@ -1011,6 +1012,7 @@ export class AnonymousTemplatesService {
     const questionId = this.readRecordId(response.questionId);
 
     return {
+      isRequired: response.isSelected ? (response.isRequired ?? true) : null,
       ...toSelectableEditableScopeState(response),
       questionId,
       anonymousTemplateQuestionId: this.readNullableRecordId(response.anonymousTemplateQuestionId),
@@ -1057,6 +1059,7 @@ export class AnonymousTemplatesService {
     response: AnonymousTemplateAssignedQuestionApiResponse,
   ): AnonymousTemplateAssignedQuestion {
     return {
+      isRequired: response.isRequired ?? true,
       ...toScopeState(response),
       anonymousTemplateQuestionId: this.readRecordId(response.anonymousTemplateQuestionId),
       questionId: this.readRecordId(response.questionId),

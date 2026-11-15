@@ -1,17 +1,32 @@
-<div class="min-w-0 space-y-2 text-[11px]">
-  <div class="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-    <div class="min-w-0">
-      <p class="text-[10px] font-bold uppercase text-[var(--theme-color-secondary)]">
-        {{ 'branchTemplates.conditionalLogicTitle' | t }}
-      </p>
-      <p class="mt-0.5 max-w-2xl text-[11px] leading-4 text-slate-500">
-        {{ 'anonymousTemplates.conditionsSubtitle' | t }}
-      </p>
+<div class="min-w-0 space-y-3.5 text-xs" [attr.dir]="i18n.direction()">
+  <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex min-w-0 items-center gap-2.5">
+      <div
+        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-[var(--theme-color-secondary)] ring-1 ring-cyan-200/60"
+      >
+        <app-icon [icon]="branchIcon" [size]="16" />
+      </div>
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="text-xs font-black tracking-tight text-slate-900">
+            {{ 'branchTemplates.conditionalLogicTitle' | t }}
+          </p>
+          <span
+            class="inline-flex items-center gap-1 rounded-full bg-cyan-50 px-2 py-0.5 text-[10px] font-bold text-[var(--theme-color-secondary)] ring-1 ring-cyan-200/60"
+          >
+            {{ configuredConditionsCount() }} {{ 'branchTemplates.conditionsConfigured' | t }}
+          </span>
+        </div>
+        <p class="mt-0.5 max-w-2xl text-[11px] leading-4 text-slate-500">
+          {{ 'anonymousTemplates.conditionsSubtitle' | t }}
+        </p>
+      </div>
     </div>
 
-    <div class="grid w-full grid-cols-2 gap-1.5 lg:w-auto">
+    <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
       <app-button
         type="button"
+        size="sm"
         variant="secondary"
         [disabled]="
           configuredConditionsCount() === 0 || anonymousTemplatesStore.managingQuestionConditions()
@@ -23,11 +38,12 @@
       </app-button>
       <app-button
         type="button"
+        size="sm"
         variant="secondary"
         [disabled]="!isDirty() || anonymousTemplatesStore.managingQuestionConditions()"
         (pressed)="resetConditions()"
       >
-        <app-icon [icon]="resetIcon" [size]="13" />
+        <app-icon [icon]="resetIcon" [size]="13" [flipRtl]="true" />
         {{ 'branchTemplates.resetQuestions' | t }}
       </app-button>
     </div>
@@ -40,21 +56,23 @@
         [class.bg-[var(--theme-color-accent)]]="node.depth === 0"
         [class.bg-emerald-500]="node.depth > 0"
       ></div>
-      <div class="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-        <div class="flex min-w-0 flex-1 items-start gap-2">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex min-w-0 flex-1 items-start gap-2.5 sm:items-center">
           <span
-            class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ring-2 ring-white"
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-black ring-1"
             [class.bg-cyan-50]="node.depth === 0"
             [class.text-[var(--theme-color-secondary)]]="node.depth === 0"
+            [class.ring-cyan-200/60]="node.depth === 0"
             [class.bg-emerald-50]="node.depth > 0"
             [class.text-emerald-700]="node.depth > 0"
+            [class.ring-emerald-200/60]="node.depth > 0"
           >
             {{ node.question.selectedOrder ?? '-' }}
           </span>
-          <div class="min-w-0">
+          <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-1.5">
               <h3 class="break-words text-xs font-bold text-slate-900 [overflow-wrap:anywhere]">
-                {{ questionText(node.question) }}
+                <bdi>{{ questionText(node.question) }}</bdi>
               </h3>
               <span
                 class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold"
@@ -73,12 +91,12 @@
             </div>
             @if (questionSecondaryText(node.question)) {
               <p
-                class="mt-0.5 break-words text-[11px] font-semibold text-slate-500 [overflow-wrap:anywhere]"
+                class="mt-0.5 break-words text-[11px] font-semibold text-slate-400 [overflow-wrap:anywhere]"
               >
-                {{ questionSecondaryText(node.question) }}
+                <bdi>{{ questionSecondaryText(node.question) }}</bdi>
               </p>
             }
-            <div class="mt-1 flex flex-wrap gap-1">
+            <div class="mt-1.5 flex flex-wrap gap-1.5">
               <span
                 class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600"
               >
@@ -86,16 +104,16 @@
               </span>
               @if (node.question.groupNameEn || node.question.groupNameAr) {
                 <span
-                  class="rounded-full bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-500"
+                  class="rounded-full bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200/60"
                 >
-                  {{ groupDisplayName(node.question) }}
+                  <bdi>{{ groupDisplayName(node.question) }}</bdi>
                 </span>
               }
               @if (node.question.isGlobal) {
                 <span
                   class="rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-bold text-violet-700"
                 >
-                  {{ node.question.scopeName }}
+                  <bdi>{{ node.question.scopeName }}</bdi>
                 </span>
               }
             </div>
@@ -103,7 +121,7 @@
         </div>
         @if (node.canBeParent) {
           <span
-            class="inline-flex w-fit items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200"
+            class="inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-slate-50 px-2.5 py-1 text-[10px] font-bold text-slate-600 ring-1 ring-slate-200/80"
           >
             <app-icon [icon]="branchIcon" [size]="12" />
             {{ nodeConditionsCount(node) }} {{ 'branchTemplates.conditionsConfigured' | t }}
@@ -113,48 +131,48 @@
 
       @if (!node.canBeParent) {
         <div
-          class="mt-2 flex items-start gap-2 rounded-lg border border-slate-100 bg-slate-50 p-2 text-[11px] font-semibold text-slate-500"
+          class="mt-2.5 flex items-start gap-2 rounded-xl border border-slate-100 bg-slate-50/70 p-2.5 text-[11px] font-semibold text-slate-500"
         >
           <app-icon class="mt-0.5 shrink-0 text-slate-400" [icon]="blockedIcon" [size]="13" />
           <span>{{ 'branchTemplates.conditionsNotAllowedForType' | t }}</span>
         </div>
       } @else {
-        <div class="mt-2.5 space-y-2">
+        <div class="mt-3 space-y-2">
           @for (trigger of node.triggers; track trigger.key) {
-            <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xs">
+            <div class="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-2xs">
               <div
-                class="flex flex-col gap-2 bg-slate-50/80 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between"
+                class="flex flex-col gap-2 bg-slate-50/70 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div class="flex min-w-0 items-center gap-2">
                   <span
-                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cyan-100 text-[10px] font-black uppercase text-[var(--theme-color-secondary)]"
+                    class="flex h-6 shrink-0 items-center justify-center rounded-lg bg-cyan-100/80 px-2 text-[10px] font-black uppercase text-[var(--theme-color-secondary)]"
                   >
                     {{ 'branchTemplates.ifAnswer' | t }}
                   </span>
                   <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
                       <p
                         class="break-words text-xs font-bold text-slate-900 [overflow-wrap:anywhere]"
                       >
-                        {{ trigger.label }}
+                        <bdi>{{ trigger.label }}</bdi>
                       </p>
                       @if (trigger.valueLabel) {
                         <span
-                          class="inline-flex w-fit rounded-full bg-cyan-50 px-2 py-0.5 text-[10px] font-black text-[var(--theme-color-secondary)] ring-1 ring-cyan-200"
+                          class="inline-flex w-fit rounded-full bg-cyan-50 px-2 py-0.5 text-[10px] font-black text-[var(--theme-color-secondary)] ring-1 ring-cyan-200/70"
                         >
-                          {{ trigger.valueLabel }}
+                          <bdi>{{ trigger.valueLabel }}</bdi>
                         </span>
                       }
                       @if (trigger.secondaryLabel) {
-                        <span class="text-xs font-semibold text-slate-500">
-                          - {{ trigger.secondaryLabel }}
+                        <span class="text-[11px] font-semibold text-slate-400">
+                          <bdi>({{ trigger.secondaryLabel }})</bdi>
                         </span>
                       }
                     </div>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex shrink-0 items-center justify-end gap-2">
                   @if (trigger.conditions.length > 0) {
                     <span
                       class="inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-cyan-50 px-2 py-0.5 text-[10px] font-bold text-[var(--theme-color-secondary)] ring-1 ring-cyan-200"
@@ -180,7 +198,7 @@
               </div>
 
               @if (trigger.conditions.length > 0) {
-                <div class="space-y-1.5 border-t border-slate-100 bg-slate-50/40 p-2.5">
+                <div class="space-y-2 border-t border-slate-100 bg-slate-50/40 p-2.5">
                   @for (
                     conditionView of trigger.conditions;
                     track trackCondition(conditionView.condition)
@@ -190,29 +208,31 @@
                         class="absolute -start-[5px] top-3 h-2 w-2 rounded-full bg-[var(--theme-color-accent)] ring-2 ring-cyan-50"
                       ></span>
                       <div
-                        class="flex flex-col gap-2 rounded-lg border border-cyan-100 bg-white p-2 sm:flex-row sm:items-center sm:justify-between shadow-2xs"
+                        class="flex flex-col gap-2 rounded-xl border border-cyan-100 bg-white p-2.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between"
                       >
-                        <div class="min-w-0">
+                        <div class="min-w-0 flex-1">
                           <p
                             class="text-[9px] font-black uppercase text-[var(--theme-color-secondary)]"
                           >
                             {{ 'branchTemplates.thenShow' | t }}
                           </p>
                           <p
-                            class="mt-0.5 min-w-0 break-words text-[11px] font-bold text-slate-800 [overflow-wrap:anywhere]"
+                            class="mt-0.5 min-w-0 break-words text-xs font-bold text-slate-800 [overflow-wrap:anywhere]"
                           >
-                            @if (conditionView.childQuestion; as childQuestion) {
-                              {{ questionText(childQuestion) }}
-                            } @else {
-                              {{
-                                childQuestionText(conditionView.condition.childTemplateQuestionId)
-                              }}
-                            }
+                            <bdi>
+                              @if (conditionView.childQuestion; as childQuestion) {
+                                {{ questionText(childQuestion) }}
+                              } @else {
+                                {{
+                                  childQuestionText(conditionView.condition.childTemplateQuestionId)
+                                }}
+                              }
+                            </bdi>
                           </p>
                           @if (conditionView.childQuestion; as childQuestion) {
                             <div class="mt-1 flex flex-wrap gap-1.5">
                               <span
-                                class="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 ring-1 ring-slate-100"
+                                class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600"
                               >
                                 {{ answerTypeLabel(childQuestion) }}
                               </span>
@@ -220,13 +240,13 @@
                                 <span
                                   class="rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-bold text-violet-700"
                                 >
-                                  {{ childQuestion.scopeName }}
+                                  <bdi>{{ childQuestion.scopeName }}</bdi>
                                 </span>
                               }
                             </div>
                           }
                         </div>
-                        <div class="flex flex-wrap items-center gap-1.5 justify-end">
+                        <div class="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
                           @if (
                             conditionView.childQuestion &&
                             canConfigureQuestion(conditionView.childQuestion)
@@ -260,7 +280,7 @@
               }
 
               @if (isTriggerPickerOpen(trigger.key)) {
-                <div class="border-t border-cyan-100 bg-cyan-50/40 p-3 space-y-2.5">
+                <div class="space-y-2.5 border-t border-cyan-100 bg-cyan-50/30 p-3">
                   <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div class="min-w-0">
                       <p
@@ -269,13 +289,15 @@
                         {{ 'branchTemplates.selectRelatedQuestion' | t }}
                       </p>
                       <p class="text-[11px] font-semibold text-slate-600">
-                        {{ trigger.label }}
-                        {{ trigger.valueLabel ? '- ' + trigger.valueLabel : '' }}
+                        <bdi>{{ trigger.label }}</bdi>
+                        @if (trigger.valueLabel) {
+                          <bdi> - {{ trigger.valueLabel }}</bdi>
+                        }
                       </p>
                     </div>
                     <button
                       type="button"
-                      class="inline-flex w-fit items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-slate-600 shadow-2xs hover:bg-slate-50 transition"
+                      class="inline-flex w-fit items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 shadow-2xs transition hover:bg-slate-50"
                       (click)="closeTriggerPicker()"
                     >
                       <app-icon [icon]="cancelIcon" [size]="12" />
@@ -286,34 +308,35 @@
                   <div class="relative">
                     <input
                       type="text"
-                      class="w-full rounded-lg border border-slate-200 bg-white py-1.5 ps-8 pe-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[var(--theme-color-accent)] focus:outline-none focus:ring-1 focus:ring-[var(--theme-color-accent)]"
+                      [attr.dir]="i18n.direction()"
+                      class="w-full rounded-xl border border-slate-200 bg-white py-2 ps-8 pe-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[var(--theme-color-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-color-accent)]/15"
                       [placeholder]="'operators.searchPlaceholder' | t"
                       [value]="pickerSearchText()"
                       (input)="updatePickerSearchText($event)"
                     />
                     <app-icon
-                      class="absolute start-2.5 top-2 text-slate-400"
+                      class="absolute start-2.5 top-2.5 text-slate-400"
                       [icon]="searchIcon"
                       [size]="14"
                     />
                   </div>
 
                   @if (filteredCandidateGroups(trigger).length > 0) {
-                    <div class="max-h-64 overflow-y-auto space-y-1.5 pe-1">
+                    <div class="max-h-64 space-y-1.5 overflow-y-auto pe-1">
                       @for (group of filteredCandidateGroups(trigger); track group.groupId) {
                         <section
-                          class="overflow-hidden rounded-lg border border-slate-200 bg-white"
+                          class="overflow-hidden rounded-xl border border-slate-200/80 bg-white"
                         >
                           <button
                             type="button"
-                            class="flex w-full min-w-0 items-center gap-2 px-2.5 py-1.5 text-start transition hover:bg-slate-50"
+                            class="flex w-full min-w-0 items-center gap-2 px-3 py-2 text-start transition hover:bg-slate-50"
                             [attr.aria-expanded]="
                               isCandidateGroupExpanded(trigger.key, group.groupId)
                             "
                             (click)="toggleCandidateGroup(trigger.key, group.groupId)"
                           >
                             <span
-                              class="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-slate-100 text-[var(--theme-color-secondary)]"
+                              class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-slate-100 text-[var(--theme-color-secondary)]"
                             >
                               <app-icon
                                 [icon]="
@@ -328,14 +351,14 @@
                               <span
                                 class="block break-words text-[11px] font-bold text-slate-800 [overflow-wrap:anywhere]"
                               >
-                                {{ candidateGroupName(group) }}
+                                <bdi>{{ candidateGroupName(group) }}</bdi>
                               </span>
                             </span>
                             @if (group.isGlobal) {
                               <span
                                 class="rounded-full bg-violet-50 px-1.5 py-0.5 text-[9px] font-bold text-violet-700"
                               >
-                                {{ group.scopeName }}
+                                <bdi>{{ group.scopeName }}</bdi>
                               </span>
                             }
                             <span
@@ -346,14 +369,14 @@
                           </button>
 
                           @if (isCandidateGroupExpanded(trigger.key, group.groupId)) {
-                            <div class="space-y-1 border-t border-slate-100 bg-slate-50/50 p-1.5">
+                            <div class="space-y-1.5 border-t border-slate-100 bg-slate-50/50 p-2">
                               @for (
                                 child of group.questions;
                                 track child.anonymousTemplateQuestionId
                               ) {
                                 @let alreadyAdded = isCandidateAlreadyAdded(trigger, child);
                                 <div
-                                  class="flex w-full min-w-0 items-center justify-between gap-2 rounded-lg border px-2.5 py-2 transition"
+                                  class="flex w-full min-w-0 items-center justify-between gap-2 rounded-xl border px-2.5 py-2 transition"
                                   [class.border-slate-200]="!alreadyAdded"
                                   [class.bg-white]="!alreadyAdded"
                                   [class.border-slate-100]="alreadyAdded"
@@ -364,7 +387,7 @@
                                     <p
                                       class="break-words text-[11px] font-bold text-slate-800 [overflow-wrap:anywhere]"
                                     >
-                                      {{ questionText(child) }}
+                                      <bdi>{{ questionText(child) }}</bdi>
                                     </p>
                                     <div class="mt-1 flex flex-wrap gap-1">
                                       <span
@@ -376,7 +399,7 @@
                                         <span
                                           class="rounded-full bg-violet-50 px-1.5 py-0.5 text-[9px] font-bold text-violet-700"
                                         >
-                                          {{ child.scopeName }}
+                                          <bdi>{{ child.scopeName }}</bdi>
                                         </span>
                                       }
                                     </div>
@@ -428,14 +451,14 @@
 
   @if (selectedQuestions().length === 0) {
     <div
-      class="max-w-full rounded-lg border border-dashed border-slate-200 bg-slate-50 p-4 text-center font-semibold text-slate-500"
+      class="max-w-full rounded-xl border border-dashed border-slate-200 bg-slate-50 p-4 text-center font-semibold text-slate-500"
     >
       {{ 'branchTemplates.conditionsNeedSelectedQuestions' | t }}
     </div>
   } @else {
     @if (focusedQuestion(); as focusedQuestion) {
       <div
-        class="max-w-full space-y-2 overflow-hidden rounded-lg border border-cyan-100 bg-white p-2 shadow-sm shadow-slate-200/60"
+        class="max-w-full space-y-2.5 overflow-hidden rounded-2xl border border-cyan-100 bg-white p-3 shadow-2xs"
       >
         <div class="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
           <div class="min-w-0">
@@ -445,7 +468,7 @@
             <div class="mt-1 flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
-                class="inline-flex h-7 items-center rounded-full bg-cyan-50 px-2 text-[10px] font-bold text-[var(--theme-color-secondary)] ring-1 ring-cyan-100 transition hover:bg-cyan-100"
+                class="inline-flex h-7 items-center rounded-full bg-cyan-50 px-2.5 text-[10px] font-bold text-[var(--theme-color-secondary)] ring-1 ring-cyan-100 transition hover:bg-cyan-100"
                 (click)="clearFocusedQuestion()"
               >
                 {{ 'branchTemplates.logicPathRoots' | t }}
@@ -458,7 +481,7 @@
                 <span class="text-[11px] font-bold text-slate-300">/</span>
                 <button
                   type="button"
-                  class="inline-flex h-7 max-w-full items-center gap-1.5 rounded-full bg-white px-2 text-[10px] font-bold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50 disabled:cursor-default disabled:bg-[var(--theme-color-accent)] disabled:text-white disabled:ring-[var(--theme-color-accent)] sm:max-w-[16rem]"
+                  class="inline-flex h-7 max-w-full items-center gap-1.5 rounded-full bg-white px-2.5 text-[10px] font-bold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50 disabled:cursor-default disabled:bg-[var(--theme-color-accent)] disabled:text-white disabled:ring-[var(--theme-color-accent)] sm:max-w-[16rem]"
                   [disabled]="pathIndex === focusedQuestionPath().length - 1"
                   (click)="focusPathQuestion(pathIndex)"
                 >
@@ -467,14 +490,15 @@
                   >
                     {{ pathQuestion.selectedOrder ?? pathIndex + 1 }}
                   </span>
-                  <span class="truncate">{{ questionText(pathQuestion) }}</span>
+                  <span class="truncate"><bdi>{{ questionText(pathQuestion) }}</bdi></span>
                 </button>
               }
             </div>
           </div>
-          <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:flex lg:justify-end">
+          <div class="flex flex-wrap items-center gap-1.5 sm:justify-end">
             <app-button
               type="button"
+              size="sm"
               variant="secondary"
               [disabled]="anonymousTemplatesStore.managingQuestionConditions()"
               (pressed)="backOneFocusedQuestion()"
@@ -484,6 +508,7 @@
             </app-button>
             <app-button
               type="button"
+              size="sm"
               variant="secondary"
               [disabled]="anonymousTemplatesStore.managingQuestionConditions()"
               (pressed)="clearFocusedQuestion()"
@@ -493,24 +518,24 @@
             </app-button>
           </div>
         </div>
-        <div class="rounded-lg border border-cyan-50 bg-cyan-50/60 px-2.5 py-2">
+        <div class="rounded-xl border border-cyan-100/80 bg-cyan-50/50 px-3 py-2">
           <p class="text-[10px] font-black uppercase text-[var(--theme-color-secondary)]">
             {{ 'branchTemplates.focusedConditionQuestion' | t }}
           </p>
           <div class="mt-0.5 flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
             <div class="min-w-0">
               <p class="break-words text-xs font-bold text-slate-900 [overflow-wrap:anywhere]">
-                {{ questionText(focusedQuestion) }}
+                <bdi>{{ questionText(focusedQuestion) }}</bdi>
               </p>
             </div>
             @if (focusedParentQuestion(); as parentQuestion) {
               <span
-                class="inline-flex w-fit max-w-full items-center gap-1.5 rounded-full bg-white px-2 py-1 text-[10px] font-bold text-slate-600 ring-1 ring-cyan-100"
+                class="inline-flex w-fit max-w-full items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-slate-600 ring-1 ring-cyan-100"
               >
                 <span class="text-[var(--theme-color-secondary)]">{{
                   'branchTemplates.currentParentQuestion' | t
                 }}</span>
-                <span class="truncate">{{ questionText(parentQuestion) }}</span>
+                <span class="truncate"><bdi>{{ questionText(parentQuestion) }}</bdi></span>
               </span>
             }
           </div>
@@ -518,13 +543,7 @@
       </div>
     }
 
-    <div
-      class="rounded-lg border border-cyan-100 bg-cyan-50/70 p-1.5 text-[10px] font-semibold text-[var(--theme-color-secondary)]"
-    >
-      {{ configuredConditionsCount() }} {{ 'branchTemplates.conditionsConfigured' | t }}
-    </div>
-
-    <div class="space-y-2">
+    <div class="space-y-2.5">
       @for (node of visibleNodes(); track node.question.anonymousTemplateQuestionId) {
         <ng-container
           [ngTemplateOutlet]="questionNodeTemplate"

@@ -1,4 +1,4 @@
-<div class="w-full space-y-4 text-xs">
+<div class="w-full space-y-4 text-xs" [attr.dir]="i18n.direction()">
   @if (!activeTemplate()) {
     <app-page-header
       [title]="'operatorTemplates.title' | t"
@@ -173,6 +173,9 @@
                 </span>
                 <span class="truncate min-w-0 flex-1">
                   {{ question.text }}
+                  @if (question.isRequired) {
+                    <span class="text-danger" [attr.aria-label]="'surveyQuestions.required' | t">*</span>
+                  }
                 </span>
               </button>
             }
@@ -215,7 +218,9 @@
                     <p class="text-[10px] font-bold text-slate-400">
                       {{ 'operatorTemplates.percentage' | t }}
                     </p>
-                    <p class="mt-0.5 text-sm font-bold text-slate-900">{{ response.scorePercentage }}%</p>
+                    <p class="mt-0.5 text-sm font-bold text-slate-900">
+                      {{ (response.isScored ?? response.maxScore > 0) ? response.scorePercentage + '%' : ('surveyQuestions.notScored' | t) }}
+                    </p>
                   </div>
                   <div class="rounded-lg bg-slate-50 p-2.5">
                     <p class="text-[10px] font-bold text-slate-400">
@@ -344,6 +349,9 @@
                       class="break-words text-xs sm:text-sm font-bold text-slate-900 leading-snug [overflow-wrap:anywhere]"
                     >
                       {{ question.text }}
+                      @if (question.isRequired) {
+                        <span class="text-danger" [attr.aria-label]="'surveyQuestions.required' | t">*</span>
+                      }
                     </h3>
                   </div>
 
@@ -623,7 +631,13 @@
                   class="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white px-4 text-xs font-bold text-slate-700 shadow-2xs transition hover:bg-slate-50 hover:border-slate-300 active:scale-95 cursor-pointer"
                   (click)="closeResponseWizard()"
                 >
-                  <i class="fa-solid fa-arrow-rotate-left text-xs text-slate-400"></i>
+                  <i
+                    [class]="
+                      i18n.isRtl()
+                        ? 'fa-solid fa-arrow-rotate-right text-xs text-slate-400'
+                        : 'fa-solid fa-arrow-rotate-left text-xs text-slate-400'
+                    "
+                  ></i>
                   <span>{{ 'operatorTemplates.backToTemplates' | t }}</span>
                 </button>
                 <button
@@ -639,7 +653,10 @@
                   @if (operatorTemplatesStore.submitting()) {
                     <i class="fa-solid fa-circle-notch fa-spin text-xs"></i>
                   } @else {
-                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                    <i
+                      class="fa-solid fa-paper-plane text-xs"
+                      [class.scale-x-[-1]]="i18n.isRtl()"
+                    ></i>
                   }
                   <span>{{ 'operatorTemplates.submitResponse' | t }}</span>
                 </button>
@@ -880,7 +897,7 @@
                             {{ 'operatorTemplates.percentage' | t }}
                           </p>
                           <p class="mt-1 text-xs font-bold text-slate-900">
-                            {{ score.percentage }}%
+                            {{ (score.isScored ?? score.maxScore > 0) ? score.percentage + '%' : ('surveyQuestions.notScored' | t) }}
                           </p>
                         </div>
                       </div>

@@ -166,6 +166,7 @@ export class OperatorTemplatesService {
       actualScore: response.actualScore ?? 0,
       maxScore: response.maxScore ?? 0,
       percentage: response.percentage ?? 0,
+      isScored: response.isScored ?? (response.maxScore ?? 0) > 0,
     };
   }
 
@@ -198,6 +199,7 @@ export class OperatorTemplatesService {
     const questionId = this.readRecordId(response.questionId);
 
     return {
+      isRequired: response.isRequired ?? true,
       ...toScopeState(response),
       templateQuestionId: this.readRecordId(response.templateQuestionId),
       questionId,
@@ -278,6 +280,7 @@ export class OperatorTemplatesService {
       actualScore: response.actualScore ?? 0,
       maxScore: response.maxScore ?? 0,
       scorePercentage: response.scorePercentage ?? 0,
+      isScored: response.isScored ?? (response.maxScore ?? 0) > 0,
       submittedOnUtc: response.submittedOnUtc ?? '',
       customInputs,
     };

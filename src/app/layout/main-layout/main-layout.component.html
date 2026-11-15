@@ -1,5 +1,6 @@
 <div
   class="app-shell h-dvh overflow-hidden bg-[var(--color-background)] xl:grid xl:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] xl:transition-[grid-template-columns] xl:duration-300"
+  [attr.dir]="i18n.direction()"
   [style.--sidebar-width]="sidebarCollapsed() ? '5.25rem' : '18rem'"
 >
   @if (mobileSidebarOpen()) {
@@ -78,7 +79,7 @@
           </button>
 
           <button type="button" class="logout-btn" (click)="logout()">
-            <app-icon [icon]="logoutIcon" [size]="16" />
+            <app-icon [icon]="logoutIcon" [size]="16" [flipRtl]="true" />
             <span class="hidden sm:inline">{{ 'common.logout' | t }}</span>
           </button>
         </div>

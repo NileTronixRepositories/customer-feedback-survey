@@ -1,7 +1,16 @@
-<main class="space-y-5">
-  <a routerLink="/feedback" [queryParams]="route.snapshot.queryParams" class="text-sm underline">{{
-    'flags.backToQueue' | t
-  }}</a>
+<main class="space-y-5" [attr.dir]="i18n.direction()">
+  <a
+    routerLink="/feedback"
+    [queryParams]="route.snapshot.queryParams"
+    class="inline-flex items-center gap-1.5 text-sm font-semibold underline"
+  >
+    <i
+      [class]="
+        i18n.isRtl() ? 'fa-solid fa-arrow-right text-xs' : 'fa-solid fa-arrow-left text-xs'
+      "
+    ></i>
+    <span>{{ 'flags.backToQueue' | t }}</span>
+  </a>
   <app-page-header [title]="'flags.responseDetails' | t" [icon]="icon" />
   @if (loading()) {
     <p role="status">{{ 'flags.loading' | t }}</p>
@@ -15,20 +24,20 @@
   @if (data(); as details) {
     <section class="feedback-panel space-y-4">
       <h2 class="text-lg font-bold">
-        {{ localized(details.response.templateNameEn, details.response.templateNameAr) }}
+        <bdi>{{ localized(details.response.templateNameEn, details.response.templateNameAr) }}</bdi>
       </h2>
       <dl class="row g-3 text-sm">
         <div class="col-12 col-sm-4">
           <dt>{{ 'flags.branch' | t }}</dt>
-          <dd>{{ localized(details.response.branchNameEn, details.response.branchNameAr) }}</dd>
+          <dd><bdi>{{ localized(details.response.branchNameEn, details.response.branchNameAr) }}</bdi></dd>
         </div>
         <div class="col-12 col-sm-4">
           <dt>{{ 'flags.operator' | t }}</dt>
-          <dd>{{ localized(details.response.operatorNameEn, details.response.operatorNameAr) }}</dd>
+          <dd><bdi>{{ localized(details.response.operatorNameEn, details.response.operatorNameAr) }}</bdi></dd>
         </div>
         <div class="col-12 col-sm-4">
           <dt>{{ 'flags.submittedOn' | t }}</dt>
-          <dd>{{ details.response.submittedOnUtc | date: 'medium' }}</dd>
+          <dd dir="ltr" class="w-fit">{{ details.response.submittedOnUtc | date: 'medium' }}</dd>
         </div>
       </dl>
       <app-button variant="secondary" (pressed)="surveyOpen.set(true)">{{
@@ -68,7 +77,12 @@
     [closeOnBackdrop]="!saving()"
     (closed)="closeEditor()"
   >
-    <form class="feedback-form space-y-4" [formGroup]="form" (ngSubmit)="save()">
+    <form
+      class="feedback-form space-y-4"
+      [attr.dir]="i18n.direction()"
+      [formGroup]="form"
+      (ngSubmit)="save()"
+    >
       @if (editing() === 'create') {
         <label
           >{{ 'flags.type' | t
@@ -113,12 +127,10 @@
       <div class="feedback-actions">
         <app-button type="submit" [loading]="saving()" [disabled]="denied()">{{
           'flags.save' | t
-        }}</app-button><app-button
-          variant="secondary"
-          [disabled]="saving()"
-          (pressed)="closeEditor()"
-          >{{ 'flags.cancel' | t }}</app-button
-        >
+        }}</app-button
+        ><app-button variant="secondary" [disabled]="saving()" (pressed)="closeEditor()">{{
+          'flags.cancel' | t
+        }}</app-button>
       </div>
     </form>
   </app-modal>

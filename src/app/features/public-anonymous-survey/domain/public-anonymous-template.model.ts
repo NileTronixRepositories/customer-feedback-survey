@@ -51,6 +51,7 @@ export interface PublicAnonymousTemplateCustomInput {
 }
 
 export interface PublicAnonymousTemplateQuestion extends ScopeState {
+  isRequired?: boolean;
   anonymousTemplateQuestionId: string;
   questionId: string;
   groupId: string;
@@ -125,6 +126,7 @@ export interface PublicAnonymousTemplateCustomInputApiResponse {
 }
 
 export interface PublicAnonymousTemplateQuestionApiResponse extends ScopeApiFields {
+  isRequired?: boolean;
   anonymousTemplateQuestionId?: string | number;
   questionId?: string | number;
   groupId?: string | number;
@@ -192,6 +194,7 @@ export interface PublicAnonymousAnswerPayload {
 }
 
 export interface PublicAnonymousSubmissionResult {
+  isScored?: boolean;
   customInputValues?: readonly PublicAnonymousSubmittedCustomInputValue[];
   anonymousSurveyResponseId: string;
   anonymousTemplateId: string;
@@ -205,6 +208,7 @@ export interface PublicAnonymousSubmissionResult {
 }
 
 export interface PublicAnonymousSubmissionApiResponse {
+  isScored?: boolean;
   customInputValues?: readonly PublicAnonymousSubmittedCustomInputValue[];
   anonymousSurveyResponseId?: string | number;
   anonymousTemplateId?: string | number;

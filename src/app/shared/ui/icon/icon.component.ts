@@ -1,6 +1,51 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { LucideIconData } from 'lucide-angular';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+  ExternalLink,
+  Forward,
+  LogIn,
+  LogOut,
+  LucideIconData,
+  PanelLeftClose,
+  PanelLeftOpen,
+  PanelRightClose,
+  PanelRightOpen,
+  Redo,
+  Reply,
+  RotateCcw,
+  RotateCw,
+  Send,
+  Undo,
+} from 'lucide-angular';
 import { I18nService } from '../../../core/services/i18n.service';
+
+const DIRECTIONAL_RTL_ICONS = new Set<LucideIconData>([
+  ArrowLeft,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+  RotateCcw,
+  RotateCw,
+  LogOut,
+  LogIn,
+  PanelLeftClose,
+  PanelLeftOpen,
+  PanelRightClose,
+  PanelRightOpen,
+  ExternalLink,
+  Send,
+  Reply,
+  Forward,
+  Undo,
+  Redo,
+]);
 
 interface IconNodeViewModel {
   readonly id: number;
@@ -22,9 +67,18 @@ export class IconComponent {
   readonly size = input(18);
   readonly strokeWidth = input(2);
   readonly decorative = input(true);
-  readonly flipRtl = input(false);
+  readonly flipRtl = input<boolean | undefined>(undefined);
 
-  readonly shouldFlip = computed(() => this.flipRtl() && this.i18n.isRtl());
+  readonly shouldFlip = computed(() => {
+    if (!this.i18n.isRtl()) {
+      return false;
+    }
+    const explicit = this.flipRtl();
+    if (explicit !== undefined) {
+      return explicit;
+    }
+    return DIRECTIONAL_RTL_ICONS.has(this.icon());
+  });
 
   readonly nodes = computed<readonly IconNodeViewModel[]>(() =>
     this.icon().map(([tag, attrs], index) => ({

@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { I18nService } from '../../core/services/i18n.service';
 import { BRAND_ASSETS } from '../../core/theme/brand-assets';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 
@@ -12,5 +13,6 @@ import { TranslatePipe } from '../../shared/pipes/translate.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AuthLayoutComponent {
+  readonly i18n = inject(I18nService);
   readonly brandAssets = BRAND_ASSETS;
 }

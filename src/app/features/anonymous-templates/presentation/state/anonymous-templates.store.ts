@@ -429,6 +429,7 @@ export class AnonymousTemplatesStore {
     toDate: string | null,
     minScorePercentage: number | null,
     maxScorePercentage: number | null,
+    isScored?: boolean,
   ): void {
     this.loadResponses(anonymousTemplateId, {
       pageNumber: 1,
@@ -438,6 +439,7 @@ export class AnonymousTemplatesStore {
       toDate,
       minScorePercentage,
       maxScorePercentage,
+      isScored,
     });
   }
 
@@ -733,6 +735,7 @@ export class AnonymousTemplatesStore {
         return {
           ...question,
           isSelected: false,
+          isRequired: null,
           anonymousTemplateQuestionId: null,
           selectedOrder: null,
         };
@@ -778,6 +781,7 @@ export class AnonymousTemplatesStore {
       groupNameEn: question.groupNameEn,
       groupNameAr: question.groupNameAr,
       isSelected: true,
+      isRequired: question.isRequired ?? currentQuestion?.isRequired ?? true,
       selectedOrder: question.order,
       textEn: question.textEn,
       textAr: question.textAr,

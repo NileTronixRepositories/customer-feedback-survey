@@ -1,4 +1,4 @@
-<main class="space-y-5">
+<main class="space-y-5" [attr.dir]="i18n.direction()">
   <app-page-header
     [title]="'flags.workspace' | t"
     [description]="'flags.workspaceHint' | t"
@@ -40,11 +40,8 @@
         </select></label
       >
       <div class="col-12 col-md-9 feedback-actions">
-        <app-button type="submit" [loading]="loading()">{{
-          'flags.apply' | t
-        }}</app-button><app-button variant="secondary" (pressed)="clear()">{{
-          'flags.clear' | t
-        }}</app-button>
+        <app-button type="submit" [loading]="loading()">{{ 'flags.apply' | t }}</app-button
+        ><app-button variant="secondary" (pressed)="clear()">{{ 'flags.clear' | t }}</app-button>
       </div>
     </form>
   </section>
@@ -80,25 +77,27 @@
                   <span class="block text-xs text-slate-600 md:hidden">{{
                     'flags.template' | t
                   }}</span
-                  >{{ localized(item.templateNameEn, item.templateNameAr) }}
+                  ><bdi>{{ localized(item.templateNameEn, item.templateNameAr) }}</bdi>
                 </td>
                 <td class="block md:table-cell">
                   <span class="block text-xs text-slate-600 md:hidden">{{
                     'flags.branch' | t
                   }}</span
-                  >{{ localized(item.branchNameEn, item.branchNameAr) }}
+                  ><bdi>{{ localized(item.branchNameEn, item.branchNameAr) }}</bdi>
                 </td>
                 <td class="block md:table-cell">
                   <span class="block text-xs text-slate-600 md:hidden">{{
                     'flags.operator' | t
                   }}</span
-                  >{{ localized(item.operatorNameEn, item.operatorNameAr) }}
+                  ><bdi>{{ localized(item.operatorNameEn, item.operatorNameAr) }}</bdi>
                 </td>
                 <td class="block md:table-cell">
                   <span class="block text-xs text-slate-600 md:hidden">{{
                     'flags.submittedOn' | t
                   }}</span
-                  >{{ item.submittedOnUtc | date: 'medium' }}
+                  ><span dir="ltr" class="[unicode-bidi:isolate]">{{
+                    item.submittedOnUtc | date: 'medium'
+                  }}</span>
                 </td>
                 <td class="block md:table-cell">
                   <span class="block text-xs text-slate-600 md:hidden">{{ 'flags.count' | t }}</span

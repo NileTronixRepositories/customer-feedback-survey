@@ -1,7 +1,7 @@
-<div class="w-full space-y-2.5 text-[11px]" [attr.dir]="i18n.direction()">
+<div class="w-full min-w-0 space-y-4 text-xs" [attr.dir]="i18n.direction()">
   @if (anonymousTemplatesStore.questionsSelectionError()) {
     <div
-      class="rounded-md border border-rose-100 bg-rose-50 p-2 text-[11px] font-semibold text-[var(--theme-color-danger)]"
+      class="rounded-2xl border border-rose-200/80 bg-rose-50/90 p-3.5 text-xs font-semibold text-[var(--theme-color-danger)] shadow-2xs"
     >
       {{ anonymousTemplatesStore.questionsSelectionError() ?? '' | t }}
     </div>
@@ -9,32 +9,59 @@
 
   @if (anonymousTemplatesStore.questionsSelection(); as selection) {
     <div
-      class="overflow-hidden rounded-lg border border-slate-100 bg-white p-3 shadow-sm shadow-slate-200/50"
+      class="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-xs"
     >
-      <div class="flex flex-col gap-3">
-        <!-- Row 1: Back Button & Title (left) & Actions (right) -->
-        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div class="flex min-w-0 items-center gap-2">
+      <div class="flex flex-col gap-3.5">
+        <!-- Row 1: Back Button & Title (start) & Actions (end) -->
+        <div class="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
             <app-button class="shrink-0" type="button" variant="secondary" (pressed)="goBack()">
-              <app-icon [icon]="arrowLeftIcon" [size]="15" [flipRtl]="true" />
+              <app-icon [icon]="arrowLeftIcon" [size]="16" [flipRtl]="true" />
               {{ 'common.back' | t }}
             </app-button>
-            <div class="min-w-0">
-              <p
-                class="inline-flex max-w-full truncate rounded-full bg-cyan-50 px-2 py-0.5 text-[9px] font-bold uppercase text-[var(--theme-color-secondary)]"
-              >
-                {{ 'anonymousTemplates.questionsSelectionEyebrow' | t }}
-              </p>
-              <h2
-                class="mt-0.5 truncate text-sm font-bold text-slate-900"
+
+            <div
+              class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#148496] via-[#0f5b67] to-[#0a3a42] text-white shadow-xs ring-4 ring-cyan-50/80 sm:flex"
+            >
+              <app-icon [icon]="listChecksIcon" [size]="20" />
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[var(--theme-color-secondary)] ring-1 ring-cyan-200/60"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-[var(--theme-color-secondary)]"></span>
+                  {{ 'anonymousTemplates.questionsSelectionEyebrow' | t }}
+                </span>
+
+                @if (hasPendingChanges()) {
+                  <span
+                    class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-200/70"
+                  >
+                    <span class="relative flex h-1.5 w-1.5">
+                      <span
+                        class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"
+                      ></span>
+                      <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                    </span>
+                    {{ 'anonymousTemplates.saveQuestions' | t }}
+                  </span>
+                }
+              </div>
+
+              <h1
+                class="mt-1 break-words text-sm font-black tracking-tight text-slate-900 sm:text-base lg:text-lg [overflow-wrap:anywhere]"
                 [title]="pageTitle() || ('anonymousTemplates.questionsSelectionTitle' | t)"
               >
-                {{ pageTitle() || ('anonymousTemplates.questionsSelectionTitle' | t) }}
-              </h2>
+                <bdi>{{ pageTitle() || ('anonymousTemplates.questionsSelectionTitle' | t) }}</bdi>
+              </h1>
             </div>
           </div>
 
-          <div class="flex min-w-0 flex-wrap gap-1.5 lg:justify-end">
+          <div
+            class="flex min-w-0 flex-wrap items-center gap-2 border-t border-slate-100 pt-3 lg:justify-end lg:border-t-0 lg:pt-0"
+          >
             <app-button type="button" variant="secondary" [routerLink]="['../']">
               <app-icon [icon]="fileTextIcon" [size]="15" />
               {{ 'anonymousTemplates.detailsTitle' | t }}
@@ -45,6 +72,7 @@
               [disabled]="!hasPendingChanges() || savingTemplateFlow()"
               (pressed)="resetSelection()"
             >
+              <app-icon [icon]="resetIcon" [size]="15" [flipRtl]="true" />
               {{ 'anonymousTemplates.resetQuestions' | t }}
             </app-button>
             <app-button
@@ -62,16 +90,17 @@
         <!-- Divider -->
         <div class="border-t border-slate-100"></div>
 
-        <!-- Row 2: Search Filters (left) & Scope/counts stats (right) -->
+        <!-- Row 2: Search Filters (start) & Scope/counts stats (end) -->
         <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div class="grid min-w-0 flex-1 gap-1 grid-cols-[minmax(0,1fr)_auto_auto] lg:max-w-md">
+          <div class="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_auto] gap-1.5 lg:max-w-lg">
             <label
-              class="flex h-8 min-w-0 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 shadow-sm shadow-slate-200/60 transition focus-within:border-[var(--theme-color-accent)] focus-within:ring-2 focus-within:ring-[var(--theme-color-accent)]/15"
+              class="flex h-9 min-w-0 items-center gap-2 rounded-xl border border-slate-200/90 bg-slate-50/60 px-3 shadow-2xs transition focus-within:border-[var(--theme-color-secondary)] focus-within:bg-white focus-within:ring-2 focus-within:ring-[var(--theme-color-secondary)]/15"
             >
-              <app-icon class="text-slate-400" [icon]="searchIcon" [size]="14" />
+              <app-icon class="shrink-0 text-slate-400" [icon]="searchIcon" [size]="14" />
               <input
-                class="min-w-0 flex-1 bg-transparent text-[11px] font-semibold text-slate-700 outline-none placeholder:text-slate-400"
+                class="min-w-0 flex-1 bg-transparent text-xs font-medium text-slate-800 outline-none placeholder:text-slate-400"
                 type="search"
+                [attr.dir]="i18n.direction()"
                 [placeholder]="'anonymousTemplates.questionsSelectionSearchPlaceholder' | t"
                 [value]="searchText()"
                 (input)="updateSearchText($event)"
@@ -93,30 +122,27 @@
           </div>
 
           <div class="min-w-0 text-start lg:text-end">
-            <div class="flex flex-wrap items-center justify-start gap-1 lg:justify-end">
+            <div class="flex flex-wrap items-center justify-start gap-1.5 lg:justify-end">
               <span
-                class="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase"
+                class="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase"
                 [class.bg-violet-50]="selection.isGlobal"
                 [class.text-violet-700]="selection.isGlobal"
                 [class.bg-cyan-50]="!selection.isGlobal"
                 [class.text-[var(--theme-color-secondary)]]="!selection.isGlobal"
               >
-                {{ selection.scopeName }}
+                <bdi>{{ selection.scopeName }}</bdi>
               </span>
               <span
-                class="rounded-full bg-cyan-50 px-2 py-0.5 text-[10px] font-bold text-[var(--theme-color-secondary)]"
+                class="rounded-full bg-cyan-50 px-2.5 py-1 text-[11px] font-bold text-[var(--theme-color-secondary)] ring-1 ring-cyan-200/60"
               >
                 {{ selectedQuestions().length }} {{ 'anonymousTemplates.selectedShort' | t }}
               </span>
               <span
-                class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600"
+                class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600"
               >
                 {{ availableQuestionsCount() }} {{ 'anonymousTemplates.availableShort' | t }}
               </span>
             </div>
-            <!-- <p class="mt-1 truncate text-[11px] font-semibold text-slate-500" [title]="'anonymousTemplates.questionsSelectionSubtitle' | t">
-              {{ 'anonymousTemplates.questionsSelectionSubtitle' | t }}
-            </p> -->
           </div>
         </div>
       </div>
@@ -127,80 +153,84 @@
     anonymousTemplatesStore.detailsLoading() || anonymousTemplatesStore.questionsSelectionLoading()
   ) {
     <div
-      class="flex items-center gap-2 rounded-lg border border-slate-100 bg-white p-3 text-[11px] font-semibold text-slate-600"
+      class="flex items-center justify-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white p-8 text-xs font-semibold text-slate-600 shadow-xs"
     >
       <span
-        class="h-4 w-4 animate-spin rounded-full border-2 border-[var(--theme-color-accent)]/30 border-t-[var(--theme-color-accent)]"
+        class="h-5 w-5 animate-spin rounded-full border-2 border-[var(--theme-color-accent)]/30 border-t-[var(--theme-color-accent)]"
       ></span>
       {{ 'anonymousTemplates.questionsSelectionLoading' | t }}
     </div>
   } @else {
-    <div class="grid min-w-0 gap-2.5 xl:grid-cols-[minmax(18rem,0.7fr)_minmax(0,1.3fr)]">
-      <app-card
-        class="order-2 xl:order-1"
-        [title]="'anonymousTemplates.availableQuestionsTitle' | t"
-        [subtitle]="'anonymousTemplates.availableQuestionsSubtitle' | t"
-      >
-        @if (availableGroups().length > 0) {
-          <div class="space-y-2">
-            @for (group of availableGroups(); track group.groupId) {
-              <section class="overflow-hidden rounded-lg border border-slate-200 bg-white">
-                <button
-                  type="button"
-                  class="flex w-full min-w-0 items-center gap-2 bg-slate-50 px-3 py-2.5 text-start transition hover:bg-slate-100"
-                  [attr.aria-expanded]="isAvailableGroupExpanded(group.groupId)"
-                  (click)="toggleAvailableGroup(group.groupId)"
+    <!-- Responsive 12-Column Grid for Small Laptops (1024px+) and Desktops -->
+    <div class="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-12">
+      <!-- Column 1: Available Questions Library (5 cols on lg+) -->
+      <div class="order-2 min-w-0 lg:order-1 lg:col-span-5 lg:sticky lg:top-4">
+        <app-card
+          [title]="'anonymousTemplates.availableQuestionsTitle' | t"
+          [subtitle]="'anonymousTemplates.availableQuestionsSubtitle' | t"
+        >
+          @if (availableGroups().length > 0) {
+            <div class="max-h-[68vh] space-y-2.5 overflow-y-auto pe-0.5">
+              @for (group of availableGroups(); track group.groupId) {
+                <section
+                  class="overflow-hidden rounded-xl border border-slate-200/80 bg-white transition hover:border-slate-300/80"
                 >
-                  <span
-                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[var(--theme-color-secondary)] ring-1 ring-slate-200"
+                  <button
+                    type="button"
+                    class="flex w-full min-w-0 items-center gap-2.5 bg-slate-50/80 px-3 py-2.5 text-start transition hover:bg-slate-100/80"
+                    [attr.aria-expanded]="isAvailableGroupExpanded(group.groupId)"
+                    (click)="toggleAvailableGroup(group.groupId)"
                   >
-                    <app-icon
-                      [icon]="isAvailableGroupExpanded(group.groupId) ? chevronUpIcon : plusIcon"
-                      [size]="14"
-                    />
-                  </span>
-                  <span class="min-w-0 flex-1">
                     <span
-                      class="block break-words text-sm font-black text-slate-900 [overflow-wrap:anywhere]"
+                      class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[var(--theme-color-secondary)] shadow-2xs ring-1 ring-slate-200/80"
                     >
-                      {{ groupDisplayName(group) }}
+                      <app-icon
+                        [icon]="isAvailableGroupExpanded(group.groupId) ? chevronUpIcon : plusIcon"
+                        [size]="14"
+                      />
                     </span>
-                    @if (groupSecondaryDisplayName(group)) {
+                    <span class="min-w-0 flex-1">
                       <span
-                        class="mt-0.5 block break-words text-[11px] font-semibold text-slate-500 [overflow-wrap:anywhere]"
+                        class="block break-words text-xs font-black text-slate-900 [overflow-wrap:anywhere]"
                       >
-                        {{ groupSecondaryDisplayName(group) }}
+                        <bdi>{{ groupDisplayName(group) }}</bdi>
+                      </span>
+                      @if (groupSecondaryDisplayName(group)) {
+                        <span
+                          class="mt-0.5 block break-words text-[10px] font-semibold text-slate-400 [overflow-wrap:anywhere]"
+                        >
+                          <bdi>{{ groupSecondaryDisplayName(group) }}</bdi>
+                        </span>
+                      }
+                    </span>
+                    @if (group.isGlobal) {
+                      <span
+                        class="hidden rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-bold uppercase text-violet-700 ring-1 ring-violet-200/60 sm:inline-flex"
+                      >
+                        <bdi>{{ group.scopeName }}</bdi>
                       </span>
                     }
-                  </span>
-                  @if (group.isGlobal) {
                     <span
-                      class="hidden rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-bold uppercase text-violet-700 sm:inline-flex"
+                      class="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600 ring-1 ring-slate-200/80"
                     >
-                      {{ group.scopeName }}
+                      {{ group.questions.length }}
+                      {{ 'branchTemplates.availableQuestionsCount' | t }}
                     </span>
-                  }
-                  <span
-                    class="shrink-0 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-slate-600 ring-1 ring-slate-200"
-                  >
-                    {{ group.questions.length }} {{ 'branchTemplates.availableQuestionsCount' | t }}
-                  </span>
-                </button>
+                  </button>
 
-                @if (isAvailableGroupExpanded(group.groupId)) {
-                  <div class="space-y-2 border-t border-slate-100 bg-slate-50/60 p-2.5">
-                    @for (question of group.questions; track question.questionId) {
-                      <article
-                        class="flex min-w-0 flex-col gap-3 rounded-lg border border-slate-100 bg-white p-3 md:flex-row md:items-center md:justify-between"
-                      >
-                        <div class="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center">
+                  @if (isAvailableGroupExpanded(group.groupId)) {
+                    <div class="space-y-2 border-t border-slate-100 bg-slate-50/40 p-2.5">
+                      @for (question of group.questions; track question.questionId) {
+                        <article
+                          class="flex min-w-0 items-start justify-between gap-2.5 rounded-xl border border-slate-200/70 bg-white p-2.5 shadow-2xs transition hover:border-cyan-200"
+                        >
                           <div class="min-w-0 flex-1">
                             <p
-                              class="break-words text-xs font-bold text-slate-900 [overflow-wrap:anywhere]"
+                              class="break-words text-xs font-bold leading-snug text-slate-900 [overflow-wrap:anywhere]"
                             >
-                              {{ questionText(question) }}
+                              <bdi>{{ questionText(question) }}</bdi>
                             </p>
-                            <div class="mt-1 flex flex-wrap gap-1">
+                            <div class="mt-1.5 flex flex-wrap gap-1.5">
                               <span
                                 class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600"
                               >
@@ -210,193 +240,231 @@
                                 <span
                                   class="rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-bold text-violet-700"
                                 >
-                                  {{ question.scopeName }}
+                                  <bdi>{{ question.scopeName }}</bdi>
                                 </span>
                               }
                             </div>
                           </div>
-                        </div>
 
-                        <div class="flex shrink-0 items-center justify-end">
-                          <app-button
-                            type="button"
-                            size="sm"
-                            [disabled]="!canAssignQuestions()"
-                            (pressed)="addQuestion(question)"
-                          >
-                            <app-icon [icon]="plusIcon" [size]="13" />
-                            {{ 'branchTemplates.addQuestion' | t }}
-                          </app-button>
-                        </div>
-                      </article>
-                    }
-                  </div>
-                }
-              </section>
-            }
-          </div>
-        } @else {
-          <div
-            class="rounded-lg border border-dashed border-slate-200 bg-slate-50 p-4 text-center text-[11px] font-semibold text-slate-500"
-          >
-            {{ 'anonymousTemplates.noAvailableQuestions' | t }}
-          </div>
-        }
-      </app-card>
-
-      <app-card
-        class="order-1 xl:order-2"
-        [title]="'anonymousTemplates.selectedQuestionsTitle' | t"
-        [subtitle]="'anonymousTemplates.selectedQuestionsSubtitle' | t"
-      >
-        <div
-          card-actions
-          class="inline-flex w-fit items-center gap-2 rounded-full bg-cyan-50 px-2.5 py-1 text-[11px] font-bold text-[var(--theme-color-secondary)]"
-        >
-          <app-icon [icon]="listChecksIcon" [size]="14" />
-          {{ selectedQuestions().length }} {{ 'anonymousTemplates.selectedShort' | t }}
-        </div>
-
-        @if (selectedQuestions().length > 0) {
-          <div class="max-w-full space-y-2 overflow-hidden">
-            @for (
-              question of selectedQuestions();
-              track question.questionId;
-              let index = $index;
-              let first = $first;
-              let last = $last
-            ) {
-              <article
-                class="max-w-full overflow-hidden rounded-lg border border-cyan-100 bg-white p-2 shadow-sm shadow-slate-200/50 transition"
-                draggable="true"
-                [class.opacity-60]="draggingQuestionId() === question.questionId"
-                (dragstart)="startDrag(question.questionId)"
-                (dragover)="allowDrop($event)"
-                (drop)="dropOnQuestion($event, question.questionId)"
-                (dragend)="endDrag()"
-              >
-                <div
-                  class="grid max-w-full min-w-0 gap-2 md:grid-cols-[minmax(0,1fr)_auto] md:items-start"
-                >
-                  <div
-                    class="grid min-w-0 gap-1.5 sm:grid-cols-[auto_auto_minmax(0,1fr)] sm:items-start"
-                  >
-                    <span
-                      class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cyan-50 text-xs font-bold text-[var(--theme-color-secondary)]"
-                    >
-                      {{ question.selectedOrder ?? index + 1 }}
-                    </span>
-                    <app-icon
-                      class="mt-1 hidden shrink-0 cursor-grab text-slate-300 sm:block"
-                      [icon]="gripIcon"
-                      [size]="13"
-                    />
-                    <div class="min-w-0">
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <p
-                          class="break-words text-[11px] font-bold text-slate-900 [overflow-wrap:anywhere]"
-                        >
-                          {{ questionText(question) }}
-                        </p>
-                        <span
-                          class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600"
-                        >
-                          {{ questionTypeLabel(question) }}
-                        </span>
-                        @if (question.isGlobal) {
-                          <span
-                            class="rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-bold text-violet-700"
-                          >
-                            {{ question.scopeName }}
-                          </span>
-                        }
-                      </div>
-                      <div class="mt-1 flex flex-wrap gap-1 text-[10px] font-bold text-slate-500">
-                        <span class="rounded-full bg-slate-50 px-2 py-0.5">{{
-                          questionGroupDisplayName(question)
-                        }}</span>
-                      </div>
-
-                      @if (question.options.length > 0) {
-                        <div class="mt-1 flex min-w-0 flex-wrap gap-1">
-                          @for (option of question.options; track option.optionId) {
-                            <div
-                              class="w-full min-w-0 rounded bg-slate-50 px-1.5 py-0.5 sm:w-[14rem]"
+                          <div class="shrink-0 self-center">
+                            <app-button
+                              type="button"
+                              size="sm"
+                              [disabled]="!canAssignQuestions()"
+                              (pressed)="addQuestion(question)"
                             >
-                              <div
-                                class="grid gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+                              <app-icon [icon]="plusIcon" [size]="13" />
+                              {{ 'branchTemplates.addQuestion' | t }}
+                            </app-button>
+                          </div>
+                        </article>
+                      }
+                    </div>
+                  }
+                </section>
+              }
+            </div>
+          } @else {
+            <div
+              class="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-6 text-center text-xs font-semibold text-slate-500"
+            >
+              {{ 'anonymousTemplates.noAvailableQuestions' | t }}
+            </div>
+          }
+        </app-card>
+      </div>
+
+      <!-- Column 2: Selected Questions & Conditional Logic (7 cols on lg+) -->
+      <div class="order-1 min-w-0 lg:order-2 lg:col-span-7">
+        <app-card
+          [title]="'anonymousTemplates.selectedQuestionsTitle' | t"
+          [subtitle]="'anonymousTemplates.selectedQuestionsSubtitle' | t"
+        >
+          <div
+            card-actions
+            class="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-cyan-50 px-2.5 py-1 text-[11px] font-bold text-[var(--theme-color-secondary)] ring-1 ring-cyan-200/60"
+          >
+            <app-icon [icon]="listChecksIcon" [size]="14" />
+            {{ selectedQuestions().length }} {{ 'anonymousTemplates.selectedShort' | t }}
+          </div>
+
+          <div
+            class="min-h-60 rounded-2xl border border-dashed border-slate-200/90 bg-slate-50/50 p-2.5 sm:p-3"
+          >
+            @if (selectedQuestions().length > 0) {
+              <div class="max-w-full space-y-2.5 overflow-hidden">
+                @for (
+                  question of selectedQuestions();
+                  track question.questionId;
+                  let index = $index;
+                  let first = $first;
+                  let last = $last
+                ) {
+                  <article
+                    class="group max-w-full overflow-hidden rounded-xl border border-slate-200/90 bg-white p-3 shadow-2xs transition hover:border-cyan-300/80 hover:shadow-xs"
+                    draggable="true"
+                    [class.opacity-60]="draggingQuestionId() === question.questionId"
+                    (dragstart)="startDrag(question.questionId)"
+                    (dragover)="allowDrop($event)"
+                    (drop)="dropOnQuestion($event, question.questionId)"
+                    (dragend)="endDrag()"
+                  >
+                    <div
+                      class="flex max-w-full min-w-0 flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between"
+                    >
+                      <div class="flex min-w-0 flex-1 items-start gap-2.5">
+                        <div class="flex shrink-0 items-center gap-1.5 pt-0.5">
+                          <app-icon
+                            class="hidden shrink-0 cursor-grab text-slate-300 transition group-hover:text-slate-400 group-active:cursor-grabbing sm:block"
+                            [icon]="gripIcon"
+                            [size]="15"
+                          />
+                          <span
+                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-xs font-black text-[var(--theme-color-secondary)] ring-1 ring-cyan-200/60"
+                          >
+                            {{ question.selectedOrder ?? index + 1 }}
+                          </span>
+                        </div>
+
+                        <div class="min-w-0 flex-1">
+                          <p
+                            class="break-words text-xs font-bold leading-snug text-slate-900 sm:text-[13px] [overflow-wrap:anywhere]"
+                          >
+                            <bdi>{{ questionText(question) }}</bdi>
+                          </p>
+
+                          <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                            <span
+                              class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600"
+                            >
+                              {{ questionTypeLabel(question) }}
+                            </span>
+                            @if (question.isGlobal) {
+                              <span
+                                class="rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-bold text-violet-700"
                               >
-                                <span
-                                  class="break-words text-[10px] font-bold leading-4 text-slate-700 [overflow-wrap:anywhere]"
+                                <bdi>{{ question.scopeName }}</bdi>
+                              </span>
+                            }
+                            <span
+                              class="rounded-full bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200/60"
+                            >
+                              <bdi>{{ questionGroupDisplayName(question) }}</bdi>
+                            </span>
+                          </div>
+
+                          @if (question.options.length > 0) {
+                            <div class="mt-2 flex min-w-0 flex-wrap gap-1.5">
+                              @for (option of question.options; track option.optionId) {
+                                <div
+                                  class="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50/80 px-2 py-1"
                                 >
-                                  {{ optionDisplayText(option) }}
-                                </span>
-                                <span
-                                  class="w-fit rounded-full bg-white px-1.5 py-0 text-[9px] font-bold leading-4 text-slate-600"
-                                >
-                                  {{ 'anonymousTemplates.value' | t }} {{ option.value ?? '-' }}
-                                </span>
-                              </div>
+                                  <span
+                                    class="break-words text-[10px] font-bold leading-4 text-slate-700 [overflow-wrap:anywhere]"
+                                  >
+                                    <bdi>{{ optionDisplayText(option) }}</bdi>
+                                  </span>
+                                  <span
+                                    class="shrink-0 rounded-full bg-white px-1.5 py-0 text-[9px] font-bold leading-4 text-slate-600 ring-1 ring-slate-200/60"
+                                  >
+                                    {{ 'anonymousTemplates.value' | t }} {{ option.value ?? '-' }}
+                                  </span>
+                                </div>
+                              }
                             </div>
                           }
                         </div>
-                      }
+                      </div>
+
+                      <!-- End: Required Toggle + Reorder/Remove -->
+                      <div
+                        class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 sm:justify-end sm:border-t-0 sm:pt-0"
+                      >
+                        <label
+                          class="inline-flex cursor-pointer select-none items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition"
+                          [class.border-cyan-200]="question.isRequired !== false"
+                          [class.bg-cyan-50/70]="question.isRequired !== false"
+                          [class.text-[var(--theme-color-secondary)]]="question.isRequired !== false"
+                          [class.border-slate-200]="question.isRequired === false"
+                          [class.bg-slate-50]="question.isRequired === false"
+                          [class.text-slate-500]="question.isRequired === false"
+                          [class.opacity-60]="!canAssignQuestions() || savingTemplateFlow()"
+                        >
+                          <input
+                            class="h-3.5 w-3.5 cursor-pointer rounded border-slate-300 accent-[var(--theme-color-secondary)]"
+                            type="checkbox"
+                            [checked]="question.isRequired !== false"
+                            [disabled]="!canAssignQuestions() || savingTemplateFlow()"
+                            [attr.aria-label]="
+                              ('surveyQuestions.required' | t) + ': ' + questionText(question)
+                            "
+                            (change)="setQuestionRequired(question.questionId, $event)"
+                          />
+                          <span>{{
+                            (question.isRequired === false
+                              ? 'surveyQuestions.optional'
+                              : 'surveyQuestions.required'
+                            ) | t
+                          }}</span>
+                        </label>
+
+                        <div class="inline-flex items-center gap-1">
+                          <app-button
+                            type="button"
+                            size="sm"
+                            variant="secondary"
+                            [disabled]="first || !canAssignQuestions()"
+                            (pressed)="moveQuestion(question.questionId, -1)"
+                          >
+                            <app-icon [icon]="chevronUpIcon" [size]="13" />
+                          </app-button>
+                          <app-button
+                            type="button"
+                            size="sm"
+                            variant="secondary"
+                            [disabled]="last || !canAssignQuestions()"
+                            (pressed)="moveQuestion(question.questionId, 1)"
+                          >
+                            <app-icon [icon]="chevronDownIcon" [size]="13" />
+                          </app-button>
+                          <app-button
+                            type="button"
+                            size="sm"
+                            variant="danger"
+                            [disabled]="!canAssignQuestions()"
+                            (pressed)="removeQuestion(question.questionId)"
+                          >
+                            <app-icon [icon]="trashIcon" [size]="13" />
+                          </app-button>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div class="flex shrink-0 items-center justify-end gap-1">
-                    <app-button
-                      type="button"
-                      size="sm"
-                      variant="secondary"
-                      [disabled]="first || !canAssignQuestions()"
-                      (pressed)="moveQuestion(question.questionId, -1)"
-                    >
-                      <app-icon [icon]="chevronUpIcon" [size]="13" />
-                    </app-button>
-                    <app-button
-                      type="button"
-                      size="sm"
-                      variant="secondary"
-                      [disabled]="last || !canAssignQuestions()"
-                      (pressed)="moveQuestion(question.questionId, 1)"
-                    >
-                      <app-icon [icon]="chevronDownIcon" [size]="13" />
-                    </app-button>
-                    <app-button
-                      type="button"
-                      size="sm"
-                      variant="danger"
-                      [disabled]="!canAssignQuestions()"
-                      (pressed)="removeQuestion(question.questionId)"
-                    >
-                      <app-icon [icon]="trashIcon" [size]="13" />
-                    </app-button>
-                  </div>
-                </div>
-              </article>
+                  </article>
+                }
+              </div>
+            } @else {
+              <div
+                class="flex min-h-52 flex-col items-center justify-center rounded-xl bg-white p-6 text-center text-xs font-semibold text-slate-500"
+              >
+                {{ 'anonymousTemplates.noSelectedQuestions' | t }}
+              </div>
             }
           </div>
-        } @else {
-          <div
-            class="rounded-lg border border-dashed border-slate-200 bg-slate-50 p-4 text-center text-[11px] font-semibold text-slate-500"
-          >
-            {{ 'anonymousTemplates.noSelectedQuestions' | t }}
-          </div>
-        }
 
-        @if (selectedQuestions().length > 0 && canManageQuestionConditions()) {
-          <div class="mt-3 min-w-0 border-t border-slate-100 pt-3">
-            <app-anonymous-template-conditional-logic
-              [questions]="conditionQuestions()"
-              [candidateQuestions]="conditionCandidateQuestions()"
-              [conditions]="templateConditions()"
-              (conditionsChanged)="updateDraftConditions($event)"
-              (dirtyChanged)="updateConditionsDirty($event)"
-              (relatedQuestionSelected)="addRelatedQuestion($event)"
-            />
-          </div>
-        }
-      </app-card>
+          @if (selectedQuestions().length > 0 && canManageQuestionConditions()) {
+            <div class="mt-4 min-w-0 border-t border-slate-100 pt-4">
+              <app-anonymous-template-conditional-logic
+                [questions]="conditionQuestions()"
+                [candidateQuestions]="conditionCandidateQuestions()"
+                [conditions]="templateConditions()"
+                (conditionsChanged)="updateDraftConditions($event)"
+                (dirtyChanged)="updateConditionsDirty($event)"
+                (relatedQuestionSelected)="addRelatedQuestion($event)"
+              />
+            </div>
+          }
+        </app-card>
+      </div>
     </div>
   }
 </div>
