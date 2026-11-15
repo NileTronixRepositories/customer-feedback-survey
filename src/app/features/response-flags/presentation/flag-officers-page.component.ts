@@ -11,11 +11,13 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize, forkJoin, map, Subscription } from 'rxjs';
+import { ShieldCheck } from 'lucide-angular';
 import { AuthStore } from '../../auth/presentation/state/auth.store';
 import { I18nService } from '../../../core/services/i18n.service';
 import { TranslatePipe } from '../../../shared/pipes/translate.pipe';
 import { FLAG_CAPABILITIES } from '../../../shared/models/response-flag.model';
 import { ButtonComponent } from '../../../shared/ui/button/button.component';
+import { PageHeaderComponent } from '../../../shared/ui/page-header/page-header.component';
 import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { ConfirmDialogService } from '../../../shared/ui/confirm-dialog/confirm-dialog.service';
 import {
@@ -40,6 +42,8 @@ import { feedbackError } from './feedback-error';
     DatePipe,
     ReactiveFormsModule,
     TranslatePipe,
+    ButtonComponent,
+    PageHeaderComponent,
     ModalComponent,
     ResetPasswordModalComponent,
     FeedbackPaginationComponent,
@@ -52,6 +56,7 @@ import { feedbackError } from './feedback-error';
 export class FlagOfficersPageComponent implements OnInit {
   readonly auth = inject(AuthStore);
   readonly i18n = inject(I18nService);
+  readonly headerIcon = ShieldCheck;
   private readonly api = inject(FlagOfficersService);
   private readonly departmentsApi = inject(OperatorsService);
   private readonly resetApi = inject(UserPasswordResetService);
@@ -173,6 +178,13 @@ export class FlagOfficersPageComponent implements OnInit {
     const parts = name.trim().split(/\s+/);
     if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
     return (parts[0][0] + (parts[1]?.[0] ?? '')).toUpperCase();
+  }
+
+  getRolesTooltip(officer: FlagOfficerDetails): string {
+    if (!officer?.roles?.length) return '';
+    return officer.roles
+      .map((role) => this.i18n.translate('flags.' + role.permission))
+      .join(' • ');
   }
 
   togglePassword(): void {

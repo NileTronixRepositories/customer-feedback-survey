@@ -76,16 +76,18 @@
 /* Action Icon Buttons */
 .action-btn {
   display: inline-flex;
-  height: 2.125rem; /* 34px */
-  width: 2.125rem;
+  height: 1.625rem; /* 26px */
+  width: 1.625rem;  /* 26px */
   align-items: center;
   justify-content: center;
-  border-radius: 0.6875rem;
+  border-radius: 0.4375rem;
   border: 1px solid rgba(226, 232, 240, 0.95);
   background-color: #ffffff;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   transition: all 150ms ease;
   cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.6875rem;
 }
 
 .action-btn:hover {

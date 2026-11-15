@@ -278,301 +278,240 @@
       </div>
     </div>
 
-    <!-- TABLE FOR DESKTOP & LAPTOPS (1024px and up) -->
+    <!-- TABLE FOR DESKTOP & LAPTOPS (1024px and up) - SMART COMPACT (NO SCROLL NEEDED) -->
     <div class="hidden lg:block rounded-3xl border border-slate-200/80 bg-white shadow-xs overflow-hidden">
-      <div class="overflow-x-auto custom-scrollbar">
-        <table class="w-full text-start text-xs border-collapse">
-          <thead>
-            <tr class="bg-gradient-to-r from-slate-50 via-teal-50/25 to-slate-50 border-b border-slate-200/80 text-[11px] font-black uppercase tracking-wider text-slate-600">
-              <th scope="col" class="px-4 py-3.5 text-start whitespace-nowrap min-w-[190px]">
-                <i class="fa-solid fa-user-tie text-[10px] text-slate-400 me-1.5"></i>
-                {{ 'common.name' | t }}
-              </th>
-              <th scope="col" class="px-3.5 py-3.5 text-start whitespace-nowrap min-w-[120px]">
-                <i class="fa-solid fa-at text-[10px] text-slate-400 me-1.5"></i>
-                {{ 'branches.userName' | t }}
-              </th>
-              <th scope="col" class="px-3.5 py-3.5 text-start whitespace-nowrap min-w-[170px]">
-                <i class="fa-solid fa-flag text-[10px] text-slate-400 me-1.5"></i>
-                {{ 'flags.submissionPermission' | t }}
-              </th>
-              <th scope="col" class="px-3.5 py-3.5 text-start whitespace-nowrap min-w-[180px]">
-                <i class="fa-solid fa-address-book text-[10px] text-slate-400 me-1.5"></i>
-                {{ 'common.email' | t }}
-              </th>
-              <th scope="col" class="px-3.5 py-3.5 text-start whitespace-nowrap min-w-[150px]">
-                <i class="fa-solid fa-building text-[10px] text-slate-400 me-1.5"></i>
-                {{ 'operators.department' | t }}
-              </th>
-              <th scope="col" class="px-3.5 py-3.5 text-start whitespace-nowrap min-w-[130px]">
-                <i class="fa-solid fa-user-pen text-[10px] text-slate-400 me-1.5"></i>
-                {{ 'common.createdBy' | t }}
-              </th>
-              <th scope="col" class="px-3.5 py-3.5 text-start whitespace-nowrap min-w-[110px]">
-                <i class="fa-solid fa-calendar-days text-[10px] text-slate-400 me-1.5"></i>
-                {{ 'branches.createdOn' | t }}
-              </th>
-              <th scope="col" class="px-4 py-3.5 text-end whitespace-nowrap min-w-[160px]">
-                <i class="fa-solid fa-sliders text-[10px] text-slate-400 me-1.5"></i>
-                {{ 'branches.actions' | t }}
-              </th>
+      <table class="w-full table-fixed text-start text-xs border-collapse">
+        <colgroup>
+          <col class="w-auto">
+          <col style="width: 25%;">
+          <col style="width: 25%;">
+          <col style="width: 175px;">
+        </colgroup>
+        <thead>
+          <tr class="bg-gradient-to-r from-slate-50 via-teal-50/25 to-slate-50 border-b border-slate-200/80 text-[11px] font-black uppercase tracking-wider text-slate-600">
+            <!-- 1. Operator -->
+            <th scope="col" class="px-3.5 py-3.5 text-start whitespace-nowrap">
+              <i class="fa-solid fa-user-tie text-[10px] text-slate-400 me-1.5"></i>
+              {{ 'operators.title' | t }}
+            </th>
+
+            <!-- 2. Department -->
+            <th scope="col" class="px-3 py-3.5 text-start whitespace-nowrap">
+              <i class="fa-solid fa-building text-[10px] text-slate-400 me-1.5"></i>
+              {{ 'operators.department' | t }}
+            </th>
+
+            <!-- 3. Contact -->
+            <th scope="col" class="px-3 py-3.5 text-start whitespace-nowrap">
+              <i class="fa-solid fa-address-book text-[10px] text-slate-400 me-1.5"></i>
+              {{ 'common.email' | t }}
+            </th>
+
+            <!-- 4. Actions -->
+            <th scope="col" class="px-3.5 py-3.5 text-end whitespace-nowrap">
+              <i class="fa-solid fa-sliders text-[10px] text-slate-400 me-1.5"></i>
+              {{ 'branches.actions' | t }}
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @if (operatorsStore.loading()) {
+            <tr>
+              <td colspan="4" class="py-14 text-center">
+                <i class="fa-solid fa-circle-notch fa-spin text-2xl text-[var(--theme-color-primary,#148496)] mb-2 block mx-auto"></i>
+                <span class="text-xs font-bold text-slate-400">{{ 'operators.loading' | t }}</span>
+              </td>
             </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            @if (operatorsStore.loading()) {
-              <tr>
-                <td colspan="8" class="py-14 text-center">
-                  <i class="fa-solid fa-circle-notch fa-spin text-2xl text-[var(--theme-color-primary,#148496)] mb-2 block mx-auto"></i>
-                  <span class="text-xs font-bold text-slate-400">{{ 'operators.loading' | t }}</span>
-                </td>
-              </tr>
-            } @else {
-              @for (operator of operatorsStore.operators(); track operator.operatorId) {
-                <tr class="hover:bg-slate-50/70 transition-colors group">
-                  <!-- Name with Avatar -->
-                  <td class="px-4 py-3.5">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <div class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white font-black text-xs shadow-2xs">
-                        {{ getInitials(operator) }}
-                        <span
-                          class="absolute -bottom-0.5 -end-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-white"
-                          [class.bg-emerald-500]="operator.isActive"
-                          [class.bg-slate-400]="!operator.isActive"
-                        ></span>
-                      </div>
-                      <div class="min-w-0">
-                        <span class="block font-black text-slate-900 truncate">
-                          {{ operator.nameEn }}
+          } @else {
+            @for (operator of operatorsStore.operators(); track operator.operatorId) {
+              <tr class="hover:bg-slate-50/70 transition-colors group">
+                <!-- 1. Operator: Avatar, Name, @username, and Status -->
+                <td class="px-3.5 py-3">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white font-black text-xs shadow-2xs">
+                      {{ getInitials(operator) }}
+                      <span
+                        class="absolute -bottom-0.5 -end-0.5 h-2 w-2 rounded-full ring-2 ring-white"
+                        [class.bg-emerald-500]="operator.isActive"
+                        [class.bg-slate-400]="!operator.isActive"
+                        [title]="(operator.isActive ? 'common.active' : 'branches.inactive') | t"
+                      ></span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <span class="block font-black text-xs text-slate-900 truncate" [title]="operator.nameEn">
+                        {{ operator.nameEn }}
+                      </span>
+                      @if (operator.nameAr) {
+                        <span class="block text-[10px] font-semibold text-slate-500 truncate" [title]="operator.nameAr">
+                          {{ operator.nameAr }}
                         </span>
-                        @if (operator.nameAr) {
-                          <span class="block text-[11px] font-semibold text-slate-500 truncate">
-                            {{ operator.nameAr }}
-                          </span>
-                        }
+                      }
+                      <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
+                        <span dir="ltr" class="font-mono text-[10px] text-slate-400 truncate max-w-[100px]" [title]="'@' + operator.userName">
+                          @{{ operator.userName }}
+                        </span>
+                        <span class="text-slate-300">·</span>
                         <span
-                          class="mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-bold"
-                          [class.bg-emerald-50]="operator.isActive"
-                          [class.text-emerald-700]="operator.isActive"
-                          [class.border]="true"
-                          [class.border-emerald-200/60]="operator.isActive"
-                          [class.bg-slate-100]="!operator.isActive"
-                          [class.text-slate-600]="!operator.isActive"
-                          [class.border-slate-200]="!operator.isActive"
+                          class="text-[10px] font-bold shrink-0"
+                          [class.text-emerald-600]="operator.isActive"
+                          [class.text-slate-400]="!operator.isActive"
                         >
-                          <span
-                            class="h-1 w-1 rounded-full"
-                            [class.bg-emerald-500]="operator.isActive"
-                            [class.animate-pulse]="operator.isActive"
-                            [class.bg-slate-400]="!operator.isActive"
-                          ></span>
                           {{ (operator.isActive ? 'common.active' : 'branches.inactive') | t }}
                         </span>
                       </div>
                     </div>
-                  </td>
+                  </div>
+                </td>
 
-                  <!-- Username -->
-                  <td class="px-3.5 py-3.5">
-                    <span dir="ltr" class="inline-flex items-center gap-1 rounded-lg bg-slate-100/90 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-700 border border-slate-200/60">
-                      <i class="fa-solid fa-at text-[10px] text-slate-400"></i>
-                      <span>{{ operator.userName }}</span>
+                <!-- 2. Department -->
+                <td class="px-3 py-3">
+                  <span class="inline-flex items-center gap-1.5 font-bold text-xs text-slate-700 min-w-0 max-w-full" [title]="operator.departmentNameEn || '-'">
+                    <i class="fa-solid fa-building text-[10px] text-teal-600/70 shrink-0"></i>
+                    <span class="truncate"><bdi>{{ operator.departmentNameEn || '-' }}</bdi></span>
+                  </span>
+                  @if (operator.departmentNameAr) {
+                    <span class="block text-[10px] text-slate-400 ps-4 truncate" [title]="operator.departmentNameAr">
+                      <bdi>{{ operator.departmentNameAr }}</bdi>
                     </span>
-                  </td>
+                  }
+                </td>
 
-                  <!-- Flag Submission Permission -->
-                  <td class="px-3.5 py-3.5">
-                    <div class="space-y-1.5">
-                      @if (operator.canCreateFlagsOnSubmit) {
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 border border-emerald-200/80 shadow-2xs">
-                          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                          <i class="fa-solid fa-flag text-[9px] text-emerald-600"></i>
-                          <span>{{ 'flags.enabled' | t }}</span>
-                        </span>
-                      } @else {
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 border border-slate-200/80">
-                          <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
-                          <i class="fa-regular fa-flag text-[9px] text-slate-400"></i>
-                          <span>{{ 'flags.disabled' | t }}</span>
-                        </span>
-                      }
-
-                      @if (canToggleFlags()) {
-                        <div>
-                          <button
-                            type="button"
-                            class="inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-bold transition shadow-2xs active:scale-95 disabled:opacity-50 cursor-pointer"
-                            [class.border]="true"
-                            [class.border-rose-200]="operator.canCreateFlagsOnSubmit"
-                            [class.bg-rose-50]="operator.canCreateFlagsOnSubmit"
-                            [class.text-rose-700]="operator.canCreateFlagsOnSubmit"
-                            [class.hover:bg-rose-100]="operator.canCreateFlagsOnSubmit"
-                            [class.border-teal-200]="!operator.canCreateFlagsOnSubmit"
-                            [class.bg-teal-50]="!operator.canCreateFlagsOnSubmit"
-                            [class.text-teal-800]="!operator.canCreateFlagsOnSubmit"
-                            [class.hover:bg-teal-100]="!operator.canCreateFlagsOnSubmit"
-                            [disabled]="operatorsStore.flagSubmissionUpdatingId() !== null"
-                            (click)="toggleFlags(operator)"
-                          >
-                            @if (operatorsStore.flagSubmissionUpdatingId() === operator.operatorId) {
-                              <i class="fa-solid fa-circle-notch fa-spin text-[9px]"></i>
-                            } @else {
-                              <i [class]="operator.canCreateFlagsOnSubmit ? 'fa-solid fa-ban text-[9px]' : 'fa-solid fa-check text-[9px]'"></i>
-                            }
-                            <span>{{ (operator.canCreateFlagsOnSubmit ? 'flags.disableSubmission' : 'flags.enableSubmission') | t }}</span>
-                          </button>
-                        </div>
-                      }
-                    </div>
-                  </td>
-
-                  <!-- Email & Phone -->
-                  <td class="px-3.5 py-3.5 text-slate-700">
-                    <div class="space-y-1">
+                <!-- 3. Contact -->
+                <td class="px-3 py-3 text-slate-700">
+                  <div class="space-y-0.5 min-w-0">
+                    <a
+                      [href]="'mailto:' + operator.email"
+                      class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[var(--theme-color-primary,#148496)] transition min-w-0"
+                      [title]="operator.email"
+                    >
+                      <i class="fa-solid fa-envelope text-[10px] text-slate-400 shrink-0"></i>
+                      <span dir="ltr" class="truncate">{{ operator.email }}</span>
+                    </a>
+                    @if (operator.phoneNumber) {
                       <a
-                        [href]="'mailto:' + operator.email"
-                        class="flex items-center gap-1.5 text-[11px] font-bold text-slate-600 hover:text-[var(--theme-color-primary,#148496)] transition"
+                        [href]="'tel:' + operator.phoneNumber"
+                        class="flex items-center gap-1.5 text-[10px] font-medium text-slate-400 hover:text-slate-700 transition min-w-0"
+                        [title]="operator.phoneNumber"
                       >
-                        <i class="fa-solid fa-envelope text-[11px] text-slate-400 shrink-0"></i>
-                        <span dir="ltr" class="truncate max-w-[170px]">{{ operator.email }}</span>
+                        <i class="fa-solid fa-phone text-[9px] text-slate-400 shrink-0"></i>
+                        <span dir="ltr" class="truncate">{{ operator.phoneNumber }}</span>
                       </a>
-                      @if (operator.phoneNumber) {
-                        <a
-                          [href]="'tel:' + operator.phoneNumber"
-                          class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 hover:text-slate-800 transition"
-                        >
-                          <i class="fa-solid fa-phone text-[11px] text-slate-400 shrink-0"></i>
-                          <span dir="ltr">{{ operator.phoneNumber }}</span>
-                        </a>
-                      }
-                    </div>
-                  </td>
-
-                  <!-- Department -->
-                  <td class="px-3.5 py-3.5">
-                    <span class="inline-flex items-center gap-1.5 font-bold text-slate-700">
-                      <i class="fa-solid fa-building text-xs text-teal-600/70 shrink-0"></i>
-                      <span class="truncate"><bdi>{{ operator.departmentNameEn || '-' }}</bdi></span>
-                    </span>
-                    @if (operator.departmentNameAr) {
-                      <span class="block text-[10px] text-slate-400 ps-4.5 truncate">
-                        <bdi>{{ operator.departmentNameAr }}</bdi>
-                      </span>
                     }
-                  </td>
+                  </div>
+                </td>
 
-                  <!-- Created By -->
-                  <td class="px-3.5 py-3.5 text-slate-600">
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600">
-                      <i class="fa-solid fa-user-pen text-[10px] text-slate-400 shrink-0"></i>
-                      <span class="truncate"><bdi>{{ createdByName(operator) }}</bdi></span>
-                    </span>
-                  </td>
+                <!-- 4. Action Buttons -->
+                <td class="px-3.5 py-3 text-end whitespace-nowrap">
+                  <div class="flex items-center justify-end gap-1">
+                    <!-- View Details Button -->
+                    <button
+                      type="button"
+                      class="action-btn text-teal-600 hover:bg-teal-50 hover:border-teal-200"
+                      [title]="'operators.operatorDetails' | t"
+                      (click)="openViewOperator(operator)"
+                    >
+                      <i class="fa-solid fa-eye"></i>
+                    </button>
 
-                  <!-- Created On -->
-                  <td class="px-3.5 py-3.5 text-slate-700 whitespace-nowrap text-[11px] font-medium">
-                    <span class="inline-flex items-center gap-1.5">
-                      <i class="fa-solid fa-calendar-days text-[10px] text-slate-400 shrink-0"></i>
-                      <span dir="ltr" class="[unicode-bidi:isolate]">{{ operator.createdOnUtc ? (operator.createdOnUtc | date: 'mediumDate') : '-' }}</span>
-                    </span>
-                  </td>
+                    <!-- Manage Templates -->
+                    @if (operator.isActive) {
+                      <button
+                        type="button"
+                        class="action-btn text-indigo-600 hover:bg-indigo-50 hover:border-indigo-200"
+                        [title]="'operators.manageTemplates' | t"
+                        (click)="openOperatorTemplates(operator)"
+                      >
+                        <i class="fa-solid fa-file-lines"></i>
+                      </button>
+                    }
 
-                  <!-- Action Buttons -->
-                  <td class="px-4 py-3.5 text-end whitespace-nowrap">
-                    <div class="flex items-center justify-end gap-1.5">
-                      @if (operator.isActive) {
-                        <button
-                          type="button"
-                          class="action-btn text-teal-600 hover:bg-teal-50 hover:border-teal-200"
-                          [title]="'operators.manageTemplates' | t"
-                          (click)="openOperatorTemplates(operator)"
-                        >
-                          <i class="fa-solid fa-file-lines text-xs"></i>
-                        </button>
-                      }
-                      @if (canResetPassword(operator)) {
-                        <button
-                          type="button"
-                          class="action-btn text-amber-600 hover:bg-amber-50 hover:border-amber-200"
-                          [title]="'users.resetPassword' | t"
-                          (click)="openResetPassword(operator)"
-                        >
-                          <i class="fa-solid fa-key text-xs"></i>
-                        </button>
-                      }
-                      @if (operator.isActive) {
-                        <button
-                          type="button"
-                          class="action-btn text-sky-600 hover:bg-sky-50 hover:border-sky-200"
-                          [title]="'common.edit' | t"
-                          (click)="openEditOperator(operator)"
-                        >
-                          <i class="fa-solid fa-pen-to-square text-xs"></i>
-                        </button>
-                      }
-                      @if (canDeactivate(operator)) {
-                        <button
-                          type="button"
-                          class="action-btn text-rose-600 hover:bg-rose-50 hover:border-rose-200"
-                          [title]="'operators.deactivateAction' | t"
-                          [disabled]="operatorsStore.deactivating()"
-                          (click)="deactivateOperator(operator)"
-                        >
-                          @if (operatorsStore.deactivating()) {
-                            <i class="fa-solid fa-circle-notch fa-spin text-xs"></i>
-                          } @else {
-                            <i class="fa-solid fa-user-slash text-xs"></i>
-                          }
-                        </button>
-                      }
-                      @if (canRestore(operator)) {
-                        <button
-                          type="button"
-                          class="action-btn text-emerald-600 hover:bg-emerald-50 hover:border-emerald-200"
-                          [title]="'operators.activateAction' | t"
-                          [disabled]="operatorsStore.restoring()"
-                          (click)="restoreOperator(operator)"
-                        >
-                          @if (operatorsStore.restoring()) {
-                            <i class="fa-solid fa-circle-notch fa-spin text-xs"></i>
-                          } @else {
-                            <i class="fa-solid fa-user-check text-xs"></i>
-                          }
-                        </button>
-                      }
-                      @if (!operator.isActive && !canRestore(operator)) {
-                        <span class="text-xs font-semibold text-slate-400">-</span>
-                      }
+                    <!-- Reset Password -->
+                    @if (canResetPassword(operator)) {
+                      <button
+                        type="button"
+                        class="action-btn text-amber-600 hover:bg-amber-50 hover:border-amber-200"
+                        [title]="'users.resetPassword' | t"
+                        (click)="openResetPassword(operator)"
+                      >
+                        <i class="fa-solid fa-key"></i>
+                      </button>
+                    }
+
+                    <!-- Edit -->
+                    @if (operator.isActive) {
+                      <button
+                        type="button"
+                        class="action-btn text-sky-600 hover:bg-sky-50 hover:border-sky-200"
+                        [title]="'common.edit' | t"
+                        (click)="openEditOperator(operator)"
+                      >
+                        <i class="fa-solid fa-pen-to-square"></i>
+                      </button>
+                    }
+
+                    <!-- Deactivate -->
+                    @if (canDeactivate(operator)) {
+                      <button
+                        type="button"
+                        class="action-btn text-rose-600 hover:bg-rose-50 hover:border-rose-200"
+                        [title]="'operators.deactivateAction' | t"
+                        [disabled]="operatorsStore.deactivating()"
+                        (click)="deactivateOperator(operator)"
+                      >
+                        @if (operatorsStore.deactivating()) {
+                          <i class="fa-solid fa-circle-notch fa-spin"></i>
+                        } @else {
+                          <i class="fa-solid fa-user-xmark"></i>
+                        }
+                      </button>
+                    }
+
+                    <!-- Restore -->
+                    @if (canRestore(operator)) {
+                      <button
+                        type="button"
+                        class="action-btn text-emerald-600 hover:bg-emerald-50 hover:border-emerald-200"
+                        [title]="'operators.activateAction' | t"
+                        [disabled]="operatorsStore.restoring()"
+                        (click)="restoreOperator(operator)"
+                      >
+                        @if (operatorsStore.restoring()) {
+                          <i class="fa-solid fa-circle-notch fa-spin"></i>
+                        } @else {
+                          <i class="fa-solid fa-user-check"></i>
+                        }
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="py-14 text-center">
+                  <div class="empty-state-box max-w-md mx-auto p-6 rounded-2xl">
+                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-[var(--theme-color-primary,#148496)] border border-teal-200/80 mb-3.5 shadow-xs">
+                      <i class="fa-solid fa-users-slash text-2xl"></i>
                     </div>
-                  </td>
-                </tr>
-              } @empty {
-                <tr>
-                  <td colspan="8" class="py-14 text-center">
-                    <div class="empty-state-box max-w-md mx-auto p-6 rounded-2xl">
-                      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-[var(--theme-color-primary,#148496)] border border-teal-200/80 mb-3.5 shadow-xs">
-                        <i class="fa-solid fa-users-slash text-2xl"></i>
-                      </div>
-                      <h3 class="text-sm font-black text-slate-800 mb-1">
-                        {{ 'common.noRecords' | t }}
-                      </h3>
-                      @if (canCreateOperator()) {
-                        <button
-                          type="button"
-                          class="inline-flex items-center gap-1.5 mt-3 rounded-xl bg-[var(--theme-color-primary,#148496)] px-4 py-2 text-xs font-bold text-white shadow-2xs hover:opacity-95 cursor-pointer"
-                          (click)="openCreateOperator()"
-                        >
-                          <i class="fa-solid fa-user-plus text-xs"></i>
-                          <span>{{ 'operators.createAction' | t }}</span>
-                        </button>
-                      }
-                    </div>
-                  </td>
-                </tr>
-              }
+                    <h3 class="text-sm font-black text-slate-800 mb-1">
+                      {{ 'common.noRecords' | t }}
+                    </h3>
+                    @if (canCreateOperator()) {
+                      <button
+                        type="button"
+                        class="inline-flex items-center gap-1.5 mt-3 rounded-xl bg-[var(--theme-color-primary,#148496)] px-4 py-2 text-xs font-bold text-white shadow-2xs hover:opacity-95 cursor-pointer"
+                        (click)="openCreateOperator()"
+                      >
+                        <i class="fa-solid fa-user-plus text-xs"></i>
+                        <span>{{ 'operators.createAction' | t }}</span>
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
             }
-          </tbody>
-        </table>
-      </div>
+          }
+        </tbody>
+      </table>
     </div>
 
     <!-- CARDS FOR MOBILE & TABLETS (< 1024px) -->
@@ -692,10 +631,18 @@
 
             <!-- Action Toolbar for Mobile -->
             <div class="flex flex-wrap items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+              <button
+                type="button"
+                class="action-btn text-teal-600 hover:bg-teal-50 hover:border-teal-200"
+                [title]="'operators.operatorDetails' | t"
+                (click)="openViewOperator(operator)"
+              >
+                <i class="fa-solid fa-eye text-xs"></i>
+              </button>
               @if (operator.isActive) {
                 <button
                   type="button"
-                  class="action-btn text-teal-600 hover:bg-teal-50 hover:border-teal-200"
+                  class="action-btn text-indigo-600 hover:bg-indigo-50 hover:border-indigo-200"
                   [title]="'operators.manageTemplates' | t"
                   (click)="openOperatorTemplates(operator)"
                 >
@@ -1448,4 +1395,202 @@
       </div>
     }
   </div>
+</app-modal>
+
+<!-- 6. VIEW OPERATOR DETAILS MODAL -->
+<app-modal
+  [title]="'operators.operatorDetails' | t"
+  [subtitle]="'operators.operatorDetailsSubtitle' | t"
+  [open]="viewModalOpen()"
+  icon="fa-solid fa-id-card"
+  size="md"
+  (closed)="closeViewOperator()"
+>
+  @if (selectedViewOperator(); as operator) {
+    <div class="space-y-4 text-xs" [attr.dir]="i18n.direction()">
+      <!-- Header Identity Banner -->
+      <div
+        class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-gradient-to-r from-teal-50/70 via-cyan-50/40 to-slate-50 border border-teal-100"
+      >
+        <div
+          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white font-black text-sm shadow-2xs"
+        >
+          {{ getInitials(operator) }}
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="font-black text-sm text-slate-900 truncate">
+              {{ operator.nameEn }}
+            </h3>
+            @if (operator.nameAr) {
+              <span class="text-xs font-bold text-slate-500">
+                ({{ operator.nameAr }})
+              </span>
+            }
+            <span
+              class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black"
+              [class.bg-emerald-50]="operator.isActive"
+              [class.text-emerald-800]="operator.isActive"
+              [class.border]="true"
+              [class.border-emerald-200]="operator.isActive"
+              [class.bg-slate-100]="!operator.isActive"
+              [class.text-slate-600]="!operator.isActive"
+              [class.border-slate-200]="!operator.isActive"
+            >
+              <span
+                class="h-1.5 w-1.5 rounded-full"
+                [class.bg-emerald-500]="operator.isActive"
+                [class.animate-pulse]="operator.isActive"
+                [class.bg-slate-400]="!operator.isActive"
+              ></span>
+              {{ (operator.isActive ? 'common.active' : 'branches.inactive') | t }}
+            </span>
+          </div>
+          <span
+            dir="ltr"
+            class="block font-mono text-[11px] font-bold text-slate-500 mt-0.5 w-fit"
+          >
+            @{{ operator.userName }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Detail Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Department -->
+        <div class="rounded-xl border border-slate-200/70 bg-slate-50/80 p-3.5">
+          <span class="text-slate-400 font-bold block mb-1">
+            <i class="fa-solid fa-building text-[10px] me-1 text-[var(--theme-color-primary,#148496)]"></i>
+            {{ 'operators.department' | t }}
+          </span>
+          <span class="font-black text-slate-800 block"><bdi>{{ operator.departmentNameEn || '-' }}</bdi></span>
+          @if (operator.departmentNameAr) {
+            <span class="text-[11px] font-semibold text-slate-500 block mt-0.5"><bdi>{{ operator.departmentNameAr }}</bdi></span>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="rounded-xl border border-slate-200/70 bg-slate-50/80 p-3.5">
+          <span class="text-slate-400 font-bold block mb-1">
+            <i class="fa-solid fa-envelope text-[10px] me-1 text-[var(--theme-color-primary,#148496)]"></i>
+            {{ 'common.email' | t }}
+          </span>
+          <span dir="ltr" class="font-bold text-slate-800 truncate block text-start">{{
+            operator.email
+          }}</span>
+        </div>
+
+        <!-- Phone -->
+        <div class="rounded-xl border border-slate-200/70 bg-slate-50/80 p-3.5">
+          <span class="text-slate-400 font-bold block mb-1">
+            <i class="fa-solid fa-phone text-[10px] me-1 text-[var(--theme-color-primary,#148496)]"></i>
+            {{ 'operators.phoneNumber' | t }}
+          </span>
+          <span dir="ltr" class="font-bold text-slate-800 block w-fit">{{
+            operator.phoneNumber || '—'
+          }}</span>
+        </div>
+
+        <!-- Created On -->
+        <div class="rounded-xl border border-slate-200/70 bg-slate-50/80 p-3.5">
+          <span class="text-slate-400 font-bold block mb-1">
+            <i class="fa-solid fa-calendar-days text-[10px] me-1 text-[var(--theme-color-primary,#148496)]"></i>
+            {{ 'branches.createdOn' | t }}
+          </span>
+          <span dir="ltr" class="font-bold text-slate-700 block w-fit">{{
+            operator.createdOnUtc ? (operator.createdOnUtc | date: 'medium') : '—'
+          }}</span>
+        </div>
+
+        <!-- Created By -->
+        <div class="rounded-xl border border-slate-200/70 bg-slate-50/80 p-3.5">
+          <span class="text-slate-400 font-bold block mb-1">
+            <i class="fa-solid fa-user-pen text-[10px] me-1 text-[var(--theme-color-primary,#148496)]"></i>
+            {{ 'common.createdBy' | t }}
+          </span>
+          <span class="font-bold text-slate-800 block"><bdi>{{ createdByName(operator) }}</bdi></span>
+        </div>
+
+        <!-- Flag Submission Capability -->
+        <div class="rounded-xl border border-slate-200/70 bg-slate-50/80 p-3.5">
+          <span class="text-slate-400 font-bold block mb-1.5">
+            <i class="fa-solid fa-flag text-[10px] me-1 text-[var(--theme-color-primary,#148496)]"></i>
+            {{ 'flags.submissionPermission' | t }}
+          </span>
+          <div class="flex items-center justify-between gap-2">
+            @if (operator.canCreateFlagsOnSubmit) {
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 border border-emerald-200/80 shadow-2xs">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <i class="fa-solid fa-flag text-[9px] text-emerald-600"></i>
+                <span>{{ 'flags.enabled' | t }}</span>
+              </span>
+            } @else {
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-600 border border-slate-200/80">
+                <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+                <i class="fa-regular fa-flag text-[9px] text-slate-400"></i>
+                <span>{{ 'flags.disabled' | t }}</span>
+              </span>
+            }
+
+            @if (canToggleFlags()) {
+              <button
+                type="button"
+                class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[10px] font-bold transition shadow-2xs active:scale-95 disabled:opacity-50 cursor-pointer"
+                [class.border]="true"
+                [class.border-rose-200]="operator.canCreateFlagsOnSubmit"
+                [class.bg-rose-50]="operator.canCreateFlagsOnSubmit"
+                [class.text-rose-700]="operator.canCreateFlagsOnSubmit"
+                [class.hover:bg-rose-100]="operator.canCreateFlagsOnSubmit"
+                [class.border-teal-200]="!operator.canCreateFlagsOnSubmit"
+                [class.bg-teal-50]="!operator.canCreateFlagsOnSubmit"
+                [class.text-teal-800]="!operator.canCreateFlagsOnSubmit"
+                [class.hover:bg-teal-100]="!operator.canCreateFlagsOnSubmit"
+                [disabled]="operatorsStore.flagSubmissionUpdatingId() !== null"
+                (click)="toggleFlags(operator)"
+              >
+                @if (operatorsStore.flagSubmissionUpdatingId() === operator.operatorId) {
+                  <i class="fa-solid fa-circle-notch fa-spin text-[9px]"></i>
+                } @else {
+                  <i [class]="operator.canCreateFlagsOnSubmit ? 'fa-solid fa-ban text-[9px]' : 'fa-solid fa-check text-[9px]'"></i>
+                }
+                <span>{{ (operator.canCreateFlagsOnSubmit ? 'flags.disableSubmission' : 'flags.enableSubmission') | t }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="modal-form-footer pt-3 flex items-center justify-between">
+        <button
+          type="button"
+          class="inline-flex h-9.5 items-center justify-center rounded-xl border border-slate-200/90 bg-white px-5 text-xs font-bold text-slate-700 shadow-2xs transition hover:bg-slate-50 cursor-pointer"
+          (click)="closeViewOperator()"
+        >
+          {{ 'common.close' | t }}
+        </button>
+
+        <div class="flex items-center gap-2">
+          @if (operator.isActive) {
+            <button
+              type="button"
+              class="inline-flex h-9.5 items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/80 px-3.5 text-xs font-bold text-indigo-700 shadow-2xs hover:bg-indigo-100 cursor-pointer"
+              (click)="closeViewOperator(); openOperatorTemplates(operator)"
+            >
+              <i class="fa-solid fa-file-lines text-xs"></i>
+              <span>{{ 'operators.manageTemplates' | t }}</span>
+            </button>
+            <button
+              type="button"
+              class="inline-flex h-9.5 items-center justify-center gap-1.5 rounded-xl bg-[var(--theme-color-primary,#148496)] px-4 text-xs font-bold text-white shadow-2xs hover:opacity-95 cursor-pointer"
+              (click)="closeViewOperator(); openEditOperator(operator)"
+            >
+              <i class="fa-solid fa-pen-to-square text-xs"></i>
+              <span>{{ 'common.edit' | t }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
 </app-modal>

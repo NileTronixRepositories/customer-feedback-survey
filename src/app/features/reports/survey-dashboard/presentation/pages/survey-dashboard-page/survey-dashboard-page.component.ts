@@ -96,7 +96,6 @@ export interface QuestionGroupSectionData {
 }
 
 import { BestRatedQuestionsComponent } from '../../../../../../shared/ui/best-rated-questions/best-rated-questions.component';
-import { HistoricalAvailabilityCardComponent } from '../../../../../../shared/ui/historical-availability-card/historical-availability-card.component';
 import { HistoricalWarningBannerComponent } from '../../../../../../shared/ui/historical-warning-banner/historical-warning-banner.component';
 
 Chart.register(...registerables);
@@ -117,7 +116,6 @@ Chart.register(...registerables);
     DashboardSummaryActionsComponent,
     TranslatePipe,
     BestRatedQuestionsComponent,
-    HistoricalAvailabilityCardComponent,
     HistoricalWarningBannerComponent,
   ],
   templateUrl: './survey-dashboard-page.component.html',

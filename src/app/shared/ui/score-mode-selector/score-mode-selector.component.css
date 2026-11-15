@@ -1,7 +1,9 @@
 :host {
   display: inline-block;
+  max-width: 100%;
 }
 
 .mode-btn {
   user-select: none;
+  white-space: nowrap;
 }

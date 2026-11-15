@@ -1,8 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { Calculator } from 'lucide-angular';
 import { I18nService } from '../../../core/services/i18n.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
-import { IconComponent } from '../icon/icon.component';
 import {
   SCORE_CALCULATION_MODES,
   ScoreCalculationMode,
@@ -11,13 +9,13 @@ import {
 @Component({
   selector: 'app-score-mode-selector',
   standalone: true,
-  imports: [IconComponent, TranslatePipe],
+  imports: [TranslatePipe],
   templateUrl: './score-mode-selector.component.html',
   styleUrl: './score-mode-selector.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ScoreModeSelectorComponent {
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
 
   readonly selectedMode = input<ScoreCalculationMode>('RootQuestions');
   readonly size = input<'sm' | 'md'>('sm');
@@ -27,9 +25,21 @@ export class ScoreModeSelectorComponent {
   readonly modeChange = output<ScoreCalculationMode>();
 
   readonly modes = SCORE_CALCULATION_MODES;
-  readonly calculatorIcon = Calculator;
 
   readonly isRtl = computed(() => this.i18n.isRtl());
+
+  getModeIcon(mode: ScoreCalculationMode): string {
+    switch (mode) {
+      case 'RootQuestions':
+        return 'fa-solid fa-list-check';
+      case 'LowestConditionLevel':
+        return 'fa-solid fa-diagram-project';
+      case 'AllAnsweredQuestions':
+        return 'fa-solid fa-layer-group';
+      default:
+        return 'fa-solid fa-calculator';
+    }
+  }
 
   selectMode(mode: ScoreCalculationMode): void {
     if (this.disabled() || this.selectedMode() === mode) {

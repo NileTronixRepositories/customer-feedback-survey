@@ -124,7 +124,7 @@ export class AnonymousTemplateDetailsPageComponent implements OnInit {
   private readonly authStore = inject(AuthStore);
   private readonly document = inject(DOCUMENT);
   private readonly formBuilder = inject(FormBuilder);
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
   private readonly location = inject(Location);
   private readonly route = inject(ActivatedRoute);
   private readonly toast = inject(ToastService);

@@ -1,245 +1,443 @@
-<div class="w-full min-w-0 max-w-full space-y-4 overflow-x-hidden">
-  <app-page-header
-    [title]="'systemDashboard.title' | t"
-    [description]="'systemDashboard.eyebrow' | t"
-    [icon]="barChartIcon"
+<div class="w-full min-w-0 max-w-full space-y-4 sm:space-y-5 animate-enter" [attr.dir]="i18n.direction()">
+  <!-- 1. EXECUTIVE HERO HEADER -->
+  <section
+    class="executive-hero-card rounded-3xl border border-slate-200/90 bg-white p-4.5 sm:p-6 shadow-xs relative overflow-hidden"
   >
-    <a
-      class="filter-toggle-btn"
-      routerLink="/reports/system-responses"
-    >
-      <app-icon [icon]="barChartIcon" [size]="14" />
-      {{ 'systemDashboard.allResponses' | t }}
-    </a>
-    <button
-      class="filter-toggle-btn"
-      type="button"
-      (click)="toggleAdvancedFilters()"
-    >
-      <app-icon [icon]="filtersIcon" [size]="14" />
-      {{
-        advancedFiltersOpen()
-          ? ('systemDashboard.hideFilters' | t)
-          : ('systemDashboard.showFilters' | t)
-      }}
-    </button>
-  </app-page-header>
-
-  <div
-    class="grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none"
-    [class.grid-rows-[1fr]]="advancedFiltersOpen()"
-    [class.grid-rows-[0fr]]="!advancedFiltersOpen()"
-    [class.opacity-100]="advancedFiltersOpen()"
-    [class.opacity-0]="!advancedFiltersOpen()"
-  >
-    <div class="min-h-0 overflow-hidden">
-    <section class="dashboard-card rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60">
-      <form
-        class="flex flex-col gap-3 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none sm:flex-row sm:flex-wrap sm:items-end"
-        [formGroup]="filtersForm"
-        (ngSubmit)="applyFilters()"
-        [class.translate-y-0]="advancedFiltersOpen()"
-        [class.-translate-y-2]="!advancedFiltersOpen()"
-        [class.pointer-events-none]="!advancedFiltersOpen()"
-        [attr.aria-hidden]="!advancedFiltersOpen()"
-        [attr.inert]="advancedFiltersOpen() ? null : ''"
-      >
-        <label class="filter-label flex-1 min-w-[130px]">
-          <span class="filter-label-text">{{ 'systemDashboard.from' | t }}</span>
-          <input
-            class="filter-control"
-            type="date"
-            formControlName="from"
-          />
-        </label>
-        <label class="filter-label flex-1 min-w-[130px]">
-          <span class="filter-label-text">{{ 'systemDashboard.to' | t }}</span>
-          <input
-            class="filter-control"
-            type="date"
-            formControlName="to"
-          />
-        </label>
-        <label class="filter-label flex-[1.3] min-w-[160px]">
-          <span class="filter-label-text">{{ 'systemDashboard.branch' | t }}</span>
-          <select
-            class="filter-control filter-select"
-            formControlName="branchId"
-          >
-            <option value="">{{ 'systemDashboard.allBranches' | t }}</option>
-            @for (branch of store.branches(); track branch.id) {
-              <option [value]="branch.id">{{ branchOptionName(branch) }}</option>
-            }
-          </select>
-        </label>
-        <label class="filter-label flex-[1.3] min-w-[160px]">
-          <span class="filter-label-text">{{ 'systemDashboard.department' | t }}</span>
-          <select
-            class="filter-control filter-select"
-            formControlName="departmentId"
-          >
-            <option value="">{{ 'systemDashboard.allDepartments' | t }}</option>
-            @for (department of store.departments(); track department.id) {
-              <option [value]="department.id">{{ departmentOptionName(department) }}</option>
-            }
-          </select>
-        </label>
-        <label class="filter-label flex-1 min-w-[120px]">
-          <span class="filter-label-text">{{ 'systemDashboard.group' | t }}</span>
-          <select
-            class="filter-control filter-select"
-            formControlName="groupBy"
-          >
-            <option value="Day">{{ 'systemDashboard.day' | t }}</option>
-            <option value="Month">{{ 'systemDashboard.month' | t }}</option>
-          </select>
-        </label>
-        <div class="flex items-center gap-2 pt-1 sm:pt-0 shrink-0 self-end">
-          <app-button type="submit" size="md" [loading]="store.dashboardLoading()">
-            <app-icon [icon]="searchIcon" [size]="14" />
-            {{ 'systemDashboard.apply' | t }}
-          </app-button>
-          <app-button type="button" size="md" variant="secondary" (pressed)="clearFilters()">
-            {{ 'systemDashboard.clear' | t }}
-          </app-button>
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between relative z-10">
+      <!-- Title, Badge & Icon -->
+      <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+        <div
+          class="flex h-12 w-12 sm:h-13 sm:w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--theme-color-primary,#148496)] to-[var(--theme-color-secondary,#0f6f7f)] text-white shadow-md shadow-teal-950/15 ring-4 ring-teal-500/10"
+        >
+          <i class="fa-solid fa-chart-pie text-xl sm:text-2xl"></i>
         </div>
-      </form>
-    </section>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-900 truncate">
+              {{ 'systemDashboard.title' | t }}
+            </h1>
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[11px] font-black bg-teal-50 text-[var(--theme-color-primary,#148496)] border border-teal-200/70 shadow-2xs"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-teal-500 animate-pulse"></span>
+              <i class="fa-solid fa-chart-line text-[10px]"></i>
+              <span class="truncate">{{ 'systemDashboard.eyebrow' | t }}</span>
+            </span>
+          </div>
+          <p class="text-xs font-semibold text-slate-500 mt-1 truncate">
+            {{ 'systemDashboard.questionGroupSatisfactionHint' | t }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Buttons (All Responses & Filter Toggle) -->
+      <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap shrink-0">
+        <a
+          routerLink="/reports/system-responses"
+          class="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white px-4 text-xs font-bold text-slate-700 shadow-2xs transition hover:bg-slate-50 hover:border-slate-300 active:scale-95 cursor-pointer"
+        >
+          <i class="fa-solid fa-table-list text-slate-500 text-xs"></i>
+          <span>{{ 'systemDashboard.allResponses' | t }}</span>
+        </a>
+
+        <button
+          type="button"
+          (click)="toggleAdvancedFilters()"
+          class="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200/90 bg-white px-4 text-xs font-bold text-slate-700 shadow-2xs transition hover:bg-slate-50 hover:border-slate-300 active:scale-95 cursor-pointer"
+        >
+          <i
+            class="fa-solid fa-sliders text-xs transition-transform duration-200"
+            [class.text-[var(--theme-color-primary,#148496)]]="advancedFiltersOpen()"
+            [class.rotate-90]="!advancedFiltersOpen()"
+          ></i>
+          <span>
+            {{
+              advancedFiltersOpen()
+                ? ('systemDashboard.hideFilters' | t)
+                : ('systemDashboard.showFilters' | t)
+            }}
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <app-score-mode-selector
-    [selectedMode]="filtersForm.controls.scoreCalculationMode.value"
-    (modeChange)="onScoreModeChange($event)"
-  />
+  <!-- 2. UNIFIED DASHBOARD COMMAND PANEL (Filters + Control Ribbon + Historical Availability) -->
+  <section
+    class="rounded-3xl border border-slate-200/90 bg-white shadow-xs overflow-hidden transition-all"
+  >
+    <!-- Part A: Collapsible Advanced Filters Form -->
+    <div
+      class="grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none"
+      [class.grid-rows-[1fr]]="advancedFiltersOpen()"
+      [class.grid-rows-[0fr]]="!advancedFiltersOpen()"
+      [class.opacity-100]="advancedFiltersOpen()"
+      [class.opacity-0]="!advancedFiltersOpen()"
+    >
+      <div class="min-h-0 overflow-hidden">
+        <form
+          class="p-3 sm:p-3.5"
+          [formGroup]="filtersForm"
+          (ngSubmit)="applyFilters()"
+          [attr.aria-hidden]="!advancedFiltersOpen()"
+          [attr.inert]="advancedFiltersOpen() ? null : ''"
+        >
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 items-end gap-2.5">
+            <!-- 1. From Date -->
+            <div class="space-y-1">
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                <i class="fa-solid fa-calendar-day text-[10px] text-slate-400"></i>
+                <span>{{ 'systemDashboard.from' | t }}</span>
+              </label>
+              <input
+                class="form-input-executive"
+                type="date"
+                formControlName="from"
+              />
+            </div>
 
+            <!-- 2. To Date -->
+            <div class="space-y-1">
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                <i class="fa-solid fa-calendar-check text-[10px] text-slate-400"></i>
+                <span>{{ 'systemDashboard.to' | t }}</span>
+              </label>
+              <input
+                class="form-input-executive"
+                type="date"
+                formControlName="to"
+              />
+            </div>
+
+            <!-- 3. Branch -->
+            <div class="space-y-1">
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                <i class="fa-solid fa-building text-[10px] text-slate-400"></i>
+                <span>{{ 'systemDashboard.branch' | t }}</span>
+              </label>
+              <div class="relative flex items-center">
+                <select
+                  class="form-select-executive"
+                  formControlName="branchId"
+                >
+                  <option value="">{{ 'systemDashboard.allBranches' | t }}</option>
+                  @for (branch of store.branches(); track branch.id) {
+                    <option [value]="branch.id">{{ branchOptionName(branch) }}</option>
+                  }
+                </select>
+                <span class="pointer-events-none absolute end-2.5 inset-y-0 flex items-center justify-center text-slate-400">
+                  <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- 4. Department -->
+            <div class="space-y-1">
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                <i class="fa-solid fa-sitemap text-[10px] text-slate-400"></i>
+                <span>{{ 'systemDashboard.department' | t }}</span>
+              </label>
+              <div class="relative flex items-center">
+                <select
+                  class="form-select-executive"
+                  formControlName="departmentId"
+                >
+                  <option value="">{{ 'systemDashboard.allDepartments' | t }}</option>
+                  @for (department of store.departments(); track department.id) {
+                    <option [value]="department.id">{{ departmentOptionName(department) }}</option>
+                  }
+                </select>
+                <span class="pointer-events-none absolute end-2.5 inset-y-0 flex items-center justify-center text-slate-400">
+                  <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- 5. Grouping (Day / Month) -->
+            <div class="space-y-1">
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                <i class="fa-solid fa-layer-group text-[10px] text-slate-400"></i>
+                <span>{{ 'systemDashboard.group' | t }}</span>
+              </label>
+              <div class="relative flex items-center">
+                <select
+                  class="form-select-executive"
+                  formControlName="groupBy"
+                >
+                  <option value="Day">{{ 'systemDashboard.day' | t }}</option>
+                  <option value="Month">{{ 'systemDashboard.month' | t }}</option>
+                </select>
+                <span class="pointer-events-none absolute end-2.5 inset-y-0 flex items-center justify-center text-slate-400">
+                  <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- 6. Action Buttons (Integrated Inline, No Empty Waste) -->
+            <div class="flex items-center gap-1.5 pt-1 sm:pt-0">
+              <button
+                type="submit"
+                class="flex-1 inline-flex h-8.5 items-center justify-center gap-1.5 rounded-lg bg-[var(--theme-color-primary,#148496)] text-xs font-bold text-white transition hover:opacity-90 active:scale-95 cursor-pointer disabled:opacity-50"
+                [disabled]="store.dashboardLoading()"
+              >
+                @if (store.dashboardLoading()) {
+                  <i class="fa-solid fa-circle-notch fa-spin text-xs"></i>
+                } @else {
+                  <i class="fa-solid fa-filter text-[10px]"></i>
+                }
+                <span>{{ 'systemDashboard.apply' | t }}</span>
+              </button>
+              <button
+                type="button"
+                class="inline-flex h-8.5 px-3 items-center justify-center gap-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200/80 text-xs font-semibold transition active:scale-95 cursor-pointer"
+                (click)="clearFilters()"
+                [title]="'systemDashboard.clear' | t"
+              >
+                <i class="fa-solid fa-arrow-rotate-left text-[11px] text-slate-400"></i>
+                <span class="sm:inline">{{ 'systemDashboard.clear' | t }}</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Part B: Unified Ribbon Toolbar (Score Mode + Live Feedback Counters) -->
+    <div
+      class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-3.5 py-2.5 sm:px-4.5 sm:py-3 bg-slate-50/60 border-t border-slate-100/90"
+    >
+      <!-- Right side (RTL) / Left side (LTR): Score Mode Selector -->
+      <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap min-w-0">
+        <div class="flex items-center gap-1.5 px-1 shrink-0 text-slate-700">
+          <i class="fa-solid fa-calculator text-[var(--theme-color-primary,#148496)] text-xs"></i>
+          <span class="text-xs font-bold">{{ 'systemDashboard.scoreCalculationMode' | t }}</span>
+        </div>
+        <app-score-mode-selector
+          [selectedMode]="filtersForm.controls.scoreCalculationMode.value"
+          [showIcon]="false"
+          size="sm"
+          (modeChange)="onScoreModeChange($event)"
+        />
+      </div>
+
+      <!-- Left side (RTL) / Right side (LTR): Feedback Counts -->
+      @if (store.dashboard(); as dashboard) {
+        <div class="flex items-center gap-2 shrink-0">
+          <app-dashboard-feedback-counts
+            [counts]="dashboard.summary"
+            [actions]="dashboard.summaryActions"
+          />
+        </div>
+      }
+    </div>
+
+    <!-- Part C: Historical Availability Section -->
+    @if (store.dashboard()?.availability; as availability) {
+      <div class="border-t border-slate-100/90 p-3 sm:p-3.5 bg-white">
+        <app-historical-availability-card [availability]="availability" [embedded]="true" />
+      </div>
+    }
+  </section>
+
+  <!-- 4. DASHBOARD CONTENT & STATES -->
   @if (store.dashboardLoading()) {
-    <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-      @for (item of [1,2,3,4]; track item) {
-        <div class="dashboard-card h-28 animate-pulse rounded-xl border border-slate-200 bg-white"></div>
+    <!-- Loading skeleton -->
+    <section class="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+      @for (item of [1, 2, 3, 4]; track item) {
+        <div
+          class="h-28 animate-pulse rounded-2xl border border-slate-200/80 bg-white shadow-xs p-4 space-y-3"
+        >
+          <div class="h-3 w-20 bg-slate-200/70 rounded-md"></div>
+          <div class="h-6 w-16 bg-slate-200/90 rounded-md"></div>
+          <div class="h-2.5 w-28 bg-slate-100 rounded-md"></div>
+        </div>
       }
     </section>
   } @else if (store.dashboardError()) {
-    <section class="dashboard-card rounded-xl border border-rose-100 bg-rose-50 p-4 text-xs font-semibold text-rose-700">
-      <div class="flex items-center gap-2">
-        <app-icon [icon]="alertTriangleIcon" [size]="16" />
-        <span>{{ store.dashboardError() ?? '' | t }}</span>
-      </div>
+    <!-- Error banner -->
+    <section
+      role="alert"
+      class="flex items-center gap-2.5 rounded-2xl border border-rose-200 bg-rose-50/90 p-4 text-xs font-bold text-rose-700 shadow-2xs animate-enter"
+    >
+      <i class="fa-solid fa-triangle-exclamation text-rose-500 text-sm shrink-0"></i>
+      <span>{{ store.dashboardError() ?? '' | t }}</span>
     </section>
   } @else if (store.dashboard(); as dashboard) {
-    <app-dashboard-feedback-counts [counts]="dashboard.summary" [actions]="dashboard.summaryActions" />
-
+    <!-- Historical Mode Unavailable Warning -->
     @if (dashboard.requestedModeAvailable === false) {
       <app-historical-warning-banner />
     }
 
-    @if (dashboard.availability) {
-      <app-historical-availability-card [availability]="dashboard.availability" />
-    }
 
+    <!-- Empty State -->
     @if (store.dashboardEmpty()) {
-      <section class="dashboard-card rounded-xl border border-dashed border-slate-200 bg-white p-8 text-center">
-        <div class="flex flex-col items-center gap-2">
-          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-400">
-            <app-icon [icon]="barChartIcon" [size]="20" />
-          </div>
-          <p class="text-sm font-black text-slate-500">{{ 'systemDashboard.empty' | t }}</p>
+      <section
+        class="rounded-3xl border border-slate-200/80 bg-white p-8 sm:p-12 text-center shadow-xs"
+      >
+        <div
+          class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-[var(--theme-color-primary,#148496)] border border-teal-200/80 mb-3.5 shadow-xs"
+        >
+          <i class="fa-solid fa-chart-column text-2xl"></i>
         </div>
+        <h3 class="text-sm sm:text-base font-black text-slate-800 mb-1">
+          {{ 'systemDashboard.empty' | t }}
+        </h3>
+        <p class="text-xs font-semibold text-slate-400 max-w-md mx-auto mb-4 leading-relaxed">
+          {{ 'systemDashboard.noResponses' | t }}
+        </p>
+        @if (hasActiveFilters()) {
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-50 hover:border-slate-300 transition active:scale-95 cursor-pointer"
+            (click)="clearFilters()"
+          >
+            <i class="fa-solid fa-arrow-rotate-left text-xs text-slate-500"></i>
+            <span>{{ 'systemDashboard.clear' | t }}</span>
+          </button>
+        }
       </section>
     } @else {
-      <section class="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <!-- 5. 4 KPI SUMMARY CARDS -->
+      <section class="grid min-w-0 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+        <!-- Card 1: Branches -->
         @if (branchMetrics(); as m) {
-          <article class="group dashboard-card min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60 transition-all hover:-translate-y-0.5 hover:border-cyan-200 hover:shadow-md">
+          <article
+            class="group stat-card min-w-0 rounded-2xl border border-slate-200/90 bg-white p-4.5 shadow-xs"
+          >
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
-                <p class="text-[10px] font-black uppercase tracking-wide text-slate-400">
+                <p class="text-[10px] font-black uppercase tracking-wider text-slate-400">
                   {{ 'systemDashboard.branches' | t }}
                 </p>
-                <p class="mt-1 text-xl font-black text-slate-950">{{ m.active }}<span class="text-sm font-bold text-slate-400">/{{ m.total }}</span></p>
-                <p class="mt-0.5 text-[11px] font-semibold text-slate-500">
+                <p class="mt-1 text-2xl font-black text-slate-900 tracking-tight">
+                  {{ m.active
+                  }}<span class="text-sm font-bold text-slate-400">/{{ m.total }}</span>
+                </p>
+                <p class="mt-1 text-[11px] font-semibold text-slate-500">
                   {{ m.activePercentage }}% {{ 'systemDashboard.active' | t }} &middot;
                   {{ m.inactive }} {{ 'systemDashboard.inactive' | t }}
                 </p>
               </div>
-              <div class="dashboard-icon-box flex shrink-0 items-center justify-center rounded-lg bg-cyan-50 p-2.5 text-[var(--theme-color-accent)]">
-                <app-icon [icon]="buildingIcon" [size]="20" />
+              <div
+                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[var(--theme-color-primary,#148496)] border border-teal-200/70 shadow-2xs transition group-hover:scale-105"
+              >
+                <i class="fa-solid fa-building text-lg"></i>
               </div>
             </div>
-            <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100">
-              <div class="h-full rounded-full bg-[var(--theme-color-accent)] transition-all duration-700" [style.width.%]="m.activePercentage"></div>
+            <div class="mt-3.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
+              <div
+                class="h-full rounded-full bg-[var(--theme-color-primary,#148496)] transition-all duration-700"
+                [style.width.%]="m.activePercentage"
+              ></div>
             </div>
           </article>
         }
 
+        <!-- Card 2: Departments & Operators -->
         @if (orgMetrics(); as m) {
-          <article class="group dashboard-card min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60 transition-all hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-md">
+          <article
+            class="group stat-card min-w-0 rounded-2xl border border-slate-200/90 bg-white p-4.5 shadow-xs"
+          >
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
-                <p class="text-[10px] font-black uppercase tracking-wide text-slate-400">
+                <p class="text-[10px] font-black uppercase tracking-wider text-slate-400">
                   {{ 'systemDashboard.departmentsAndOperators' | t }}
                 </p>
-                <p class="mt-1 text-xl font-black text-slate-950">{{ m.departments }}</p>
-                <p class="mt-0.5 text-[11px] font-semibold text-slate-500">
+                <p class="mt-1 text-2xl font-black text-slate-900 tracking-tight">
+                  {{ m.departments }}
+                </p>
+                <p class="mt-1 text-[11px] font-semibold text-slate-500">
                   {{ m.activeDepartments }} {{ 'systemDashboard.active' | t }} &middot;
                   {{ m.operators }} {{ 'systemDashboard.operators' | t }}
                 </p>
               </div>
-              <div class="dashboard-icon-box flex shrink-0 items-center justify-center rounded-lg bg-violet-50 p-2.5 text-violet-600">
-                <app-icon [icon]="usersIcon" [size]="20" />
+              <div
+                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600 border border-violet-200/70 shadow-2xs transition group-hover:scale-105"
+              >
+                <i class="fa-solid fa-users text-lg"></i>
               </div>
             </div>
           </article>
         }
 
+        <!-- Card 3: Templates -->
         @if (templateMetrics(); as m) {
-          <article class="group dashboard-card min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60 transition-all hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md">
+          <article
+            class="group stat-card min-w-0 rounded-2xl border border-slate-200/90 bg-white p-4.5 shadow-xs"
+          >
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
-                <p class="text-[10px] font-black uppercase tracking-wide text-slate-400">
+                <p class="text-[10px] font-black uppercase tracking-wider text-slate-400">
                   {{ 'systemDashboard.templates' | t }}
                 </p>
-                <p class="mt-1 text-xl font-black text-slate-950">{{ m.active }}<span class="text-sm font-bold text-slate-400">/{{ m.total }}</span></p>
-                <p class="mt-0.5 text-[11px] font-semibold text-slate-500">
+                <p class="mt-1 text-2xl font-black text-slate-900 tracking-tight">
+                  {{ m.active
+                  }}<span class="text-sm font-bold text-slate-400">/{{ m.total }}</span>
+                </p>
+                <p class="mt-1 text-[11px] font-semibold text-slate-500">
                   {{ m.activePercentage }}% {{ 'systemDashboard.active' | t }}
                 </p>
               </div>
-              <div class="dashboard-icon-box flex shrink-0 items-center justify-center rounded-lg bg-emerald-50 p-2.5 text-emerald-600">
-                <app-icon [icon]="fileTextIcon" [size]="20" />
+              <div
+                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/70 shadow-2xs transition group-hover:scale-105"
+              >
+                <i class="fa-solid fa-file-lines text-lg"></i>
               </div>
             </div>
-            <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100">
-              <div class="h-full rounded-full bg-emerald-500 transition-all duration-700" [style.width.%]="m.activePercentage"></div>
+            <div class="mt-3.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
+              <div
+                class="h-full rounded-full bg-emerald-500 transition-all duration-700"
+                [style.width.%]="m.activePercentage"
+              ></div>
             </div>
           </article>
         }
 
+        <!-- Card 4: Responses & Quality -->
         @if (responseMetrics(); as m) {
-          <article class="group dashboard-card min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60 transition-all hover:-translate-y-0.5 hover:border-amber-200 hover:shadow-md">
+          <article
+            class="group stat-card min-w-0 rounded-2xl border border-slate-200/90 bg-white p-4.5 shadow-xs"
+          >
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
-                <p class="text-[10px] font-black uppercase tracking-wide text-slate-400">
+                <p class="text-[10px] font-black uppercase tracking-wider text-slate-400">
                   {{ 'systemDashboard.responsesAndQuality' | t }}
                 </p>
-                <p class="mt-1 flex items-center gap-1 text-xl font-black text-slate-950">
+                <p class="mt-1 flex items-center gap-1.5 text-2xl font-black text-slate-900 tracking-tight">
                   {{ m.total }}
-                  <span class="text-sm font-bold text-emerald-600">{{ scoreLabel(m.averageScore, m.hasScoreData) }}</span>
+                  <span class="text-xs font-bold text-emerald-600 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/60">
+                    {{ scoreLabel(m.averageScore, m.hasScoreData) }}
+                  </span>
                 </p>
-                <p class="mt-0.5 flex items-center gap-2 text-[11px] font-semibold text-slate-500">
-                  <span class="flex items-center gap-1"><app-icon [icon]="alertTriangleIcon" [size]="12" class="text-amber-500" />{{ m.complaints }}</span>
-                  <span class="flex items-center gap-1"><app-icon [icon]="micIcon" [size]="12" class="text-cyan-500" />{{ m.voice }}</span>
+                <p class="mt-1 flex items-center gap-3 text-[11px] font-semibold text-slate-500">
+                  <span class="inline-flex items-center gap-1">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-500 text-xs"></i>
+                    <span>{{ m.complaints }}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <i class="fa-solid fa-microphone text-teal-600 text-xs"></i>
+                    <span>{{ m.voice }}</span>
+                  </span>
                 </p>
               </div>
-              <div class="dashboard-icon-box flex shrink-0 items-center justify-center rounded-lg bg-amber-50 p-2.5 text-amber-600">
-                <app-icon [icon]="barChartIcon" [size]="20" />
+              <div
+                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-200/70 shadow-2xs transition group-hover:scale-105"
+              >
+                <i class="fa-solid fa-chart-simple text-lg"></i>
               </div>
             </div>
           </article>
         }
       </section>
 
-      <section class="dashboard-card rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60">
-        <h2 class="mb-4 text-sm font-black text-slate-950">
-          {{ 'dashboardDrillDown.satisfactionDistribution' | t }}
+      <!-- 6. SATISFACTION DISTRIBUTION -->
+      <section
+        class="rounded-3xl border border-slate-200/90 bg-white p-4.5 sm:p-5 shadow-xs"
+      >
+        <h2 class="mb-4 text-xs sm:text-sm font-black text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-chart-bar text-[var(--theme-color-primary,#148496)]"></i>
+          <span>{{ 'dashboardDrillDown.satisfactionDistribution' | t }}</span>
         </h2>
         <app-satisfaction-distribution
           [items]="dashboard.charts.satisfactionDistribution"
@@ -255,27 +453,40 @@
         />
       </section>
 
-      <section class="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(24rem,0.85fr)]">
-        <section class="dashboard-card rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60 transition-all hover:shadow-md">
-          <div class="mb-4 flex items-center gap-2">
-            <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-50 text-[var(--theme-color-accent)]">
-              <app-icon [icon]="trendingUpIcon" [size]="15" />
+      <!-- 7. SATISFACTION TREND & BRANCH PERFORMANCE -->
+      <section
+        class="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(24rem,0.85fr)]"
+      >
+        <!-- Satisfaction Trend -->
+        <section
+          class="rounded-3xl border border-slate-200/90 bg-white p-4.5 sm:p-5 shadow-xs transition-all hover:shadow-md"
+        >
+          <div class="mb-4 flex items-center gap-2.5">
+            <div
+              class="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-[var(--theme-color-primary,#148496)] border border-teal-200/70"
+            >
+              <i class="fa-solid fa-arrow-trend-up text-xs"></i>
             </div>
-            <h2 class="text-sm font-black text-slate-950">{{ 'systemDashboard.satisfactionTrend' | t }}</h2>
+            <h2 class="text-xs sm:text-sm font-black text-slate-900">
+              {{ 'systemDashboard.satisfactionTrend' | t }}
+            </h2>
           </div>
           <div class="min-w-0 space-y-3">
             @for (point of dashboard.satisfactionTrend; track point.period) {
               @let score = point.averageScorePercentage;
-              @let barColor = score >= 80 ? 'bg-emerald-500' : (score >= 60 ? 'bg-amber-500' : 'bg-rose-500');
+              @let barColor =
+                score >= 80 ? 'bg-emerald-500' : score >= 60 ? 'bg-amber-500' : 'bg-rose-500';
               <button
-                class="group w-full min-w-0 text-start"
+                class="group w-full min-w-0 text-start p-2 rounded-xl transition hover:bg-slate-50 cursor-pointer"
                 type="button"
                 [disabled]="!point.detailsNavigation"
                 [title]="('customInputs.visitTime' | t) + ': ' + point.period"
                 (click)="openNavigation(point.detailsNavigation, point.period)"
               >
-                <div class="mb-1 flex min-w-0 flex-col gap-1 text-[11px] sm:flex-row sm:items-center sm:justify-between">
-                  <span class="font-bold text-slate-600">{{ point.period }}</span>
+                <div
+                  class="mb-1.5 flex min-w-0 flex-col gap-1 text-[11px] sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <span class="font-bold text-slate-700">{{ point.period }}</span>
                   <span class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span class="font-black text-slate-900">{{ score | number: '1.0-1' }}%</span>
                     <span class="text-[10px] font-semibold text-slate-400">
@@ -283,211 +494,311 @@
                     </span>
                   </span>
                 </div>
-                <span class="flex h-3 overflow-hidden rounded-full bg-slate-100">
-                  <span class="h-full rounded-full transition-all duration-700 ease-out {{ barColor }}" [style.width.%]="score"></span>
+                <span class="flex h-2.5 overflow-hidden rounded-full bg-slate-100">
+                  <span
+                    class="h-full rounded-full transition-all duration-700 ease-out {{ barColor }}"
+                    [style.width.%]="score"
+                  ></span>
                 </span>
               </button>
             } @empty {
-              <p class="rounded-lg bg-slate-50 p-6 text-center text-xs font-semibold text-slate-500">
+              <p
+                class="rounded-2xl bg-slate-50/80 p-8 text-center text-xs font-semibold text-slate-400"
+              >
                 {{ 'systemDashboard.noTrendData' | t }}
               </p>
             }
           </div>
         </section>
 
-        <section class="dashboard-card rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60 transition-all hover:shadow-md">
-          <div class="mb-4 flex items-center gap-2">
-            <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
-              <app-icon [icon]="buildingIcon" [size]="15" />
+        <!-- Branch Performance -->
+        <section
+          class="rounded-3xl border border-slate-200/90 bg-white p-4.5 sm:p-5 shadow-xs transition-all hover:shadow-md"
+        >
+          <div class="mb-4 flex items-center gap-2.5">
+            <div
+              class="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-50 text-violet-600 border border-violet-200/70"
+            >
+              <i class="fa-solid fa-building text-xs"></i>
             </div>
-            <h2 class="text-sm font-black text-slate-950">{{ 'systemDashboard.branchPerformance' | t }}</h2>
+            <h2 class="text-xs sm:text-sm font-black text-slate-900">
+              {{ 'systemDashboard.branchPerformance' | t }}
+            </h2>
           </div>
-          <div class="space-y-2 md:hidden">
+
+          <!-- Mobile Cards (< 768px) -->
+          <div class="space-y-2.5 md:hidden">
             @for (branch of dashboard.branchPerformance; track branch.branchId) {
               <button
-                class="w-full rounded-lg border border-slate-100 bg-slate-50/70 p-3 text-start"
+                class="w-full rounded-2xl border border-slate-200/80 bg-slate-50/50 p-3.5 text-start transition hover:bg-slate-100/60 cursor-pointer"
                 type="button"
                 [disabled]="!branch.detailsNavigation"
                 (click)="openNavigation(branch.detailsNavigation, branchName(branch))"
               >
                 <div class="flex items-start justify-between gap-3">
                   <div class="min-w-0">
-                    <p class="break-words text-xs font-black text-slate-950 [overflow-wrap:anywhere]">
+                    <p
+                      class="break-words text-xs font-black text-slate-900 [overflow-wrap:anywhere]"
+                    >
                       {{ branchName(branch) }}
                     </p>
-                    <p class="mt-0.5 text-[10px] font-semibold text-slate-400">{{ branch.branchCode }}</p>
+                    <p class="mt-0.5 text-[10px] font-semibold text-slate-400 font-mono">
+                      {{ branch.branchCode }}
+                    </p>
                   </div>
                   <span
-                    class="shrink-0 rounded-md px-2 py-1 text-[10px] font-black"
+                    class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-black"
                     [class.bg-rose-50]="branch.riskLevel === 'HighRisk'"
                     [class.text-rose-700]="branch.riskLevel === 'HighRisk'"
+                    [class.border]="true"
+                    [class.border-rose-200]="branch.riskLevel === 'HighRisk'"
                     [class.bg-amber-50]="branch.riskLevel === 'MediumRisk'"
                     [class.text-amber-700]="branch.riskLevel === 'MediumRisk'"
+                    [class.border-amber-200]="branch.riskLevel === 'MediumRisk'"
                     [class.bg-emerald-50]="branch.riskLevel === 'Healthy'"
                     [class.text-emerald-700]="branch.riskLevel === 'Healthy'"
+                    [class.border-emerald-200]="branch.riskLevel === 'Healthy'"
                   >
                     {{ riskLabel(branch.riskLevel) }}
                   </span>
                 </div>
                 <div class="mt-3 grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
-                  <div class="rounded-md bg-white p-2">
-                    <p class="text-[9px] uppercase text-slate-400">{{ 'systemDashboard.responsesHeader' | t }}</p>
-                    <p class="mt-1 text-slate-900">{{ branch.responsesCount }}</p>
+                  <div class="rounded-xl bg-white p-2 border border-slate-100 shadow-2xs">
+                    <p class="text-[9px] uppercase font-semibold text-slate-400">
+                      {{ 'systemDashboard.responsesHeader' | t }}
+                    </p>
+                    <p class="mt-1 text-slate-900 font-black">{{ branch.responsesCount }}</p>
                   </div>
-                  <div class="rounded-md bg-white p-2">
-                    <p class="text-[9px] uppercase text-slate-400">{{ 'systemDashboard.score' | t }}</p>
-                    <p class="mt-1 text-slate-900">{{ branch.averageScorePercentage | number: '1.0-1' }}%</p>
+                  <div class="rounded-xl bg-white p-2 border border-slate-100 shadow-2xs">
+                    <p class="text-[9px] uppercase font-semibold text-slate-400">
+                      {{ 'systemDashboard.score' | t }}
+                    </p>
+                    <p class="mt-1 text-slate-900 font-black">
+                      {{ branch.averageScorePercentage | number: '1.0-1' }}%
+                    </p>
                   </div>
-                  <div class="rounded-md bg-white p-2">
-                    <p class="text-[9px] uppercase text-slate-400">{{ 'systemDashboard.complaints' | t }}</p>
-                    <p class="mt-1 text-slate-900">{{ branch.complaintsCount }}<app-dashboard-feedback-counts [counts]="branch" [compact]="true" /></p>
+                  <div class="rounded-xl bg-white p-2 border border-slate-100 shadow-2xs">
+                    <p class="text-[9px] uppercase font-semibold text-slate-400">
+                      {{ 'systemDashboard.complaints' | t }}
+                    </p>
+                    <p class="mt-1 text-slate-900 font-black">
+                      {{ branch.complaintsCount
+                      }}<app-dashboard-feedback-counts [counts]="branch" [compact]="true" />
+                    </p>
                   </div>
-                </div>
-                <div class="mt-3 h-2 overflow-hidden rounded-full bg-white">
-                  <div
-                    class="h-full rounded-full"
-                    [class.bg-emerald-500]="branch.averageScorePercentage >= 80"
-                    [class.bg-amber-500]="branch.averageScorePercentage >= 60 && branch.averageScorePercentage < 80"
-                    [class.bg-rose-500]="branch.averageScorePercentage < 60"
-                    [style.width.%]="branch.averageScorePercentage"
-                  ></div>
                 </div>
               </button>
             } @empty {
-              <p class="rounded-lg bg-slate-50 p-6 text-center text-xs font-semibold text-slate-500">
+              <p
+                class="rounded-2xl bg-slate-50/80 p-8 text-center text-xs font-semibold text-slate-400"
+              >
                 {{ 'systemDashboard.noBranchPerformance' | t }}
               </p>
             }
           </div>
-          <div class="hidden overflow-x-auto rounded-lg border border-slate-100 md:block">
-            <div class="inline-block min-w-full">
-              <table class="w-full min-w-[36rem]">
-                <thead>
-                  <tr class="border-b border-slate-100 text-[10px] font-bold uppercase text-slate-400">
-                    <th class="px-3 pb-2 text-start">{{ 'systemDashboard.branch' | t }}</th>
-                    <th class="px-3 pb-2 text-start">{{ 'systemDashboard.responsesHeader' | t }}</th>
-                    <th class="px-3 pb-2 text-start">{{ 'systemDashboard.score' | t }}</th>
-                    <th class="px-3 pb-2 text-start">{{ 'systemDashboard.complaints' | t }}</th>
-                    <th class="px-3 pb-2 text-start">{{ 'systemDashboard.risk' | t }}</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100/80">
-                  @for (branch of dashboard.branchPerformance; track branch.branchId) {
-                    <tr
-                      class="transition hover:bg-slate-50/70"
-                      [class.cursor-pointer]="branch.detailsNavigation"
-                      [attr.tabindex]="branch.detailsNavigation ? 0 : null"
-                      (click)="openNavigation(branch.detailsNavigation, branchName(branch))"
-                      (keydown.enter)="openNavigation(branch.detailsNavigation, branchName(branch))"
-                    >
-                      <td class="px-3 py-2.5">
-                        <div class="flex flex-col">
-                          <span class="text-[13px] font-black text-slate-950">{{ branchName(branch) }}</span>
-                          <span class="text-[10px] font-semibold text-slate-400">{{ branch.branchCode }}</span>
-                        </div>
-                      </td>
-                      <td class="px-3 py-2.5 text-[13px] font-bold text-slate-700">{{ branch.responsesCount }}</td>
-                      <td class="px-3 py-2.5">
-                        <div class="flex items-center gap-2">
-                          <span class="h-2 w-12 overflow-hidden rounded-full bg-slate-100">
-                            <span class="block h-full rounded-full"
-                              [class.bg-emerald-500]="branch.averageScorePercentage >= 80"
-                              [class.bg-amber-500]="branch.averageScorePercentage >= 60 && branch.averageScorePercentage < 80"
-                              [class.bg-rose-500]="branch.averageScorePercentage < 60"
-                              [style.width.%]="branch.averageScorePercentage">
-                            </span>
+
+          <!-- Desktop Table (md and up) -->
+          <div
+            class="hidden overflow-x-auto rounded-2xl border border-slate-200/80 md:block shadow-2xs"
+          >
+            <table class="w-full text-start text-xs border-collapse">
+              <thead>
+                <tr
+                  class="bg-gradient-to-r from-slate-50 via-teal-50/25 to-slate-50 border-b border-slate-200/80 text-[10px] font-black uppercase tracking-wider text-slate-600"
+                >
+                  <th class="px-3.5 py-3 text-start">{{ 'systemDashboard.branch' | t }}</th>
+                  <th class="px-3.5 py-3 text-start">
+                    {{ 'systemDashboard.responsesHeader' | t }}
+                  </th>
+                  <th class="px-3.5 py-3 text-start">{{ 'systemDashboard.score' | t }}</th>
+                  <th class="px-3.5 py-3 text-start">{{ 'systemDashboard.complaints' | t }}</th>
+                  <th class="px-3.5 py-3 text-start">{{ 'systemDashboard.risk' | t }}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                @for (branch of dashboard.branchPerformance; track branch.branchId) {
+                  <tr
+                    class="transition hover:bg-slate-50/70"
+                    [class.cursor-pointer]="branch.detailsNavigation"
+                    [attr.tabindex]="branch.detailsNavigation ? 0 : null"
+                    (click)="openNavigation(branch.detailsNavigation, branchName(branch))"
+                    (keydown.enter)="openNavigation(branch.detailsNavigation, branchName(branch))"
+                  >
+                    <td class="px-3.5 py-3">
+                      <div class="flex flex-col">
+                        <span class="text-xs font-black text-slate-900">{{
+                          branchName(branch)
+                        }}</span>
+                        <span class="text-[10px] font-semibold text-slate-400 font-mono">{{
+                          branch.branchCode
+                        }}</span>
+                      </div>
+                    </td>
+                    <td class="px-3.5 py-3 text-xs font-bold text-slate-700">
+                      {{ branch.responsesCount }}
+                    </td>
+                    <td class="px-3.5 py-3">
+                      <div class="flex items-center gap-2">
+                        <span class="h-2 w-12 overflow-hidden rounded-full bg-slate-100">
+                          <span
+                            class="block h-full rounded-full"
+                            [class.bg-emerald-500]="branch.averageScorePercentage >= 80"
+                            [class.bg-amber-500]="
+                              branch.averageScorePercentage >= 60 &&
+                              branch.averageScorePercentage < 80
+                            "
+                            [class.bg-rose-500]="branch.averageScorePercentage < 60"
+                            [style.width.%]="branch.averageScorePercentage"
+                          >
                           </span>
-                          <span class="text-[13px] font-black text-slate-900">{{ branch.averageScorePercentage | number: '1.0-1' }}%</span>
-                        </div>
-                      </td>
-                      <td class="px-3 py-2.5 text-[13px] font-bold text-slate-600">{{ branch.complaintsCount }}<app-dashboard-feedback-counts [counts]="branch" [compact]="true" /></td>
-                      <td class="px-3 py-2.5">
-                        <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-black"
-                          [class.bg-rose-50]="branch.riskLevel === 'HighRisk'"
-                          [class.text-rose-700]="branch.riskLevel === 'HighRisk'"
-                          [class.bg-amber-50]="branch.riskLevel === 'MediumRisk'"
-                          [class.text-amber-700]="branch.riskLevel === 'MediumRisk'"
-                          [class.bg-emerald-50]="branch.riskLevel === 'Healthy'"
-                          [class.text-emerald-700]="branch.riskLevel === 'Healthy'"
-                        >
-                          @if (branch.riskLevel === 'HighRisk') {
-                            <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
-                          } @else if (branch.riskLevel === 'MediumRisk') {
-                            <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                          } @else {
-                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                          }
-                          {{ riskLabel(branch.riskLevel) }}
                         </span>
-                      </td>
-                    </tr>
-                  } @empty {
-                    <tr>
-                      <td class="px-3 py-8 text-center text-xs font-semibold text-slate-500" colspan="5">
-                        {{ 'systemDashboard.noBranchPerformance' | t }}
-                      </td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
-            </div>
+                        <span class="text-xs font-black text-slate-900"
+                          >{{ branch.averageScorePercentage | number: '1.0-1' }}%</span
+                        >
+                      </div>
+                    </td>
+                    <td class="px-3.5 py-3 text-xs font-bold text-slate-600">
+                      {{ branch.complaintsCount
+                      }}<app-dashboard-feedback-counts [counts]="branch" [compact]="true" />
+                    </td>
+                    <td class="px-3.5 py-3">
+                      <span
+                        class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-black"
+                        [class.bg-rose-50]="branch.riskLevel === 'HighRisk'"
+                        [class.text-rose-700]="branch.riskLevel === 'HighRisk'"
+                        [class.border]="true"
+                        [class.border-rose-200]="branch.riskLevel === 'HighRisk'"
+                        [class.bg-amber-50]="branch.riskLevel === 'MediumRisk'"
+                        [class.text-amber-700]="branch.riskLevel === 'MediumRisk'"
+                        [class.border-amber-200]="branch.riskLevel === 'MediumRisk'"
+                        [class.bg-emerald-50]="branch.riskLevel === 'Healthy'"
+                        [class.text-emerald-700]="branch.riskLevel === 'Healthy'"
+                        [class.border-emerald-200]="branch.riskLevel === 'Healthy'"
+                      >
+                        <span
+                          class="h-1.5 w-1.5 rounded-full"
+                          [class.bg-rose-500]="branch.riskLevel === 'HighRisk'"
+                          [class.bg-amber-500]="branch.riskLevel === 'MediumRisk'"
+                          [class.bg-emerald-500]="branch.riskLevel === 'Healthy'"
+                        ></span>
+                        {{ riskLabel(branch.riskLevel) }}
+                      </span>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td
+                      class="px-3 py-8 text-center text-xs font-semibold text-slate-400"
+                      colspan="5"
+                    >
+                      {{ 'systemDashboard.noBranchPerformance' | t }}
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
           </div>
         </section>
       </section>
 
+      <!-- 8. DEPARTMENT ACTIVITY & TOP TEMPLATES -->
       <section class="grid min-w-0 gap-4 lg:grid-cols-2">
-        <section class="dashboard-card rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60 transition-all hover:shadow-md">
-          <div class="mb-3 flex items-center gap-2">
-            <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-              <app-icon [icon]="usersIcon" [size]="15" />
+        <!-- Department Activity -->
+        <section
+          class="rounded-3xl border border-slate-200/90 bg-white p-4.5 sm:p-5 shadow-xs transition-all hover:shadow-md"
+        >
+          <div class="mb-3.5 flex items-center gap-2.5">
+            <div
+              class="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/70"
+            >
+              <i class="fa-solid fa-sitemap text-xs"></i>
             </div>
-            <h2 class="text-sm font-black text-slate-950">{{ 'systemDashboard.departmentActivity' | t }}</h2>
+            <h2 class="text-xs sm:text-sm font-black text-slate-900">
+              {{ 'systemDashboard.departmentActivity' | t }}
+            </h2>
           </div>
           <div class="divide-y divide-slate-100">
             @for (department of dashboard.departmentActivity; track department.departmentId) {
               <button
-                class="grid w-full min-w-0 gap-1 py-2.5 text-start text-[11px] font-bold sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-3"
+                class="grid w-full min-w-0 gap-1.5 py-3 text-start text-xs font-bold sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-3 transition hover:bg-slate-50/80 px-2 rounded-xl cursor-pointer"
                 type="button"
                 [disabled]="!department.detailsNavigation"
-                (click)="openNavigation(department.detailsNavigation, localized(department.departmentNameEn, department.departmentNameAr))"
+                (click)="
+                  openNavigation(
+                    department.detailsNavigation,
+                    localized(department.departmentNameEn, department.departmentNameAr)
+                  )
+                "
               >
-                <span class="break-words text-slate-900 [overflow-wrap:anywhere] sm:truncate">{{ localized(department.departmentNameEn, department.departmentNameAr) }}<span class="block text-xs">{{ department.complaintsCount ?? 0 }} {{ 'flags.complaints' | t }}</span><app-dashboard-feedback-counts [counts]="department" [compact]="true" /></span>
-                <span class="text-slate-600 sm:text-end">
+                <span class="break-words text-slate-900 [overflow-wrap:anywhere] sm:truncate font-black">
+                  {{ localized(department.departmentNameEn, department.departmentNameAr) }}
+                  <span class="block text-[11px] font-semibold text-slate-400 mt-0.5">
+                    {{ department.complaintsCount ?? 0 }} {{ 'flags.complaints' | t }}
+                  </span>
+                  <app-dashboard-feedback-counts [counts]="department" [compact]="true" />
+                </span>
+                <span class="text-slate-600 sm:text-end font-semibold">
                   {{ department.responsesCount }} {{ 'systemDashboard.responses' | t }}
                 </span>
-                <span class="text-slate-500">{{ department.lastResponseDate ? (department.lastResponseDate | date: 'mediumDate') : '-' }}</span>
+                <span class="text-slate-400 font-normal text-[11px]">
+                  {{
+                    department.lastResponseDate
+                      ? (department.lastResponseDate | date: 'mediumDate')
+                      : '-'
+                  }}
+                </span>
               </button>
             } @empty {
-              <p class="py-6 text-center text-xs font-semibold text-slate-500">
+              <p class="py-8 text-center text-xs font-semibold text-slate-400">
                 {{ 'systemDashboard.noDepartmentActivity' | t }}
               </p>
             }
           </div>
         </section>
 
-        <section class="dashboard-card rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60 transition-all hover:shadow-md">
-          <div class="mb-3 flex items-center gap-2">
-            <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-              <app-icon [icon]="fileTextIcon" [size]="15" />
+        <!-- Top Templates -->
+        <section
+          class="rounded-3xl border border-slate-200/90 bg-white p-4.5 sm:p-5 shadow-xs transition-all hover:shadow-md"
+        >
+          <div class="mb-3.5 flex items-center gap-2.5">
+            <div
+              class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-200/70"
+            >
+              <i class="fa-solid fa-file-lines text-xs"></i>
             </div>
-            <h2 class="text-sm font-black text-slate-950">{{ 'systemDashboard.topTemplates' | t }}</h2>
+            <h2 class="text-xs sm:text-sm font-black text-slate-900">
+              {{ 'systemDashboard.topTemplates' | t }}
+            </h2>
           </div>
           <div class="divide-y divide-slate-100">
             @for (template of dashboard.topTemplates; track template.templateId) {
               <button
-                class="grid w-full min-w-0 gap-1 py-2.5 text-start text-[11px] font-bold sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-3"
+                class="grid w-full min-w-0 gap-1.5 py-3 text-start text-xs font-bold sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-3 transition hover:bg-slate-50/80 px-2 rounded-xl cursor-pointer"
                 type="button"
                 [disabled]="!template.detailsNavigation"
-                (click)="openNavigation(template.detailsNavigation, localized(template.templateNameEn, template.templateNameAr))"
+                (click)="
+                  openNavigation(
+                    template.detailsNavigation,
+                    localized(template.templateNameEn, template.templateNameAr)
+                  )
+                "
               >
-                <span class="break-words text-slate-900 [overflow-wrap:anywhere] sm:truncate">{{ localized(template.templateNameEn, template.templateNameAr) }}<span class="block text-xs">{{ template.complaintsCount }} {{ 'flags.complaints' | t }}</span><app-dashboard-feedback-counts [counts]="template" [compact]="true" /></span>
-                <span class="text-slate-600 sm:text-end">
+                <span class="break-words text-slate-900 [overflow-wrap:anywhere] sm:truncate font-black">
+                  {{ localized(template.templateNameEn, template.templateNameAr) }}
+                  <span class="block text-[11px] font-semibold text-slate-400 mt-0.5">
+                    {{ template.complaintsCount }} {{ 'flags.complaints' | t }}
+                  </span>
+                  <app-dashboard-feedback-counts [counts]="template" [compact]="true" />
+                </span>
+                <span class="text-slate-600 sm:text-end font-semibold">
                   {{ template.responsesCount }} {{ 'systemDashboard.responses' | t }}
                 </span>
-                <span class="text-slate-900">{{ template.averageScorePercentage | number: '1.0-1' }}%</span>
+                <span class="text-[var(--theme-color-primary,#148496)] font-black">
+                  {{ template.averageScorePercentage | number: '1.0-1' }}%
+                </span>
               </button>
             } @empty {
-              <p class="py-6 text-center text-xs font-semibold text-slate-500">
+              <p class="py-8 text-center text-xs font-semibold text-slate-400">
                 {{ 'systemDashboard.noTemplateData' | t }}
               </p>
             }
@@ -495,33 +806,56 @@
         </section>
       </section>
 
-      <section class="dashboard-card rounded-xl border border-slate-200 bg-white p-4 shadow-sm shadow-slate-200/60 transition-all hover:shadow-md">
-        <div class="mb-3 flex items-center gap-2">
-          <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
-            <app-icon [icon]="alertTriangleIcon" [size]="15" />
+      <!-- 9. CRITICAL RESPONSES -->
+      <section
+        class="rounded-3xl border border-slate-200/90 bg-white p-4.5 sm:p-5 shadow-xs transition-all hover:shadow-md"
+      >
+        <div class="mb-3.5 flex items-center gap-2.5">
+          <div
+            class="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 text-rose-600 border border-rose-200/70"
+          >
+            <i class="fa-solid fa-triangle-exclamation text-xs"></i>
           </div>
-          <h2 class="text-sm font-black text-slate-950">
+          <h2 class="text-xs sm:text-sm font-black text-slate-900">
             {{ 'systemDashboard.criticalResponses' | t }}
           </h2>
         </div>
-        <div class="space-y-2">
+        <div class="space-y-2.5">
           @for (item of dashboard.criticalResponses; track item.surveyResponseId) {
-            <button class="w-full min-w-0 rounded-lg border border-slate-200 bg-white p-3 text-start transition hover:border-rose-200 hover:bg-rose-50/30" type="button" (click)="openDetails(item)">
+            <button
+              class="w-full min-w-0 rounded-2xl border border-slate-200/90 bg-white p-3.5 text-start transition hover:border-rose-300 hover:bg-rose-50/20 shadow-2xs cursor-pointer"
+              type="button"
+              (click)="openDetails(item)"
+            >
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <p class="break-words text-xs font-black text-slate-950 [overflow-wrap:anywhere]">{{ localized(item.templateNameEn, item.templateNameAr) }}</p>
-                  <p class="mt-1 break-words text-[10px] font-semibold text-slate-500 [overflow-wrap:anywhere]">
-                    {{ branchName(item) }} - {{ localized(item.departmentNameEn, item.departmentNameAr) }} - {{ localized(item.operatorNameEn, item.operatorNameAr) }}
+                  <p
+                    class="break-words text-xs font-black text-slate-900 [overflow-wrap:anywhere]"
+                  >
+                    {{ localized(item.templateNameEn, item.templateNameAr) }}
+                  </p>
+                  <p
+                    class="mt-1 break-words text-[11px] font-semibold text-slate-500 [overflow-wrap:anywhere]"
+                  >
+                    {{ branchName(item) }} &middot;
+                    {{ localized(item.departmentNameEn, item.departmentNameAr) }} &middot;
+                    {{ localized(item.operatorNameEn, item.operatorNameAr) }}
                   </p>
                 </div>
-                <span class="rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-black text-rose-700">{{ item.scorePercentage | number: '1.0-1' }}%</span>
+                <span
+                  class="rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-black text-rose-700 border border-rose-200"
+                >
+                  {{ item.scorePercentage | number: '1.0-1' }}%
+                </span>
               </div>
-              <p class="mt-2 line-clamp-2 text-[11px] font-semibold text-slate-600">
+              <p class="mt-2 line-clamp-2 text-xs font-medium text-slate-600 leading-relaxed">
                 {{ item.complaintText || ('systemDashboard.noComplaintText' | t) }}
               </p>
             </button>
           } @empty {
-            <p class="rounded-lg bg-slate-50 p-6 text-center text-xs font-semibold text-slate-500">
+            <p
+              class="rounded-2xl bg-slate-50/80 p-8 text-center text-xs font-semibold text-slate-400"
+            >
               {{ 'systemDashboard.noCriticalResponses' | t }}
             </p>
           }

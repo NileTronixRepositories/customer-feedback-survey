@@ -129,6 +129,8 @@ export class OperatorsPageComponent implements OnInit {
   readonly advancedFiltersOpen = signal(true);
 
   readonly operatorIcon = UserCog;
+  readonly viewModalOpen = signal(false);
+  readonly selectedViewOperator = signal<OperatorListItem | null>(null);
   readonly createModalOpen = signal(false);
   readonly editModalOpen = signal(false);
   readonly selectedOperator = signal<OperatorListItem | null>(null);
@@ -380,6 +382,16 @@ export class OperatorsPageComponent implements OnInit {
         this.closeCreateOperator();
       },
     );
+  }
+
+  openViewOperator(operator: OperatorListItem): void {
+    this.selectedViewOperator.set(operator);
+    this.viewModalOpen.set(true);
+  }
+
+  closeViewOperator(): void {
+    this.viewModalOpen.set(false);
+    this.selectedViewOperator.set(null);
   }
 
   openEditOperator(operator: OperatorListItem): void {

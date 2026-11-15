@@ -10,22 +10,8 @@ import {
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import {
-  Search,
-  SlidersHorizontal,
-  Building2,
-  Users,
-  FileText,
-  BarChart3,
-  AlertTriangle,
-  Mic,
-  TrendingUp,
-} from 'lucide-angular';
 import { I18nService } from '../../../../../../core/services/i18n.service';
 import { TranslatePipe } from '../../../../../../shared/pipes/translate.pipe';
-import { ButtonComponent } from '../../../../../../shared/ui/button/button.component';
-import { PageHeaderComponent } from '../../../../../../shared/ui/page-header/page-header.component';
-import { IconComponent } from '../../../../../../shared/ui/icon/icon.component';
 import { ScoreModeSelectorComponent } from '../../../../../../shared/ui/score-mode-selector/score-mode-selector.component';
 import { HistoricalAvailabilityCardComponent } from '../../../../../../shared/ui/historical-availability-card/historical-availability-card.component';
 import { HistoricalWarningBannerComponent } from '../../../../../../shared/ui/historical-warning-banner/historical-warning-banner.component';
@@ -35,7 +21,6 @@ import {
   ReportDepartmentOption,
   SystemBranchPerformance,
   SystemCriticalResponse,
-  SystemDashboardResponse,
   SystemReportsGroupBy,
   SystemReportsRiskLevel,
   SystemTemplatePerformance,
@@ -51,11 +36,8 @@ import { DashboardSummaryActionsComponent } from '../../../../../reports/dashboa
   standalone: true,
   imports: [
     DashboardFeedbackCountsComponent,
-    ButtonComponent,
     DatePipe,
-    PageHeaderComponent,
     DecimalPipe,
-    IconComponent,
     ReactiveFormsModule,
     RouterLink,
     SatisfactionDistributionComponent,
@@ -72,18 +54,8 @@ import { DashboardSummaryActionsComponent } from '../../../../../reports/dashboa
 export class SystemDashboardPageComponent implements OnInit {
   readonly store = inject(SystemReportsStore);
   private readonly formBuilder = inject(FormBuilder);
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
   private readonly drillDown = inject(DashboardDrillDownService);
-
-  readonly searchIcon = Search;
-  readonly filtersIcon = SlidersHorizontal;
-  readonly buildingIcon = Building2;
-  readonly usersIcon = Users;
-  readonly fileTextIcon = FileText;
-  readonly barChartIcon = BarChart3;
-  readonly alertTriangleIcon = AlertTriangle;
-  readonly micIcon = Mic;
-  readonly trendingUpIcon = TrendingUp;
 
   readonly advancedFiltersOpen = signal(true);
 
@@ -94,6 +66,11 @@ export class SystemDashboardPageComponent implements OnInit {
     departmentId: [''],
     groupBy: ['Day' as SystemReportsGroupBy],
     scoreCalculationMode: ['RootQuestions' as ScoreCalculationMode],
+  });
+
+  readonly hasActiveFilters = computed(() => {
+    const val = this.filtersForm.value;
+    return Boolean(val.from || val.to || val.branchId || val.departmentId || val.groupBy !== 'Day');
   });
 
   readonly branchMetrics = computed(() => {
