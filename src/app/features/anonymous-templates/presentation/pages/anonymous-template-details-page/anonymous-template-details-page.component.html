@@ -44,12 +44,12 @@
     <!-- ========================================================================= -->
     <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
       <!-- Top: Branded Identity & Action Toolbar -->
-      <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div class="flex min-w-0 flex-1 items-start sm:items-center gap-3.5">
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="flex items-start gap-3.5 sm:gap-4 min-w-0">
           <!-- Logo Squircle / Branded Avatar -->
           @if (logoUrl(template); as logo) {
             <div
-              class="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1 shadow-xs ring-4 ring-slate-50"
+              class="flex h-13 w-13 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1 shadow-xs ring-4 ring-slate-50"
             >
               <img
                 class="h-full w-full object-contain"
@@ -59,14 +59,14 @@
             </div>
           } @else {
             <div
-              class="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#148496] via-[#0f5b67] to-[#0a3a42] text-white shadow-sm shadow-[#148496]/20 ring-4 ring-[#148496]/10"
+              class="flex h-13 w-13 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#148496] via-[#0f5b67] to-[#0a3a42] text-white shadow-sm shadow-[#148496]/20 ring-4 ring-[#148496]/10"
             >
-              <app-icon [icon]="template.isGlobal ? globeIcon : fileTextIcon" [size]="26" />
+              <app-icon [icon]="template.isGlobal ? globeIcon : fileTextIcon" [size]="24" />
             </div>
           }
 
           <!-- Template Details & Status -->
-          <div class="min-w-0 space-y-1 flex-1">
+          <div class="min-w-0 flex-1 space-y-1">
             <div class="flex flex-wrap items-center gap-1.5">
               <span
                 class="rounded-md px-2 py-0.5 font-mono text-[11px] font-bold tracking-wider"
@@ -113,12 +113,12 @@
               </span>
             </div>
 
-            <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900 break-words">
+            <h1 class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-slate-900 leading-snug break-words">
               {{ templateDisplayName(template) }}
             </h1>
 
             @if (template.description) {
-              <p class="text-[11px] sm:text-xs leading-relaxed text-slate-500 max-w-2xl break-words line-clamp-2">
+              <p class="text-[11px] sm:text-xs leading-relaxed text-slate-500 max-w-3xl break-words">
                 {{ template.description }}
               </p>
             }
@@ -126,7 +126,7 @@
         </div>
 
         <!-- Action Toolbar -->
-        <div class="flex flex-wrap items-center gap-2 lg:justify-end shrink-0">
+        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100/90">
           @if (canManageQuestions(template)) {
             <app-button size="sm" type="button" [routerLink]="['questions']">
               <app-icon [icon]="listChecksIcon" [size]="15" />
@@ -268,11 +268,11 @@
     <!-- ========================================================================= -->
     <!-- 3. 12-COLUMN ASYMMETRIC MASTER-DETAIL GRID -->
     <!-- ========================================================================= -->
-    <div class="grid gap-6 lg:grid-cols-12">
+    <div class="grid gap-6 xl:grid-cols-12">
       <!-- --------------------------------------------------------------------- -->
       <!-- MAIN OPERATIONS STREAM (8 columns) -->
       <!-- --------------------------------------------------------------------- -->
-      <div class="space-y-6 lg:col-span-8">
+      <div class="space-y-6 xl:col-span-8">
         <!-- A. Questions List Section -->
         <section class="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-xs">
           <div
@@ -399,21 +399,19 @@
                 <!-- Clean Option Rating Tiles -->
                 @if (question.options.length > 0) {
                   <div class="border-t border-slate-100 pt-3">
-                    <div
-                      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 w-full"
-                    >
+                    <div class="flex flex-wrap gap-2 w-full">
                       @for (option of question.options; track option.optionId) {
                         <div
-                          class="group relative flex items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-slate-50/50 p-2 sm:p-2.5 transition hover:border-[#148496]/50 hover:bg-white hover:shadow-xs min-w-0"
+                          class="group relative flex items-center justify-between gap-2.5 rounded-xl border border-slate-200/70 bg-slate-50/50 px-3 py-2 transition hover:border-[#148496]/50 hover:bg-white hover:shadow-xs shrink-0 max-w-full"
                         >
-                          <div class="flex items-center gap-2 min-w-0 flex-1">
+                          <div class="flex items-center gap-2 min-w-0">
                             <span
                               class="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white group-hover:border-[#148496]"
                             >
                               <span class="h-1.5 w-1.5 rounded-full bg-[#148496] opacity-75"></span>
                             </span>
                             <span
-                              class="truncate text-xs font-bold text-slate-800 leading-snug"
+                              class="text-xs font-bold text-slate-800 leading-snug whitespace-nowrap"
                               [title]="optionDisplayText(option)"
                             >
                               {{ optionDisplayText(option) }}
@@ -421,7 +419,7 @@
                           </div>
                           @if (option.value !== null) {
                             <span
-                              class="shrink-0 inline-flex items-center justify-center rounded-md bg-white border border-slate-200 px-1.5 py-0.5 text-[11px] font-bold text-slate-700 shadow-2xs"
+                              class="shrink-0 inline-flex items-center justify-center rounded-md bg-white border border-slate-200 px-1.5 py-0.5 text-[11px] font-bold text-slate-700 shadow-2xs ms-1"
                               [title]="'anonymousTemplates.value' | t"
                             >
                               {{ option.value }}
@@ -643,7 +641,7 @@
       <!-- --------------------------------------------------------------------- -->
       <!-- DISTRIBUTION & METADATA SIDEBAR (4 columns) -->
       <!-- --------------------------------------------------------------------- -->
-      <div class="space-y-6 lg:col-span-4">
+      <div class="space-y-6 xl:col-span-4">
         <!-- A. Public Distribution & QR Code Card -->
         <section
           class="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-xs space-y-4"

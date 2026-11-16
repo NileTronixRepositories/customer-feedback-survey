@@ -45,6 +45,17 @@
           </span>
         </button>
 
+        @if (canCreateFlagOfficer()) {
+          <button
+            type="button"
+            class="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-teal-600/30 bg-teal-50/70 px-4 text-xs font-black text-teal-800 shadow-2xs transition hover:bg-teal-100 hover:border-teal-600/50 active:scale-95 cursor-pointer"
+            (click)="goToCreateFlagOfficer()"
+          >
+            <i class="fa-solid fa-user-shield text-sm text-teal-700"></i>
+            <span>{{ 'flags.addOfficer' | t }}</span>
+          </button>
+        }
+
         <button
           type="button"
           class="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--theme-color-primary,#148496)] to-[var(--theme-color-secondary,#0f6f7f)] px-4.5 text-xs font-black text-white shadow-sm shadow-teal-950/20 transition hover:brightness-105 active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
@@ -410,7 +421,7 @@
                       [title]="'operators.operatorDetails' | t"
                       (click)="openViewOperator(operator)"
                     >
-                      <i class="fa-solid fa-eye"></i>
+                      <i class="fa-solid fa-eye text-xs"></i>
                     </button>
 
                     <!-- Manage Templates -->
@@ -421,7 +432,7 @@
                         [title]="'operators.manageTemplates' | t"
                         (click)="openOperatorTemplates(operator)"
                       >
-                        <i class="fa-solid fa-file-lines"></i>
+                        <i class="fa-solid fa-file-lines text-xs"></i>
                       </button>
                     }
 
@@ -433,7 +444,7 @@
                         [title]="'users.resetPassword' | t"
                         (click)="openResetPassword(operator)"
                       >
-                        <i class="fa-solid fa-key"></i>
+                        <i class="fa-solid fa-key text-xs"></i>
                       </button>
                     }
 
@@ -445,7 +456,7 @@
                         [title]="'common.edit' | t"
                         (click)="openEditOperator(operator)"
                       >
-                        <i class="fa-solid fa-pen-to-square"></i>
+                        <i class="fa-solid fa-pen-to-square text-xs"></i>
                       </button>
                     }
 
@@ -459,9 +470,9 @@
                         (click)="deactivateOperator(operator)"
                       >
                         @if (operatorsStore.deactivating()) {
-                          <i class="fa-solid fa-circle-notch fa-spin"></i>
+                          <i class="fa-solid fa-circle-notch fa-spin text-xs"></i>
                         } @else {
-                          <i class="fa-solid fa-user-xmark"></i>
+                          <i class="fa-solid fa-user-xmark text-xs"></i>
                         }
                       </button>
                     }
@@ -476,9 +487,9 @@
                         (click)="restoreOperator(operator)"
                       >
                         @if (operatorsStore.restoring()) {
-                          <i class="fa-solid fa-circle-notch fa-spin"></i>
+                          <i class="fa-solid fa-circle-notch fa-spin text-xs"></i>
                         } @else {
-                          <i class="fa-solid fa-user-check"></i>
+                          <i class="fa-solid fa-user-check text-xs"></i>
                         }
                       </button>
                     }
@@ -859,7 +870,7 @@
         [disabled]="!canCreateOperator()"
         [loading]="operatorsStore.creating()"
       >
-        <app-icon [icon]="plusIcon" [size]="17" />
+        <i class="fa-solid fa-user-plus text-xs me-1.5"></i>
         {{ 'operators.createAction' | t }}
       </app-button>
     </div>
@@ -919,7 +930,7 @@
         {{ 'common.cancel' | t }}
       </app-button>
       <app-button type="submit" [loading]="operatorsStore.updating()">
-        <app-icon [icon]="editIcon" [size]="17" />
+        <i class="fa-solid fa-check text-xs me-1.5"></i>
         {{ 'common.save' | t }}
       </app-button>
     </div>
@@ -943,7 +954,7 @@
             <div
               class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--theme-color-primary)] text-white shadow-xs"
             >
-              <app-icon [icon]="operatorIcon" [size]="20" />
+              <i class="fa-solid fa-user-gear text-base text-white"></i>
             </div>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
@@ -1067,7 +1078,7 @@
                 class="absolute end-2 text-slate-400 hover:text-slate-600 focus:outline-none"
                 (click)="clearOperatorTemplatesSearch()"
               >
-                <app-icon [icon]="restoreIcon" [size]="13" />
+                <i class="fa-solid fa-xmark text-xs"></i>
               </button>
             }
           </div>
@@ -1082,7 +1093,7 @@
             [loading]="operatorsStore.templatesSelectionLoading()"
             (pressed)="searchOperatorTemplates()"
           >
-            <app-icon [icon]="searchIcon" [size]="14" />
+            <i class="fa-solid fa-magnifying-glass text-xs me-1.5"></i>
             {{ 'branches.searchAction' | t }}
           </app-button>
           @if (templatesSearchText() || templatesBranchFilter()) {
@@ -1093,7 +1104,7 @@
               (pressed)="clearAllTemplatesFilters()"
               [title]="'branches.clearSearch' | t"
             >
-              <app-icon [icon]="restoreIcon" [size]="14" />
+              <i class="fa-solid fa-rotate-left text-xs"></i>
             </app-button>
           }
         </div>
@@ -1225,7 +1236,7 @@
                       variant="secondary"
                       (pressed)="selectOperatorTemplate(template.templateId)"
                     >
-                      <app-icon [icon]="plusIcon" [size]="13" />
+                      <i class="fa-solid fa-plus text-xs me-1.5"></i>
                       {{ 'operators.selectTemplate' | t }}
                     </app-button>
                   </div>
@@ -1282,11 +1293,7 @@
                       <span
                         class="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white text-[var(--theme-color-accent)] shadow-2xs"
                       >
-                        <app-icon
-                          [icon]="group.expanded ? chevronDownIcon : chevronRightIcon"
-                          [size]="14"
-                          [flipRtl]="!group.expanded"
-                        />
+                        <i [class]="group.expanded ? 'fa-solid fa-chevron-down text-xs' : (i18n.isRtl() ? 'fa-solid fa-chevron-left text-xs' : 'fa-solid fa-chevron-right text-xs')"></i>
                       </span>
                       <span class="min-w-0">
                         <span class="block truncate text-xs font-bold text-slate-900">
@@ -1328,7 +1335,7 @@
                               class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-slate-600 shadow-2xs transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 focus:outline-none"
                               (click)="removeOperatorTemplate(template.templateId)"
                             >
-                              <app-icon [icon]="restoreIcon" [size]="12" />
+                              <i class="fa-solid fa-trash-can text-xs text-rose-500 me-1"></i>
                               {{ 'operators.removeTemplate' | t }}
                             </button>
                           </div>
@@ -1388,7 +1395,7 @@
             [loading]="operatorsStore.templatesSelectionSaving()"
             (pressed)="saveOperatorTemplates()"
           >
-            <app-icon [icon]="checkIcon" [size]="14" />
+            <i class="fa-solid fa-check text-xs me-1.5"></i>
             {{ 'operators.saveTemplates' | t }}
           </app-button>
         </div>

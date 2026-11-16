@@ -9,34 +9,17 @@ import {
   signal,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import {
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  FileText,
-  KeyRound,
-  Pencil,
-  Plus,
-  RotateCcw,
-  Search,
-  SlidersHorizontal,
-  UserCog,
-  UserX,
-} from 'lucide-angular';
+import { Router } from '@angular/router';
 import { AuthStore } from '../../../../../auth/presentation/state/auth.store';
 import { I18nService } from '../../../../../../core/services/i18n.service';
 import { TranslatePipe } from '../../../../../../shared/pipes/translate.pipe';
 import { ButtonComponent } from '../../../../../../shared/ui/button/button.component';
-import { CardComponent } from '../../../../../../shared/ui/card/card.component';
-import { IconComponent } from '../../../../../../shared/ui/icon/icon.component';
 import { InputComponent } from '../../../../../../shared/ui/input/input.component';
 import { ModalComponent } from '../../../../../../shared/ui/modal/modal.component';
 import {
   ResetPasswordModalComponent,
   ResetPasswordModalValue,
 } from '../../../../../../shared/ui/reset-password-modal/reset-password-modal.component';
-import { PageHeaderComponent } from '../../../../../../shared/ui/page-header/page-header.component';
 import { ConfirmDialogService } from '../../../../../../shared/ui/confirm-dialog/confirm-dialog.service';
 import { OperatorListItem, OperatorTemplateSelectionItem } from '../../../domain/operator.model';
 import { OperatorsStore } from '../../state/operators.store';
@@ -64,7 +47,6 @@ interface OperatorTemplateBranchOption {
   imports: [
     ButtonComponent,
     DatePipe,
-    IconComponent,
     InputComponent,
     ModalComponent,
     ReactiveFormsModule,
@@ -88,6 +70,7 @@ export class OperatorsPageComponent implements OnInit {
 
   readonly operatorsStore = inject(OperatorsStore);
   readonly authStore = inject(AuthStore);
+  private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder);
   readonly i18n = inject(I18nService);
   private readonly confirmDialog = inject(ConfirmDialogService);
@@ -113,22 +96,8 @@ export class OperatorsPageComponent implements OnInit {
     return (parts[0][0] + (parts[1]?.[0] ?? '')).toUpperCase();
   }
 
-  readonly chevronLeftIcon = ChevronLeft;
-  readonly chevronDownIcon = ChevronDown;
-  readonly chevronRightIcon = ChevronRight;
-  readonly editIcon = Pencil;
-  readonly deactivateIcon = UserX;
-  readonly restoreIcon = RotateCcw;
-  readonly resetPasswordIcon = KeyRound;
-  readonly templatesIcon = FileText;
-  readonly plusIcon = Plus;
-  readonly searchIcon = Search;
-  readonly filterIcon = SlidersHorizontal;
-  readonly checkIcon = Check;
-
   readonly advancedFiltersOpen = signal(true);
 
-  readonly operatorIcon = UserCog;
   readonly viewModalOpen = signal(false);
   readonly selectedViewOperator = signal<OperatorListItem | null>(null);
   readonly createModalOpen = signal(false);
@@ -146,6 +115,7 @@ export class OperatorsPageComponent implements OnInit {
   readonly isDepartmentAdmin = computed(() => this.authStore.role() === 'DEPARTMENT_ADMIN');
   readonly currentDepartmentId = computed(() => this.authStore.user()?.departmentId ?? '');
   readonly canCreateOperator = computed(() => this.isSuperAdmin() || this.isDepartmentAdmin());
+  readonly canCreateFlagOfficer = computed(() => this.authStore.canManageFlagOfficers('Create'));
   readonly canResetOperatorPassword = computed(() =>
     this.authStore.canResetUserPassword('OPERATOR'),
   );
@@ -340,6 +310,19 @@ export class OperatorsPageComponent implements OnInit {
     }
     if (this.isDepartmentAdmin()) {
       this.operatorsStore.loadActiveTemplates();
+    }
+  }
+
+  goToCreateFlagOfficer(): void {
+    const deptId = this.searchForm.controls.departmentId.value;
+    if (deptId) {
+      this.router.navigate(['/flag-officers'], {
+        queryParams: { create: 'true', departmentId: deptId },
+      });
+    } else {
+      this.router.navigate(['/flag-officers'], {
+        queryParams: { create: 'true' },
+      });
     }
   }
 

@@ -1,8 +1,10 @@
 import { DatePipe, Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, effect, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { finalize, take } from 'rxjs';
+import { FlagOfficersService } from '../../../../../response-flags/data/flag-officers.service';
+import { feedbackError } from '../../../../../response-flags/presentation/feedback-error';
 import {
   ArrowLeft,
   KeyRound,
@@ -65,9 +67,11 @@ export class DepartmentDetailsPageComponent implements OnInit {
   readonly operatorsStore = inject(OperatorsStore);
   private readonly authStore = inject(AuthStore);
   private readonly formBuilder = inject(FormBuilder);
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
   private readonly location = inject(Location);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly flagOfficersService = inject(FlagOfficersService);
   private readonly userPasswordResetService = inject(UserPasswordResetService);
   private readonly confirmDialog = inject(ConfirmDialogService);
 
@@ -84,6 +88,11 @@ export class DepartmentDetailsPageComponent implements OnInit {
   readonly editMode = signal(false);
   readonly createDepartmentAdminModalOpen = signal(false);
   readonly createOperatorModalOpen = signal(false);
+  readonly createFlagOfficerModalOpen = signal(false);
+  readonly flagOfficerCreating = signal(false);
+  readonly flagOfficerModalError = signal<string | null>(null);
+  readonly flagOfficerSuccess = signal<string | null>(null);
+  readonly showFlagOfficerPassword = signal(false);
   readonly resetPasswordModalOpen = signal(false);
   readonly resetPasswordTarget = signal<ResetPasswordTarget | null>(null);
   readonly resettingPassword = signal(false);
@@ -113,6 +122,16 @@ export class DepartmentDetailsPageComponent implements OnInit {
     email: ['', [Validators.required, Validators.email, Validators.maxLength(256)]],
     phoneNumber: ['', [Validators.maxLength(30)]],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(100)]],
+  });
+
+  readonly flagOfficerForm = this.formBuilder.nonNullable.group({
+    departmentId: ['', Validators.required],
+    nameEn: ['', [Validators.required, Validators.maxLength(200)]],
+    nameAr: ['', Validators.maxLength(200)],
+    userName: ['', [Validators.required, Validators.maxLength(100)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
+    phoneNumber: ['', Validators.maxLength(30)],
+    password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(200)]],
   });
 
   private patchedDepartmentId = '';
@@ -300,6 +319,85 @@ export class DepartmentDetailsPageComponent implements OnInit {
         this.departmentsStore.loadDetails(department.id, false);
       },
     );
+  }
+
+  canCreateFlagOfficer(): boolean {
+    return this.authStore.canManageFlagOfficers('Create');
+  }
+
+  openCreateFlagOfficer(): void {
+    const department = this.departmentsStore.selectedDetails();
+    if (!department || !department.isActive) return;
+    this.flagOfficerModalError.set(null);
+    this.flagOfficerSuccess.set(null);
+    this.flagOfficerForm.reset();
+    this.flagOfficerForm.controls.departmentId.setValue(department.id);
+    this.createFlagOfficerModalOpen.set(true);
+  }
+
+  toggleFlagOfficerPassword(): void {
+    this.showFlagOfficerPassword.update((val) => !val);
+  }
+
+  closeCreateFlagOfficerModal(): void {
+    this.flagOfficerForm.reset();
+    this.showFlagOfficerPassword.set(false);
+    this.createFlagOfficerModalOpen.set(false);
+  }
+
+  flagOfficerFieldError(
+    field: 'nameEn' | 'nameAr' | 'userName' | 'email' | 'phoneNumber' | 'password',
+  ): string {
+    const control = this.flagOfficerForm.get(field);
+    if (!control || !control.touched || !control.errors) return '';
+    if (control.hasError('required')) return 'common.required';
+    if (control.hasError('email')) return 'common.invalidEmail';
+    if (control.hasError('minlength')) return 'common.passwordMinLength';
+    if (control.hasError('maxlength')) return 'common.maxLengthExceeded';
+    return 'common.invalidValue';
+  }
+
+  createFlagOfficer(): void {
+    const department = this.departmentsStore.selectedDetails();
+    this.flagOfficerForm.markAllAsTouched();
+    if (!department || this.flagOfficerForm.invalid || this.flagOfficerCreating()) return;
+
+    const value = this.flagOfficerForm.getRawValue();
+    this.flagOfficerCreating.set(true);
+    this.flagOfficerModalError.set(null);
+
+    this.flagOfficersService
+      .create({
+        departmentId: department.id,
+        userName: value.userName.trim(),
+        password: value.password,
+        nameEn: value.nameEn.trim(),
+        nameAr: value.nameAr.trim() || null,
+        email: value.email.trim(),
+        phoneNumber: value.phoneNumber.trim() || null,
+      })
+      .pipe(
+        take(1),
+        finalize(() => this.flagOfficerCreating.set(false)),
+      )
+      .subscribe({
+        next: () => {
+          this.closeCreateFlagOfficerModal();
+          this.flagOfficerSuccess.set('flags.saved');
+          setTimeout(() => this.flagOfficerSuccess.set(null), 5000);
+        },
+        error: (error: unknown) => {
+          this.flagOfficerModalError.set(feedbackError(error));
+        },
+      });
+  }
+
+  navigateToDepartmentFlagOfficers(): void {
+    const department = this.departmentsStore.selectedDetails();
+    if (!department) return;
+    this.router.navigate(['/flag-officers'], {
+      queryParams: { departmentId: department.id },
+    });
   }
 
   canResetPassword(role: Role, applicationUserId: string): boolean {

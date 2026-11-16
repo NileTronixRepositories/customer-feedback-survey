@@ -14,7 +14,13 @@
     @if (departmentsStore.selectedDetails(); as department) {
       <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         @if (department.isActive) {
-          <app-button type="button" (pressed)="openCreateOperator()">
+          @if (canCreateFlagOfficer()) {
+            <app-button type="button" (pressed)="openCreateFlagOfficer()">
+              <i class="fa-solid fa-user-shield me-1.5 text-sm"></i>
+              {{ 'flags.addOfficer' | t }}
+            </app-button>
+          }
+          <app-button type="button" variant="secondary" (pressed)="openCreateOperator()">
             <app-icon [icon]="userPlusIcon" [size]="17" />
             {{ 'operators.createAction' | t }}
           </app-button>
@@ -72,6 +78,14 @@
         class="border border-emerald-100 bg-emerald-50 p-3 text-xs font-semibold text-emerald-700"
       >
         {{ resetPasswordSuccess() ?? '' | t }}
+      </div>
+    }
+    @if (flagOfficerSuccess()) {
+      <div
+        class="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-bold text-emerald-700 shadow-2xs"
+      >
+        <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+        <span>{{ flagOfficerSuccess() ?? '' | t }}</span>
       </div>
     }
     @if (resetPasswordError()) {
@@ -489,6 +503,225 @@
         <app-icon [icon]="userPlusIcon" [size]="17" />
         {{ 'operators.createAction' | t }}
       </app-button>
+    </div>
+  </form>
+</app-modal>
+
+<app-modal
+  [title]="'flags.addOfficer' | t"
+  [subtitle]="'flags.addOfficerSubtitle' | t"
+  icon="fa-solid fa-user-shield"
+  [open]="createFlagOfficerModalOpen()"
+  (closed)="closeCreateFlagOfficerModal()"
+  size="md"
+>
+  <form class="space-y-4" [formGroup]="flagOfficerForm" (ngSubmit)="createFlagOfficer()">
+    @if (departmentsStore.selectedDetails(); as department) {
+      <div
+        class="flex items-center gap-3 rounded-2xl bg-teal-50/60 border border-teal-200/70 p-3 text-xs shadow-2xs"
+      >
+        <div
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-600/10 text-[var(--theme-color-primary,#148496)]"
+        >
+          <i class="fa-solid fa-building text-sm"></i>
+        </div>
+        <div class="min-w-0">
+          <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+            {{ 'departments.selectedDepartment' | t }}
+          </span>
+          <span class="font-black text-slate-900 block truncate text-xs sm:text-sm">
+            {{ departmentDisplayName(department) }}
+          </span>
+        </div>
+      </div>
+    }
+
+    <input type="hidden" formControlName="departmentId" />
+
+    @if (flagOfficerModalError()) {
+      <div
+        class="flex items-center gap-2.5 rounded-xl border border-rose-200 bg-rose-50/95 p-3.5 text-xs font-bold text-rose-700 shadow-2xs"
+        role="alert"
+      >
+        <i class="fa-solid fa-triangle-exclamation text-rose-500 text-sm shrink-0"></i>
+        <span>{{ flagOfficerModalError()! | t }}</span>
+      </div>
+    }
+
+    <!-- English & Arabic Name -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div class="space-y-1.5">
+        <label class="flex items-center gap-1.5 text-xs font-black text-slate-700">
+          <i class="fa-solid fa-font text-[11px] text-[var(--theme-color-primary,#148496)]"></i>
+          <span>{{ 'flags.nameEn' | t }}</span>
+          <span class="text-rose-500">*</span>
+        </label>
+        <input
+          type="text"
+          formControlName="nameEn"
+          dir="ltr"
+          maxlength="200"
+          placeholder="e.g. John Doe"
+          class="form-input-executive"
+          [attr.aria-invalid]="flagOfficerFieldError('nameEn') ? 'true' : null"
+        />
+        @if (flagOfficerFieldError('nameEn')) {
+          <span class="flex items-center gap-1 text-[11px] font-bold text-rose-600 mt-1">
+            <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
+            {{ flagOfficerFieldError('nameEn') | t }}
+          </span>
+        }
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="flex items-center gap-1.5 text-xs font-black text-slate-700">
+          <i class="fa-solid fa-language text-[11px] text-[var(--theme-color-primary,#148496)]"></i>
+          <span>{{ 'flags.nameAr' | t }}</span>
+        </label>
+        <input
+          type="text"
+          formControlName="nameAr"
+          dir="rtl"
+          maxlength="200"
+          placeholder="مثال: أحمد محمد"
+          class="form-input-executive"
+          [attr.aria-invalid]="flagOfficerFieldError('nameAr') ? 'true' : null"
+        />
+      </div>
+    </div>
+
+    <!-- Username & Email -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div class="space-y-1.5">
+        <label class="flex items-center gap-1.5 text-xs font-black text-slate-700">
+          <i class="fa-solid fa-at text-[11px] text-[var(--theme-color-primary,#148496)]"></i>
+          <span>{{ 'flags.username' | t }}</span>
+          <span class="text-rose-500">*</span>
+        </label>
+        <input
+          type="text"
+          formControlName="userName"
+          dir="ltr"
+          maxlength="100"
+          autocomplete="off"
+          placeholder="e.g. officer.john"
+          class="form-input-executive"
+          [attr.aria-invalid]="flagOfficerFieldError('userName') ? 'true' : null"
+        />
+        @if (flagOfficerFieldError('userName')) {
+          <span class="flex items-center gap-1 text-[11px] font-bold text-rose-600 mt-1">
+            <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
+            {{ flagOfficerFieldError('userName') | t }}
+          </span>
+        }
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="flex items-center gap-1.5 text-xs font-black text-slate-700">
+          <i class="fa-solid fa-envelope text-[11px] text-[var(--theme-color-primary,#148496)]"></i>
+          <span>{{ 'flags.email' | t }}</span>
+          <span class="text-rose-500">*</span>
+        </label>
+        <input
+          type="email"
+          formControlName="email"
+          dir="ltr"
+          maxlength="200"
+          placeholder="officer@example.com"
+          class="form-input-executive"
+          [attr.aria-invalid]="flagOfficerFieldError('email') ? 'true' : null"
+        />
+        @if (flagOfficerFieldError('email')) {
+          <span class="flex items-center gap-1 text-[11px] font-bold text-rose-600 mt-1">
+            <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
+            {{ flagOfficerFieldError('email') | t }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- Phone & Password -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div class="space-y-1.5">
+        <label class="flex items-center gap-1.5 text-xs font-black text-slate-700">
+          <i class="fa-solid fa-phone text-[11px] text-[var(--theme-color-primary,#148496)]"></i>
+          <span>{{ 'flags.phone' | t }}</span>
+        </label>
+        <input
+          type="tel"
+          formControlName="phoneNumber"
+          dir="ltr"
+          maxlength="30"
+          placeholder="01xxxxxxxxx"
+          class="form-input-executive"
+          [attr.aria-invalid]="flagOfficerFieldError('phoneNumber') ? 'true' : null"
+        />
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="flex items-center gap-1.5 text-xs font-black text-slate-700">
+          <i class="fa-solid fa-lock text-[11px] text-[var(--theme-color-primary,#148496)]"></i>
+          <span>{{ 'flags.password' | t }}</span>
+          <span class="text-rose-500">*</span>
+        </label>
+        <div class="relative flex items-center" [attr.dir]="i18n.direction()">
+          <input
+            [type]="showFlagOfficerPassword() ? 'text' : 'password'"
+            formControlName="password"
+            minlength="8"
+            maxlength="200"
+            autocomplete="new-password"
+            placeholder="••••••••"
+            class="form-input-executive form-input-password"
+            [attr.aria-invalid]="flagOfficerFieldError('password') ? 'true' : null"
+          />
+          <button
+            type="button"
+            class="absolute end-1.5 inset-y-1 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+            (click)="toggleFlagOfficerPassword()"
+            [title]="(showFlagOfficerPassword() ? 'flags.hidePassword' : 'flags.showPassword') | t"
+          >
+            <i
+              [class]="
+                showFlagOfficerPassword()
+                  ? 'fa-solid fa-eye-slash text-xs'
+                  : 'fa-solid fa-eye text-xs'
+              "
+            ></i>
+          </button>
+        </div>
+        @if (flagOfficerFieldError('password')) {
+          <span class="flex items-center gap-1 text-[11px] font-bold text-rose-600 mt-1">
+            <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
+            {{ flagOfficerFieldError('password') | t }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- Modal Actions Footer -->
+    <div
+      class="sticky bottom-0 -mx-4 -mb-4 mt-6 flex items-center justify-end gap-2.5 border-t border-slate-100 bg-white/95 px-4 py-3 backdrop-blur-sm sm:-mx-5 sm:-mb-5 sm:px-5 z-10"
+    >
+      <button
+        type="button"
+        class="inline-flex h-9.5 items-center justify-center rounded-xl border border-slate-200/90 bg-white px-4 text-xs font-bold text-slate-700 shadow-2xs transition hover:bg-slate-50 hover:border-slate-300 active:scale-95 cursor-pointer"
+        (click)="closeCreateFlagOfficerModal()"
+      >
+        {{ 'common.cancel' | t }}
+      </button>
+      <button
+        type="submit"
+        class="inline-flex h-9.5 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--theme-color-primary,#148496)] to-[var(--theme-color-secondary,#0f6f7f)] px-5 text-xs font-black text-white shadow-sm shadow-teal-950/20 transition hover:brightness-105 active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        [disabled]="flagOfficerCreating()"
+      >
+        @if (flagOfficerCreating()) {
+          <i class="fa-solid fa-circle-notch fa-spin text-xs"></i>
+        } @else {
+          <i class="fa-solid fa-user-plus text-xs"></i>
+        }
+        <span>{{ 'flags.addOfficer' | t }}</span>
+      </button>
     </div>
   </form>
 </app-modal>

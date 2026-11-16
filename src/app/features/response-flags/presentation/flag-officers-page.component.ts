@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { finalize, forkJoin, map, Subscription } from 'rxjs';
 import { ShieldCheck } from 'lucide-angular';
 import { AuthStore } from '../../auth/presentation/state/auth.store';
@@ -63,6 +64,7 @@ export class FlagOfficersPageComponent implements OnInit {
   private readonly confirm = inject(ConfirmDialogService);
   private readonly fb = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly route = inject(ActivatedRoute);
 
   readonly page = signal<FeedbackPage<FlagOfficerDetails> | null>(null);
   readonly departments = signal<readonly OperatorDepartmentSelection[]>([]);
@@ -147,7 +149,21 @@ export class FlagOfficersPageComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.load();
+    this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      const deptId = params['departmentId'];
+      const shouldCreate = params['create'] === 'true' || params['action'] === 'create';
+      if (deptId) {
+        this.filters.patchValue({ departmentId: deptId });
+      }
+      this.load();
+      if (shouldCreate && this.can('Create')) {
+        this.create();
+        if (deptId) {
+          this.form.patchValue({ departmentId: deptId });
+        }
+      }
+    });
+
     if (this.auth.userType() === 'SuperAdmin')
       this.departmentsApi
         .departmentSelection()
