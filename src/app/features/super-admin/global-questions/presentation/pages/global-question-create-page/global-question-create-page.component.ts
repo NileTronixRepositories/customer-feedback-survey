@@ -98,7 +98,7 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
   readonly globalQuestionsStore = inject(GlobalQuestionsStore);
   private readonly authStore = inject(AuthStore);
   private readonly formBuilder = inject(FormBuilder);
-  private readonly i18n = inject(I18nService);
+  readonly i18n = inject(I18nService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
@@ -151,6 +151,8 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
   readonly createModalOpen = signal(false);
   readonly deleteModalOpen = signal(false);
   readonly editModalOpen = signal(false);
+  readonly viewModalOpen = signal(false);
+  readonly selectedViewQuestion = signal<GlobalQuestionListItem | null>(null);
   readonly questionPendingDelete = signal<GlobalQuestionListItem | null>(null);
   readonly selectedQuestion = signal<GlobalQuestionListItem | null>(null);
   readonly answerType = signal<GlobalQuestionType>(GLOBAL_QUESTION_TYPE.SingleChoice);
@@ -355,6 +357,17 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
     );
   }
 
+  openViewQuestion(event: MouseEvent, question: GlobalQuestionListItem): void {
+    event.stopPropagation();
+    this.selectedViewQuestion.set(question);
+    this.viewModalOpen.set(true);
+  }
+
+  closeViewQuestion(): void {
+    this.selectedViewQuestion.set(null);
+    this.viewModalOpen.set(false);
+  }
+
   canEditQuestion(question: GlobalQuestionListItem): boolean {
     return question.isEditable && this.canUpdate();
   }
@@ -514,7 +527,7 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
     });
   }
 
-  private localizedText(
+  localizedText(
     enValue: string | null | undefined,
     arValue: string | null | undefined,
     fallback = '-',

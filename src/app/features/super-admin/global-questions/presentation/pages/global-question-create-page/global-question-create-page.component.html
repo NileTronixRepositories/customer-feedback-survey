@@ -137,155 +137,176 @@
       </div>
     </div>
 
-    <div class="hidden overflow-hidden rounded-lg border border-slate-100 bg-white lg:block">
-      <div class="overflow-x-auto">
-        <table class="w-full min-w-[66rem] table-fixed divide-y divide-slate-100">
-          <colgroup>
-            <col class="w-[20%]" />
-            <col class="w-[15%]" />
-            <col class="w-[10%]" />
-            <col class="w-[8%]" />
-            <col class="w-[8%]" />
-            <col class="w-[12%]" />
-            <col class="w-[14%]" />
-            <col class="w-[13%]" />
-          </colgroup>
-          <thead
-            class="border-b border-slate-100 bg-slate-50/90 text-start text-xs font-extrabold uppercase tracking-wider text-slate-600"
-          >
+    <div class="hidden overflow-hidden rounded-xl border border-slate-100 bg-white shadow-2xs lg:block">
+      <table class="w-full table-fixed divide-y divide-slate-100">
+        <colgroup>
+          <col class="w-[42%]" />
+          <col class="w-[22%]" />
+          <col class="w-[18%]" />
+          <col class="w-[18%]" />
+        </colgroup>
+        <thead
+          class="border-b border-slate-100 bg-slate-50/90 text-start text-xs font-black uppercase tracking-wider text-slate-600"
+        >
+          <tr>
+            <th class="px-4 py-3.5">
+              <i class="fa-solid fa-circle-question text-[11px] text-slate-400 me-1.5"></i>
+              {{ 'survey.questionText' | t }}
+            </th>
+            <th class="px-3.5 py-3.5 whitespace-nowrap">
+              <i class="fa-solid fa-list-check text-[11px] text-slate-400 me-1.5"></i>
+              {{ 'globalQuestions.answerType' | t }}
+            </th>
+            <th class="px-3.5 py-3.5 whitespace-nowrap">
+              <i class="fa-solid fa-circle-dot text-[11px] text-slate-400 me-1.5"></i>
+              {{ 'common.status' | t }}
+            </th>
+            <th class="px-4 py-3.5 text-end whitespace-nowrap">
+              <i class="fa-solid fa-sliders text-[11px] text-slate-400 me-1.5"></i>
+              {{ 'branches.actions' | t }}
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 bg-white">
+          @if (globalQuestionsStore.loading()) {
             <tr>
-              <th class="px-4 py-3">{{ 'survey.questionText' | t }}</th>
-              <th class="px-3.5 py-3">{{ 'globalQuestions.group' | t }}</th>
-              <th class="px-3 py-3 whitespace-nowrap">{{ 'globalQuestions.answerType' | t }}</th>
-              <th class="px-3 py-3 whitespace-nowrap">{{ 'common.scope' | t }}</th>
-              <th class="px-3 py-3 whitespace-nowrap">{{ 'common.status' | t }}</th>
-              <th class="px-3.5 py-3 whitespace-nowrap">{{ 'branches.createdOn' | t }}</th>
-              <th class="px-3.5 py-3">{{ 'globalQuestions.options' | t }}</th>
-              <th class="px-4 py-3 text-end whitespace-nowrap">{{ 'branches.actions' | t }}</th>
+              <td class="px-4 py-12 text-center text-slate-500" colspan="4">
+                <span
+                  class="mx-auto mb-2 block h-6 w-6 animate-spin rounded-full border-2 border-[var(--theme-color-accent)]/30 border-t-[var(--theme-color-accent)]"
+                ></span>
+                {{ 'globalQuestions.loading' | t }}
+              </td>
             </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 bg-white">
-            @if (globalQuestionsStore.loading()) {
-              <tr>
-                <td class="px-4 py-8 text-center text-slate-500" colspan="8">
-                  <span
-                    class="mx-auto mb-2 block h-5 w-5 animate-spin rounded-full border-2 border-[var(--theme-color-accent)]/30 border-t-[var(--theme-color-accent)]"
-                  ></span>
-                  {{ 'globalQuestions.loading' | t }}
-                </td>
-              </tr>
-            } @else {
-              @for (question of globalQuestionsStore.questions(); track question.questionId) {
-                <tr
-                  class="align-top transition hover:bg-slate-50"
-                  [class.bg-slate-50]="!question.isActive"
-                >
-                  <td class="px-4 py-3">
-                    <p class="break-words font-semibold text-slate-800 [overflow-wrap:anywhere]">
+          } @else {
+            @for (question of globalQuestionsStore.questions(); track question.questionId) {
+              <tr
+                class="hover:bg-slate-50/70 transition-colors group"
+                [class.bg-slate-50/40]="!question.isActive"
+              >
+                <!-- 1. Question Text & Group -->
+                <td class="px-4 py-3">
+                  <div class="min-w-0">
+                    <p
+                      class="font-bold text-xs text-slate-900 leading-snug line-clamp-2"
+                      [title]="questionDisplayText(question)"
+                    >
                       {{ questionDisplayText(question) }}
                     </p>
-                  </td>
-                  <td class="px-3.5 py-3 text-slate-700">
-                    <p class="break-words font-semibold [overflow-wrap:anywhere]">
-                      {{ questionGroupDisplayName(question) }}
-                    </p>
-                  </td>
-                  <td class="px-3 py-3 text-slate-700 whitespace-nowrap">
-                    {{ answerTypeLabel(question.type, question.typeName) | t }}
-                  </td>
-                  <td class="px-3 py-3 whitespace-nowrap">
-                    <span
-                      class="rounded-full bg-violet-50 px-2.5 py-1 text-xs font-bold text-violet-700"
-                    >
-                      {{ 'globalQuestions.globalBadge' | t }}
-                    </span>
-                  </td>
-                  <td class="px-3 py-3 whitespace-nowrap">
-                    <span
-                      class="rounded-full px-2.5 py-1 text-xs font-bold"
-                      [class.bg-emerald-50]="question.isActive"
-                      [class.text-emerald-700]="question.isActive"
-                      [class.bg-slate-100]="!question.isActive"
-                      [class.text-slate-500]="!question.isActive"
-                    >
-                      {{ (question.isActive ? 'common.active' : 'branches.inactive') | t }}
-                    </span>
-                  </td>
-                  <td class="px-3.5 py-3 text-slate-700 whitespace-nowrap">
-                    {{ question.createdOnUtc ? (question.createdOnUtc | date: 'mediumDate') : '-' }}
-                  </td>
-                  <td class="px-3.5 py-3 text-slate-700">
-                    @if (question.options.length > 0) {
-                      <div class="space-y-1">
-                        @for (option of question.options; track option.optionId) {
-                          <p class="break-words text-xs [overflow-wrap:anywhere]">
-                            {{ option.order }}. {{ optionDisplayText(option) }}
-                          </p>
-                        }
-                      </div>
-                    } @else {
-                      <span>-</span>
-                    }
-                  </td>
-                  <td class="px-4 py-3 whitespace-nowrap">
-                    <div class="flex items-center justify-end gap-2">
-                      @if (canEditQuestion(question)) {
-                        <app-button
-                          size="sm"
-                          type="button"
-                          variant="secondary"
-                          [disabled]="
-                            globalQuestionsStore.updating() || globalQuestionsStore.detailsLoading()
-                          "
-                          [loading]="globalQuestionsStore.detailsLoading()"
-                          (pressed)="openEditQuestion($event, question)"
-                        >
-                          <app-icon [icon]="editIcon" [size]="15" />
-                        </app-button>
-                      }
-                      @if (canDeleteQuestion(question)) {
-                        <app-button
-                          size="sm"
-                          type="button"
-                          variant="danger"
-                          [disabled]="globalQuestionsStore.deleting()"
-                          [loading]="globalQuestionsStore.deleting()"
-                          (pressed)="openDeleteQuestion($event, question)"
-                        >
-                          <app-icon [icon]="deleteIcon" [size]="15" />
-                        </app-button>
-                      }
-                      @if (canRestoreQuestion(question)) {
-                        <app-button
-                          size="sm"
-                          type="button"
-                          variant="secondary"
-                          [disabled]="globalQuestionsStore.restoring()"
-                          [loading]="globalQuestionsStore.restoring()"
-                          (pressed)="restoreQuestion($event, question)"
-                        >
-                          <app-icon [icon]="restoreIcon" [size]="15" />
-                        </app-button>
-                      }
+                    <div class="flex items-center gap-1.5 mt-1 text-[11px] text-slate-500 font-medium min-w-0">
+                      <i class="fa-solid fa-layer-group text-[10px] text-teal-600/70 shrink-0"></i>
+                      <span class="truncate" [title]="questionGroupDisplayName(question)">
+                        {{ questionGroupDisplayName(question) }}
+                      </span>
                     </div>
-                  </td>
-                </tr>
-              } @empty {
-                <tr>
-                  <td class="px-4 py-8 text-center text-slate-500" colspan="8">
-                    <app-icon
-                      class="mx-auto mb-2 text-slate-300"
-                      [icon]="questionIcon"
-                      [size]="24"
-                    />
-                    {{ 'common.noRecords' | t }}
-                  </td>
-                </tr>
-              }
+                  </div>
+                </td>
+
+                <!-- 2. Answer Type & Scope -->
+                <td class="px-3.5 py-3">
+                  <div class="min-w-0 space-y-1">
+                    <div class="font-bold text-xs text-slate-700 truncate">
+                      {{ answerTypeLabel(question.type, question.typeName) | t }}
+                    </div>
+                    <div>
+                      <span
+                        class="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-bold text-violet-700"
+                      >
+                        <i class="fa-solid fa-globe text-[9px]"></i>
+                        {{ 'globalQuestions.globalBadge' | t }}
+                      </span>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- 3. Status & Created Date -->
+                <td class="px-3.5 py-3 whitespace-nowrap">
+                  <div class="space-y-1">
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="h-2 w-2 rounded-full shrink-0"
+                        [class.bg-emerald-500]="question.isActive"
+                        [class.bg-slate-400]="!question.isActive"
+                      ></span>
+                      <span
+                        class="text-xs font-bold"
+                        [class.text-emerald-700]="question.isActive"
+                        [class.text-slate-500]="!question.isActive"
+                      >
+                        {{ (question.isActive ? 'common.active' : 'branches.inactive') | t }}
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-1 text-[10px] text-slate-400 font-medium">
+                      <i class="fa-solid fa-calendar-days text-[9px]"></i>
+                      <span>{{ question.createdOnUtc ? (question.createdOnUtc | date: 'mediumDate') : '-' }}</span>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- 4. Actions -->
+                <td class="px-4 py-3 text-end whitespace-nowrap">
+                  <div class="flex items-center justify-end gap-1.5">
+                    <!-- View Eye Button -->
+                    <button
+                      type="button"
+                      class="action-btn text-teal-600 hover:bg-teal-50 hover:border-teal-200"
+                      [title]="'anonymousDashboard.openDetails' | t"
+                      (click)="openViewQuestion($event, question)"
+                    >
+                      <i class="fa-solid fa-eye text-xs"></i>
+                    </button>
+
+                    <!-- Edit Button -->
+                    @if (canEditQuestion(question)) {
+                      <button
+                        type="button"
+                        class="action-btn text-sky-600 hover:bg-sky-50 hover:border-sky-200"
+                        [title]="'common.edit' | t"
+                        [disabled]="globalQuestionsStore.updating() || globalQuestionsStore.detailsLoading()"
+                        (click)="openEditQuestion($event, question)"
+                      >
+                        <i class="fa-solid fa-pen text-xs"></i>
+                      </button>
+                    }
+
+                    <!-- Delete Button -->
+                    @if (canDeleteQuestion(question)) {
+                      <button
+                        type="button"
+                        class="action-btn text-rose-600 hover:bg-rose-50 hover:border-rose-200"
+                        [title]="'common.delete' | t"
+                        [disabled]="globalQuestionsStore.deleting()"
+                        (click)="openDeleteQuestion($event, question)"
+                      >
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                      </button>
+                    }
+
+                    <!-- Restore Button -->
+                    @if (canRestoreQuestion(question)) {
+                      <button
+                        type="button"
+                        class="action-btn text-amber-600 hover:bg-amber-50 hover:border-amber-200"
+                        [title]="'common.restore' | t"
+                        [disabled]="globalQuestionsStore.restoring()"
+                        (click)="restoreQuestion($event, question)"
+                      >
+                        <i class="fa-solid fa-rotate-left text-xs"></i>
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td class="px-4 py-12 text-center text-slate-500" colspan="4">
+                  <i class="fa-solid fa-circle-question mx-auto mb-2 block text-3xl text-slate-300"></i>
+                  {{ 'common.noRecords' | t }}
+                </td>
+              </tr>
             }
-          </tbody>
-        </table>
-      </div>
+          }
+        </tbody>
+      </table>
     </div>
 
     <div class="space-y-3 lg:hidden">
@@ -355,55 +376,59 @@
               </div>
             </div>
 
-            @if (
-              canEditQuestion(question) ||
-              canDeleteQuestion(question) ||
-              canRestoreQuestion(question)
-            ) {
-              <div class="mt-4 flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-3">
-                @if (canEditQuestion(question)) {
-                  <app-button
-                    size="sm"
-                    type="button"
-                    variant="secondary"
-                    [disabled]="
-                      globalQuestionsStore.updating() || globalQuestionsStore.detailsLoading()
-                    "
-                    [loading]="globalQuestionsStore.detailsLoading()"
-                    (pressed)="openEditQuestion($event, question)"
-                  >
-                    <app-icon [icon]="editIcon" [size]="15" />
-                    {{ 'common.edit' | t }}
-                  </app-button>
-                }
-                @if (canDeleteQuestion(question)) {
-                  <app-button
-                    size="sm"
-                    type="button"
-                    variant="danger"
-                    [disabled]="globalQuestionsStore.deleting()"
-                    [loading]="globalQuestionsStore.deleting()"
-                    (pressed)="openDeleteQuestion($event, question)"
-                  >
-                    <app-icon [icon]="deleteIcon" [size]="15" />
-                    {{ 'common.delete' | t }}
-                  </app-button>
-                }
-                @if (canRestoreQuestion(question)) {
-                  <app-button
-                    size="sm"
-                    type="button"
-                    variant="secondary"
-                    [disabled]="globalQuestionsStore.restoring()"
-                    [loading]="globalQuestionsStore.restoring()"
-                    (pressed)="restoreQuestion($event, question)"
-                  >
-                    <app-icon [icon]="restoreIcon" [size]="15" />
-                    {{ 'common.restore' | t }}
-                  </app-button>
-                }
-              </div>
-            }
+            <div class="mt-4 flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-3">
+              <app-button
+                size="sm"
+                type="button"
+                variant="secondary"
+                (pressed)="openViewQuestion($event, question)"
+              >
+                <i class="fa-solid fa-eye text-teal-600 text-xs"></i>
+                {{ 'anonymousDashboard.openDetails' | t }}
+              </app-button>
+
+              @if (canEditQuestion(question)) {
+                <app-button
+                  size="sm"
+                  type="button"
+                  variant="secondary"
+                  [disabled]="
+                    globalQuestionsStore.updating() || globalQuestionsStore.detailsLoading()
+                  "
+                  [loading]="globalQuestionsStore.detailsLoading()"
+                  (pressed)="openEditQuestion($event, question)"
+                >
+                  <app-icon [icon]="editIcon" [size]="15" />
+                  {{ 'common.edit' | t }}
+                </app-button>
+              }
+              @if (canDeleteQuestion(question)) {
+                <app-button
+                  size="sm"
+                  type="button"
+                  variant="danger"
+                  [disabled]="globalQuestionsStore.deleting()"
+                  [loading]="globalQuestionsStore.deleting()"
+                  (pressed)="openDeleteQuestion($event, question)"
+                >
+                  <app-icon [icon]="deleteIcon" [size]="15" />
+                  {{ 'common.delete' | t }}
+                </app-button>
+              }
+              @if (canRestoreQuestion(question)) {
+                <app-button
+                  size="sm"
+                  type="button"
+                  variant="secondary"
+                  [disabled]="globalQuestionsStore.restoring()"
+                  [loading]="globalQuestionsStore.restoring()"
+                  (pressed)="restoreQuestion($event, question)"
+                >
+                  <app-icon [icon]="restoreIcon" [size]="15" />
+                  {{ 'common.restore' | t }}
+                </app-button>
+              }
+            </div>
           </article>
         } @empty {
           <div class="rounded-lg border border-slate-100 bg-white p-6 text-center text-slate-500">
@@ -787,4 +812,184 @@
       </app-button>
     </div>
   </form>
+</app-modal>
+
+<!-- View Question Details Modal -->
+<app-modal
+  [title]="'globalQuestions.viewDetails' | t"
+  [subtitle]="'globalQuestions.viewDetailsSubtitle' | t"
+  [open]="viewModalOpen()"
+  (closed)="closeViewQuestion()"
+  size="lg"
+>
+  @if (selectedViewQuestion(); as question) {
+    <div class="space-y-4 py-1">
+      <!-- Question Banner Card -->
+      <div
+        class="relative overflow-hidden rounded-xl border border-teal-100 bg-gradient-to-br from-teal-50/70 via-white to-cyan-50/40 p-4"
+      >
+        <div class="flex items-start gap-3">
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white shadow-xs"
+          >
+            <i class="fa-solid fa-circle-question text-base"></i>
+          </div>
+          <div class="min-w-0 flex-1 space-y-2.5">
+            <!-- Arabic Text -->
+            @if (question.textAr) {
+              <div>
+                <span class="inline-block rounded-md bg-teal-100/70 px-2 py-0.5 text-[10px] font-black text-teal-800 mb-1">
+                  العربية
+                </span>
+                <p class="font-black text-sm text-slate-900 leading-relaxed [overflow-wrap:anywhere]" dir="rtl">
+                  {{ question.textAr }}
+                </p>
+              </div>
+            }
+            <!-- English Text -->
+            @if (question.textEn) {
+              <div [class.pt-2]="question.textAr" [class.border-t]="question.textAr" [class.border-teal-100/60]="question.textAr">
+                <span class="inline-block rounded-md bg-cyan-100/70 px-2 py-0.5 text-[10px] font-black text-cyan-800 mb-1">
+                  English
+                </span>
+                <p class="font-semibold text-sm text-slate-800 leading-relaxed [overflow-wrap:anywhere]" dir="ltr">
+                  {{ question.textEn }}
+                </p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Info Grid -->
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <!-- Group -->
+        <div class="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+          <span class="block text-[11px] font-bold text-slate-400 mb-1">
+            <i class="fa-solid fa-layer-group text-[10px] text-teal-600 me-1"></i>
+            {{ 'globalQuestions.group' | t }}
+          </span>
+          <p class="text-xs font-black text-slate-800 truncate" [title]="questionGroupDisplayName(question)">
+            {{ questionGroupDisplayName(question) }}
+          </p>
+        </div>
+
+        <!-- Answer Type -->
+        <div class="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+          <span class="block text-[11px] font-bold text-slate-400 mb-1">
+            <i class="fa-solid fa-list-check text-[10px] text-indigo-600 me-1"></i>
+            {{ 'globalQuestions.answerType' | t }}
+          </span>
+          <p class="text-xs font-black text-slate-800">
+            {{ answerTypeLabel(question.type, question.typeName) | t }}
+          </p>
+        </div>
+
+        <!-- Scope -->
+        <div class="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+          <span class="block text-[11px] font-bold text-slate-400 mb-1">
+            <i class="fa-solid fa-globe text-[10px] text-violet-600 me-1"></i>
+            {{ 'common.scope' | t }}
+          </span>
+          <span class="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2.5 py-0.5 text-[11px] font-bold text-violet-700">
+            {{ 'globalQuestions.globalBadge' | t }}
+          </span>
+        </div>
+
+        <!-- Status -->
+        <div class="rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+          <span class="block text-[11px] font-bold text-slate-400 mb-1">
+            <i class="fa-solid fa-circle-dot text-[10px] text-slate-400 me-1"></i>
+            {{ 'common.status' | t }}
+          </span>
+          <div class="flex items-center gap-1.5">
+            <span
+              class="h-2 w-2 rounded-full shrink-0"
+              [class.bg-emerald-500]="question.isActive"
+              [class.bg-slate-400]="!question.isActive"
+            ></span>
+            <span
+              class="text-xs font-black"
+              [class.text-emerald-700]="question.isActive"
+              [class.text-slate-500]="!question.isActive"
+            >
+              {{ (question.isActive ? 'common.active' : 'branches.inactive') | t }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Created Date (supplemental row) -->
+      @if (question.createdOnUtc) {
+        <div class="flex items-center gap-2 text-xs text-slate-500 font-medium px-1">
+          <i class="fa-solid fa-calendar-days text-slate-400"></i>
+          <span>{{ 'branches.createdOn' | t }}:</span>
+          <span class="font-bold text-slate-700">{{ question.createdOnUtc | date: 'fullDate' }}</span>
+        </div>
+      }
+
+      <!-- Answer Options Section (if any) -->
+      @if (question.options && question.options.length > 0) {
+        <div class="space-y-2.5 pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-black text-slate-700 flex items-center gap-2">
+              <i class="fa-solid fa-list-ol text-teal-600 text-xs"></i>
+              {{ 'globalQuestions.options' | t }}
+              <span class="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-700">
+                {{ question.options.length }}
+              </span>
+            </h4>
+          </div>
+
+          <div class="grid gap-2 sm:grid-cols-2">
+            @for (opt of question.options; track opt.optionId || opt.order) {
+              <div
+                class="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-white p-2.5 shadow-2xs hover:border-teal-200 transition"
+              >
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span
+                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 font-mono text-[11px] font-black text-slate-600"
+                  >
+                    {{ opt.order }}
+                  </span>
+                  <span class="font-bold text-xs text-slate-800 truncate" [title]="optionDisplayText(opt)">
+                    {{ optionDisplayText(opt) }}
+                  </span>
+                </div>
+                @if (opt.value !== null && opt.value !== undefined) {
+                  <span
+                    class="shrink-0 rounded-md bg-amber-50 px-2 py-0.5 text-[10px] font-black text-amber-700 border border-amber-200/60"
+                    [title]="'globalQuestions.optionValue' | t"
+                  >
+                    ★ {{ opt.value }}
+                  </span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Modal Footer -->
+      <div class="mt-6 flex items-center justify-end gap-2 border-t border-slate-100 pt-4">
+        <app-button
+          type="button"
+          variant="secondary"
+          (pressed)="closeViewQuestion()"
+        >
+          {{ 'common.close' | t }}
+        </app-button>
+        @if (canEditQuestion(question)) {
+          <app-button
+            type="button"
+            variant="primary"
+            (pressed)="closeViewQuestion(); openEditQuestion($event, question)"
+          >
+            <app-icon [icon]="editIcon" [size]="15" />
+            {{ 'common.edit' | t }}
+          </app-button>
+        }
+      </div>
+    </div>
+  }
 </app-modal>
