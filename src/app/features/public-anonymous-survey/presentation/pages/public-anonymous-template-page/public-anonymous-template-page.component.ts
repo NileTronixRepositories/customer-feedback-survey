@@ -360,6 +360,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
   questionKind(question: PublicAnonymousTemplateQuestion): PublicQuestionKind {
     const answerType = toQuestionAnswerType(question.typeName || question.type);
 
+    if (answerType === QUESTION_ANSWER_TYPE.Dropdown) return 'dropdown';
     if (answerType === QUESTION_ANSWER_TYPE.SingleChoice) {
       return 'singleChoice';
     }
@@ -416,6 +417,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
   hasAnswer(question: PublicAnonymousTemplateQuestion): boolean {
     const answer = this.answerFor(question.anonymousTemplateQuestionId);
     switch (this.questionKind(question)) {
+      case 'dropdown':
       case 'singleChoice':
         return answer.selectedQuestionOptionId.length > 0;
       case 'starRating':
@@ -516,7 +518,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
 
     return {
       anonymousTemplateQuestionId: question.anonymousTemplateQuestionId,
-      selectedQuestionOptionId: kind === 'singleChoice' ? answer.selectedQuestionOptionId : null,
+      selectedQuestionOptionId: (kind === 'singleChoice' || kind === 'dropdown') ? answer.selectedQuestionOptionId : null,
       starRatingValue: kind === 'starRating' ? answer.starRatingValue : null,
       rating1To10Value: kind === 'rating1To10' ? answer.rating1To10Value : null,
       smileValue: kind === 'smiles' ? answer.smileValue : null,
@@ -535,7 +537,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
 
     const kind = this.questionKind(question);
 
-    if (kind === 'singleChoice') {
+    if (kind === 'singleChoice' || kind === 'dropdown') {
       return question.options.some((option) => option.optionId === answer.selectedQuestionOptionId)
         ? ''
         : 'publicAnonymousTemplates.questionRequiredError';
@@ -742,7 +744,7 @@ export class PublicAnonymousTemplatePageComponent implements OnInit, OnDestroy {
     return customInputsValid && visibleQuestionsValid;
   }
 
-  private localizedText(primary: string, secondary: string | null): string {
+  localizedText(primary: string, secondary: string | null): string {
     if (this.i18n.language() === 'ar') {
       return secondary?.trim() || primary;
     }

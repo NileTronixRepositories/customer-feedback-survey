@@ -208,6 +208,7 @@ export class OperatorTemplatesStore {
       .filter((value): value is string => typeof value === 'string')
       .join(' ');
     const normalizedMarker = marker.replace(/[\s_.-]/g, '').toLowerCase();
+    if (normalizedMarker.includes('dropdown')) return 'questions.dropdownAnswerInvalid';
 
     if (normalizedMarker.includes('templateinactive')) {
       return 'operatorTemplates.templateInactive';

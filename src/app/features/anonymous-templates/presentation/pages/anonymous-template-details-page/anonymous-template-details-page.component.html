@@ -417,7 +417,7 @@
                               {{ optionDisplayText(option) }}
                             </span>
                           </div>
-                          @if (option.value !== null) {
+                          @if (option.value !== null && option.value !== 0) {
                             <span
                               class="shrink-0 inline-flex items-center justify-center rounded-md bg-white border border-slate-200 px-1.5 py-0.5 text-[11px] font-bold text-slate-700 shadow-2xs ms-1"
                               [title]="'anonymousTemplates.value' | t"

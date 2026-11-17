@@ -7,6 +7,7 @@ export const QUESTION_ANSWER_TYPE = {
   Image: 6,
   FreeText: 7,
   Rating1To10: 8,
+  Dropdown: 9,
 } as const;
 
 export type QuestionAnswerType = (typeof QUESTION_ANSWER_TYPE)[keyof typeof QUESTION_ANSWER_TYPE];
@@ -25,7 +26,7 @@ export interface QuestionAnswerOptionPayload {
   textEn: string;
   textAr?: string | null;
   order: number;
-  value: AnswerScaleValue;
+  value: AnswerScaleValue | 0;
 }
 
 export interface UpdateQuestionAnswerOptionPayload extends QuestionAnswerOptionPayload {
@@ -38,7 +39,7 @@ export interface QuestionAnswerOption {
   textEn: string;
   textAr: string | null;
   order: number;
-  value: AnswerScaleValue | null;
+  value: AnswerScaleValue | 0 | null;
   isActive: boolean;
 }
 
@@ -61,6 +62,7 @@ export const QUESTION_ANSWER_TYPE_LABEL_KEYS: Record<QuestionAnswerType, string>
   [QUESTION_ANSWER_TYPE.Image]: 'questions.typeImage',
   [QUESTION_ANSWER_TYPE.FreeText]: 'questions.typeFreeText',
   [QUESTION_ANSWER_TYPE.Rating1To10]: 'questions.typeRating1To10',
+  [QUESTION_ANSWER_TYPE.Dropdown]: 'questions.typeDropdown',
 };
 
 export const SMILE_LEVELS: readonly SmileLevel[] = [
@@ -83,6 +85,7 @@ export function toQuestionAnswerType(value: QuestionAnswerTypeInput): QuestionAn
     }
 
     const normalized = normalizeQuestionAnswerType(value);
+    if (normalized === 'dropdown') return QUESTION_ANSWER_TYPE.Dropdown;
     if (normalized === 'singlechoice' || normalized === 'multichoice' || normalized === 'multiplechoice') {
       return QUESTION_ANSWER_TYPE.SingleChoice;
     }
@@ -116,6 +119,21 @@ export function isSingleChoiceAnswerType(value: QuestionAnswerTypeInput): boolea
   return toQuestionAnswerType(value) === QUESTION_ANSWER_TYPE.SingleChoice;
 }
 
+export function hasQuestionOptions(value: QuestionAnswerTypeInput): boolean {
+  const type = toQuestionAnswerType(value);
+  return type === QUESTION_ANSWER_TYPE.SingleChoice || type === QUESTION_ANSWER_TYPE.Dropdown;
+}
+
+export function isScorableQuestionType(value: QuestionAnswerTypeInput): boolean {
+  const type = toQuestionAnswerType(value);
+  return (
+    type === QUESTION_ANSWER_TYPE.SingleChoice ||
+    type === QUESTION_ANSWER_TYPE.StarRating ||
+    type === QUESTION_ANSWER_TYPE.Smiles ||
+    type === QUESTION_ANSWER_TYPE.Rating1To10
+  );
+}
+
 export function questionAnswerTypeLabelKey(value: QuestionAnswerTypeInput): string | null {
   const type = toQuestionAnswerType(value);
   return type === null ? null : QUESTION_ANSWER_TYPE_LABEL_KEYS[type];
@@ -131,7 +149,7 @@ export function toQuestionAnswerOption(
     textEn: response.textEn ?? '',
     textAr: response.textAr ?? null,
     order: response.order ?? 0,
-    value: toAnswerScaleValue(response.value),
+    value: response.value === 0 ? 0 : toAnswerScaleValue(response.value),
     isActive: response.isActive ?? true,
   };
 }
@@ -160,7 +178,8 @@ function isQuestionAnswerType(value: number): value is QuestionAnswerType {
     value === QUESTION_ANSWER_TYPE.Smiles ||
     value === QUESTION_ANSWER_TYPE.Image ||
     value === QUESTION_ANSWER_TYPE.FreeText ||
-    value === QUESTION_ANSWER_TYPE.Rating1To10
+    value === QUESTION_ANSWER_TYPE.Rating1To10 ||
+    value === QUESTION_ANSWER_TYPE.Dropdown
   );
 }
 

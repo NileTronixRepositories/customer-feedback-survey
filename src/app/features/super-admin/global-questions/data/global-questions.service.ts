@@ -148,9 +148,9 @@ export class GlobalQuestionsService {
       typeName: response.typeName ?? '',
       isActive: response.isActive ?? true,
       createdOnUtc: response.createdOnUtc ?? '',
-      options: (response.options ?? []).map((option) =>
-        this.toGlobalQuestionOption(option, questionId),
-      ),
+      options: (response.options ?? [])
+        .map((option) => this.toGlobalQuestionOption(option, questionId))
+        .sort((first, second) => first.order - second.order),
     };
   }
 
@@ -167,50 +167,9 @@ export class GlobalQuestionsService {
   ): GlobalQuestionType {
     return (
       toGlobalQuestionType(type) ??
-      this.readGlobalQuestionTypeName(typeName) ??
+      toGlobalQuestionType(typeName) ??
       GLOBAL_QUESTION_TYPE.SingleChoice
     );
-  }
-
-  private readGlobalQuestionTypeName(
-    typeName: string | null | undefined,
-  ): GlobalQuestionType | null {
-    const normalized =
-      typeof typeName === 'string'
-        ? typeName.replace(/[\s_\-\u2013\u2014]/g, '').toLowerCase()
-        : '';
-
-    if (
-      normalized === 'singlechoice' ||
-      normalized === 'multichoice' ||
-      normalized === 'multiplechoice'
-    ) {
-      return GLOBAL_QUESTION_TYPE.SingleChoice;
-    }
-    if (normalized === 'starrating' || normalized === 'rating') {
-      return GLOBAL_QUESTION_TYPE.StarRating;
-    }
-    if (normalized === 'smiles' || normalized === 'smile') {
-      return GLOBAL_QUESTION_TYPE.Smiles;
-    }
-    if (normalized === 'complain' || normalized === 'complaint') {
-      return GLOBAL_QUESTION_TYPE.Complain;
-    }
-    if (normalized === 'freetext' || normalized === 'textarea') {
-      return GLOBAL_QUESTION_TYPE.FreeText;
-    }
-    if (normalized === 'voice') {
-      return GLOBAL_QUESTION_TYPE.Voice;
-    }
-    if (normalized === 'image' || normalized === 'photo' || normalized === 'picture') {
-      return GLOBAL_QUESTION_TYPE.Image;
-    }
-
-    if (normalized === 'rating1to10' || normalized === 'rating110') {
-      return GLOBAL_QUESTION_TYPE.Rating1To10;
-    }
-
-    return null;
   }
 
   private isPageResponse(

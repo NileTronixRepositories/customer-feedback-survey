@@ -1,5 +1,7 @@
 import {
   AnswerScaleValue,
+  QUESTION_ANSWER_TYPE,
+  toQuestionAnswerType,
   QuestionAnswerOption,
   QuestionAnswerOptionApiResponse,
 } from '../../../../shared/models/question-answer.model';
@@ -8,16 +10,7 @@ import {
   EditableScopeState,
 } from '../../../../shared/models/resource-scope.model';
 
-export const GLOBAL_QUESTION_TYPE = {
-  SingleChoice: 1,
-  Voice: 2,
-  StarRating: 3,
-  Complain: 4,
-  Smiles: 5,
-  Image: 6,
-  FreeText: 7,
-  Rating1To10: 8,
-} as const;
+export const GLOBAL_QUESTION_TYPE = QUESTION_ANSWER_TYPE;
 
 export type GlobalQuestionType = (typeof GLOBAL_QUESTION_TYPE)[keyof typeof GLOBAL_QUESTION_TYPE];
 
@@ -27,6 +20,7 @@ export interface GlobalQuestionTypeOption {
 }
 
 export const GLOBAL_QUESTION_TYPE_OPTIONS: readonly GlobalQuestionTypeOption[] = [
+  { value: GLOBAL_QUESTION_TYPE.Dropdown, labelKey: 'questions.typeDropdown' },
   {
     value: GLOBAL_QUESTION_TYPE.SingleChoice,
     labelKey: 'questions.typeSingleChoice',
@@ -65,7 +59,7 @@ export interface GlobalQuestionOptionPayload {
   textEn: string;
   textAr?: string | null;
   order: number;
-  value: AnswerScaleValue;
+  value: AnswerScaleValue | 0;
 }
 
 export interface UpdateGlobalQuestionOptionPayload extends GlobalQuestionOptionPayload {
@@ -143,56 +137,5 @@ export interface GlobalQuestionsPageApiResponse {
 export function toGlobalQuestionType(
   value: string | number | null | undefined,
 ): GlobalQuestionType | null {
-  if (typeof value === 'string') {
-    const numericValue = Number(value);
-    if (Number.isInteger(numericValue)) {
-      return toGlobalQuestionType(numericValue);
-    }
-
-    const normalized = value.replace(/[\s_\-\u2013\u2014]/g, '').toLowerCase();
-    if (normalized === 'singlechoice' || normalized === 'multichoice' || normalized === 'multiplechoice') {
-      return GLOBAL_QUESTION_TYPE.SingleChoice;
-    }
-    if (normalized === 'starrating' || normalized === 'rating') {
-      return GLOBAL_QUESTION_TYPE.StarRating;
-    }
-    if (normalized === 'smiles' || normalized === 'smile') {
-      return GLOBAL_QUESTION_TYPE.Smiles;
-    }
-    if (normalized === 'complain' || normalized === 'complaint') {
-      return GLOBAL_QUESTION_TYPE.Complain;
-    }
-    if (normalized === 'freetext' || normalized === 'textarea') {
-      return GLOBAL_QUESTION_TYPE.FreeText;
-    }
-    if (normalized === 'voice') {
-      return GLOBAL_QUESTION_TYPE.Voice;
-    }
-    if (normalized === 'image' || normalized === 'photo' || normalized === 'picture') {
-      return GLOBAL_QUESTION_TYPE.Image;
-    }
-
-    if (normalized === 'rating1to10' || normalized === 'rating110') {
-      return GLOBAL_QUESTION_TYPE.Rating1To10;
-    }
-
-    return null;
-  }
-
-  const numericValue = typeof value === 'string' ? Number(value) : value;
-
-  if (
-    numericValue === GLOBAL_QUESTION_TYPE.SingleChoice ||
-    numericValue === GLOBAL_QUESTION_TYPE.StarRating ||
-    numericValue === GLOBAL_QUESTION_TYPE.Smiles ||
-    numericValue === GLOBAL_QUESTION_TYPE.Complain ||
-    numericValue === GLOBAL_QUESTION_TYPE.Voice ||
-    numericValue === GLOBAL_QUESTION_TYPE.Image ||
-    numericValue === GLOBAL_QUESTION_TYPE.FreeText ||
-    numericValue === GLOBAL_QUESTION_TYPE.Rating1To10
-  ) {
-    return numericValue;
-  }
-
-  return null;
+  return toQuestionAnswerType(value);
 }

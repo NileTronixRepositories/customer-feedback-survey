@@ -541,11 +541,13 @@ export class BranchDashboardService {
 
   private toResponseQuestionType(value: string): BranchSurveyResponseQuestionType {
     const normalized = value.replace(/[\s_\-\u2013\u2014]/g, '').toLowerCase();
+    if (normalized === 'dropdown' || value === '9') return 'Dropdown';
     if (normalized === 'rating1to10' || normalized === 'rating110' || value === '8') {
       return 'Rating1To10';
     }
 
     if (
+      value === 'Dropdown' ||
       value === 'SingleChoice' ||
       value === 'StarRating' ||
       value === 'Rating1To10' ||

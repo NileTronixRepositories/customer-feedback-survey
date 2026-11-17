@@ -520,6 +520,10 @@ export class BranchTemplatePreviewComponent {
     return labelKey ? this.i18n.translate(labelKey) : question.type || '-';
   }
 
+  isDropdown(question: TemplatePreviewQuestion): boolean {
+    return question.answerType === QUESTION_ANSWER_TYPE.Dropdown;
+  }
+
   isSingleChoice(question: TemplatePreviewQuestion): boolean {
     return question.answerType === QUESTION_ANSWER_TYPE.SingleChoice;
   }

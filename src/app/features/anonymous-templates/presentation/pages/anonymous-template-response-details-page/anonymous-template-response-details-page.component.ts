@@ -7,6 +7,7 @@ import { environment } from '../../../../../../environments/environment';
 import {
   QUESTION_ANSWER_TYPE,
   toQuestionAnswerType,
+  questionAnswerTypeLabelKey,
 } from '../../../../../shared/models/question-answer.model';
 import { I18nService } from '../../../../../core/services/i18n.service';
 import { TranslatePipe } from '../../../../../shared/pipes/translate.pipe';
@@ -142,10 +143,15 @@ export class AnonymousTemplateResponseDetailsPageComponent implements OnInit {
     return answer.questionTextAr ?? '';
   }
 
+  questionTypeLabel(answer: AnonymousTemplateResponseAnswer): string {
+    const key = questionAnswerTypeLabelKey(answer.questionTypeName || answer.questionType);
+    return key ? this.i18n.translate(key) : answer.questionTypeName || '-';
+  }
+
   answerDisplayValue(answer: AnonymousTemplateResponseAnswer): string {
     const answerType = toQuestionAnswerType(answer.questionTypeName || answer.questionType);
 
-    if (answerType === QUESTION_ANSWER_TYPE.SingleChoice) {
+    if (answerType === QUESTION_ANSWER_TYPE.SingleChoice || answerType === QUESTION_ANSWER_TYPE.Dropdown) {
       return this.localizedOptionText(answer) || '-';
     }
     if (answerType === QUESTION_ANSWER_TYPE.StarRating) {

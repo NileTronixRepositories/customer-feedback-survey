@@ -749,6 +749,7 @@ export class SurveyDashboardPageComponent implements OnInit, OnDestroy {
 
   questionTypeLabel(type: string): string {
     const normalizedType = type.replace(/[\s_\-\u2013\u2014]/g, '').toLowerCase();
+    if (normalizedType === 'dropdown' || normalizedType === '9') return this.i18n.translate('questions.typeDropdown');
     if (normalizedType === 'singlechoice') {
       return this.i18n.translate('questions.typeSingleChoice');
     }

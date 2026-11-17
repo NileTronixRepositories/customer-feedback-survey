@@ -104,7 +104,7 @@ export class DepartmentResponseDetailsPageComponent implements OnInit {
   }
 
   displayAnswer(answer: DepartmentResponseAnswer): string {
-    if (answer.questionType === 'SingleChoice') {
+    if (answer.questionType === 'SingleChoice' || answer.questionType === 'Dropdown') {
       return this.selectedOptionText(answer) || answer.displayValue || '-';
     }
     if (answer.questionType === 'StarRating') {
@@ -132,6 +132,7 @@ export class DepartmentResponseDetailsPageComponent implements OnInit {
   }
 
   questionTypeLabel(answer: DepartmentResponseAnswer): string {
+    if (answer.questionType === 'Dropdown') return this.i18n.translate('questions.typeDropdown');
     if (answer.questionType === 'SingleChoice') return this.i18n.translate('questions.typeSingleChoice');
     if (answer.questionType === 'StarRating') return this.i18n.translate('questions.typeStarRating');
     if (answer.questionType === 'Rating1To10') return this.i18n.translate('questions.typeRating1To10');

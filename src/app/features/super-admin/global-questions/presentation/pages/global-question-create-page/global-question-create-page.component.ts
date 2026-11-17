@@ -1,3 +1,4 @@
+import { dropdownOptionsError, normalizeQuestionOptions } from '../../../../../../shared/models/dropdown-options.model';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -29,6 +30,7 @@ import {
 } from 'lucide-angular';
 import {
   AnswerScaleValue,
+  hasQuestionOptions,
   QuestionAnswerOption,
 } from '../../../../../../shared/models/question-answer.model';
 import { DEFAULT_SINGLE_CHOICE_OPTIONS } from '../../../../../../shared/models/default-question-options.model';
@@ -164,7 +166,7 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
   readonly canDelete = computed(() => this.authStore.canManageGlobalQuestions('Delete'));
   readonly canRestore = computed(() => this.authStore.canManageGlobalQuestions('Restore'));
   readonly canUpdate = computed(() => this.authStore.canManageGlobalQuestions('Update'));
-  readonly isSingleChoice = computed(() => this.answerType() === GLOBAL_QUESTION_TYPE.SingleChoice);
+  readonly hasOptions = computed(() => hasQuestionOptions(this.answerType()));
   readonly isImage = computed(() => this.answerType() === GLOBAL_QUESTION_TYPE.Image);
   readonly questionModalOpen = computed(() => this.createModalOpen() || this.editModalOpen());
   readonly questionModalTitle = computed(() =>
@@ -452,6 +454,10 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
 
   onQuestionTypeChanged(event: Event): void {
     const answerType = this.readAnswerTypeFromEvent(event);
+    if (this.selectedQuestion() && answerType !== this.answerType() && !window.confirm(this.i18n.translate('questions.typeChangeWarning'))) {
+      this.questionForm.controls.type.setValue(String(this.answerType()));
+      return;
+    }
     this.answerType.set(answerType);
     this.syncOptionsState(answerType);
     this.optionsError.set('');
@@ -459,6 +465,7 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
 
   addOption(): void {
     this.options.push(this.createOptionForm(this.options.length + 1));
+    this.syncOptionsState(this.answerType());
     this.optionsError.set('');
   }
 
@@ -468,6 +475,7 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
     }
 
     this.options.removeAt(index);
+    this.syncOptionsState(this.answerType());
     this.optionsError.set('');
   }
 
@@ -515,6 +523,15 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
     return '';
   }
 
+  moveOption(index: number, direction: number): void {
+    const target = index + direction;
+    if (target < 0 || target >= this.options.length) return;
+    const option = this.options.at(index);
+    this.options.removeAt(index);
+    this.options.insert(target, option);
+    this.syncOptionsState(this.answerType());
+  }
+
   private createQuestionForm(): GlobalQuestionFormGroup {
     return this.formBuilder.nonNullable.group({
       groupId: ['', [Validators.required]],
@@ -546,7 +563,7 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
     order: number,
     textEn = '',
     textAr = '',
-    value: AnswerScaleValue = this.toDefaultOptionValue(order),
+    value: AnswerScaleValue | 0 = this.toDefaultOptionValue(order),
     optionId = '',
   ): FormGroup<GlobalQuestionOptionFormControls> {
     return this.formBuilder.nonNullable.group({
@@ -575,7 +592,7 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
   private setQuestionOptions(options: readonly QuestionAnswerOption[]): void {
     this.options.clear();
 
-    for (const option of options) {
+    for (const option of [...options].sort((a, b) => a.order - b.order)) {
       this.options.push(
         this.createOptionForm(
           option.order,
@@ -593,7 +610,20 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
   }
 
   private syncOptionsState(answerType: GlobalQuestionType): void {
+    if (answerType === GLOBAL_QUESTION_TYPE.Dropdown) {
+      if (this.options.length === 0) this.options.push(this.createOptionForm(1));
+      this.options.enable();
+      for (const [index, option] of this.options.controls.entries()) {
+        option.controls.order.setValue(String(index + 1));
+        option.controls.value.setValue('0');
+        option.controls.value.disable();
+      }
+      return;
+    }
     if (answerType === GLOBAL_QUESTION_TYPE.SingleChoice) {
+      for (const option of this.options.controls) {
+        if (option.controls.value.value === '0') option.controls.value.setValue('1');
+      }
       if (this.options.length === 0) {
         this.setDefaultOptions();
       }
@@ -663,11 +693,15 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
     answerType: GlobalQuestionType,
     optionsControl: GlobalQuestionOptionsFormArray,
   ): string {
-    if (answerType !== GLOBAL_QUESTION_TYPE.SingleChoice) {
+    if (!hasQuestionOptions(answerType)) {
       return '';
     }
 
     optionsControl.markAllAsTouched();
+    if (answerType === GLOBAL_QUESTION_TYPE.Dropdown) {
+      const error = dropdownOptionsError(optionsControl.getRawValue());
+      if (error) return error;
+    }
 
     if (optionsControl.length < 1) {
       return 'globalQuestions.singleChoiceOptionsRequired';
@@ -701,10 +735,7 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
       textEn: value.textEn.trim(),
       textAr: textAr.length > 0 ? textAr : null,
       type: answerType,
-      options:
-        answerType === GLOBAL_QUESTION_TYPE.SingleChoice
-          ? this.toCreateOptionPayloads(value.options)
-          : [],
+      options: normalizeQuestionOptions(answerType, this.toCreateOptionPayloads(value.options)),
     };
   }
 
@@ -717,10 +748,7 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
       textEn: value.textEn.trim(),
       textAr: textAr.length > 0 ? textAr : null,
       type: answerType,
-      options:
-        answerType === GLOBAL_QUESTION_TYPE.SingleChoice
-          ? this.toUpdateOptionPayloads(value.options)
-          : [],
+      options: normalizeQuestionOptions(answerType, this.toUpdateOptionPayloads(value.options)),
     };
   }
 
@@ -750,7 +778,7 @@ export class GlobalQuestionCreatePageComponent implements OnInit {
       textEn: option.textEn.trim(),
       textAr: textAr.length > 0 ? textAr : null,
       order: Number(option.order),
-      value: this.toOptionValue(option.value),
+      value: option.value === '0' ? 0 : this.toOptionValue(option.value),
     };
   }
 

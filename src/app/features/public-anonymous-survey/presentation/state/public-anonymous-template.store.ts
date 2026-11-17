@@ -136,6 +136,9 @@ export class PublicAnonymousTemplateStore {
 
     const resourceKey = this.readResourceKey(error);
     const normalizedKey = resourceKey.replace(/[\s_.-]/g, '').toLowerCase();
+    if (normalizedKey.includes('dropdown') || normalizedKey.includes('selectedoption')) {
+      return 'questions.dropdownAnswerInvalid';
+    }
     if (normalizedKey.includes('custominputdate')) return 'customInputs.invalidDate';
 
     if (normalizedKey.includes('hidden') && normalizedKey.includes('answer')) {
@@ -172,6 +175,14 @@ export class PublicAnonymousTemplateStore {
       return 'publicAnonymousTemplates.networkError';
     }
 
+    const body = error.error;
+    if (this.isRecord(body)) {
+      const errors = body['errors'];
+      const firstError = Array.isArray(errors) ? errors.find((item) => this.isRecord(item)) : null;
+      const message = this.isRecord(firstError) ? this.readString(firstError['message']) : '';
+      return message || this.readString(body['detail']) || this.readString(body['message']) ||
+        'publicAnonymousTemplates.submitError';
+    }
     return 'publicAnonymousTemplates.submitError';
   }
 

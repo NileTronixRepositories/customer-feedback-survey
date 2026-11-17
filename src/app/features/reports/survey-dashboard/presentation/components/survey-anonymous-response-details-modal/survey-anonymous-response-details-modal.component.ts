@@ -98,6 +98,7 @@ export class SurveyAnonymousResponseDetailsModalComponent {
   }
 
   questionTypeLabel(answer: AnonymousTemplateResponseAnswer): string {
+    if (toQuestionAnswerType(answer.questionTypeName || answer.questionType) === QUESTION_ANSWER_TYPE.Dropdown) return this.i18n.translate('questions.typeDropdown');
     if (answer.questionTypeName) {
       return answer.questionTypeName;
     }
@@ -149,7 +150,7 @@ export class SurveyAnonymousResponseDetailsModalComponent {
 
   answerDisplayValue(answer: AnonymousTemplateResponseAnswer): string {
     const answerType = toQuestionAnswerType(answer.questionTypeName || answer.questionType);
-    if (answerType === QUESTION_ANSWER_TYPE.SingleChoice) {
+    if (answerType === QUESTION_ANSWER_TYPE.SingleChoice || answerType === QUESTION_ANSWER_TYPE.Dropdown) {
       return this.localized(answer.selectedOptionTextEn ?? '', answer.selectedOptionTextAr);
     }
     if (answerType === QUESTION_ANSWER_TYPE.StarRating) {

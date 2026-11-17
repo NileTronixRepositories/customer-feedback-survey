@@ -267,7 +267,7 @@ export class AnonymousTemplateQuestionsPageComponent implements OnInit {
   }
 
   questionTypeLabel(question: AnonymousTemplateQuestionSelectionItem): string {
-    return question.typeName || this.answerTypeLabel(question.type);
+    return questionAnswerTypeLabelKey(question.type) ? this.answerTypeLabel(question.type) : question.typeName || '-';
   }
 
   addQuestion(question: AnonymousTemplateQuestionSelectionItem): void {

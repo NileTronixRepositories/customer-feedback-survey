@@ -364,11 +364,13 @@
                                   >
                                     <bdi>{{ optionDisplayText(option) }}</bdi>
                                   </span>
+                                  @if (option.value !== null && option.value !== 0) {
                                   <span
                                     class="shrink-0 rounded-full bg-white px-1.5 py-0 text-[9px] font-bold leading-4 text-slate-600 ring-1 ring-slate-200/60"
                                   >
-                                    {{ 'anonymousTemplates.value' | t }} {{ option.value ?? '-' }}
+                                    {{ 'anonymousTemplates.value' | t }} {{ option.value }}
                                   </span>
+                                  }
                                 </div>
                               }
                             </div>

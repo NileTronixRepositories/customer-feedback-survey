@@ -217,7 +217,10 @@ export class OperatorTemplatesService {
       groupBranchId: this.readNullableRecordId(response.groupBranchId),
       groupNameEn: response.groupNameEn ?? '',
       groupNameAr: response.groupNameAr ?? '',
-      options: (response.options ?? []).map((option) => toQuestionAnswerOption(option, questionId)),
+      options: (response.options ?? [])
+        .map((option) => toQuestionAnswerOption(option, questionId))
+        .filter((option) => option.isActive)
+        .sort((first, second) => first.order - second.order),
     };
   }
 

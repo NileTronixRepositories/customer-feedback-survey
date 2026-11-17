@@ -370,7 +370,7 @@ export class GlobalQuestionsStore {
       isActive: question.isActive,
       createdOnUtc: question.createdOnUtc || currentQuestion?.createdOnUtc || '',
       options:
-        question.type === GLOBAL_QUESTION_TYPE.SingleChoice
+        (question.type === GLOBAL_QUESTION_TYPE.SingleChoice || question.type === GLOBAL_QUESTION_TYPE.Dropdown)
           ? question.options.length > 0
             ? question.options
             : currentQuestion?.options ?? []

@@ -177,6 +177,8 @@ export class DashboardResponseDetailsModalComponent {
   questionTypeLabel(item: DashboardResponseDetailItem): string {
     const qType = item.questionType || item.type || '';
     switch (qType) {
+      case 'Dropdown':
+        return this.i18n.translate('questions.typeDropdown');
       case 'SingleChoice':
         return this.i18n.translate('questions.typeSingleChoice');
       case 'StarRating':

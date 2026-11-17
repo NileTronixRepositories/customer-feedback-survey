@@ -18,6 +18,7 @@ export type BranchDashboardGroupBy = 'Day' | 'Month';
 export type BranchDashboardRiskLevel = 'Healthy' | 'MediumRisk' | 'HighRisk';
 export type BranchSurveyResponseQuestionType =
   | 'SingleChoice'
+  | 'Dropdown'
   | 'StarRating'
   | 'Rating1To10'
   | 'Smiles'

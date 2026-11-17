@@ -198,4 +198,36 @@ describe('OperatorMyTemplatesPageComponent', () => {
     httpTesting.verify();
   });
 
+
+  it('supports string Dropdown types, multipart IDs, and historical labels without a score', () => {
+    const component = fixture.componentInstance;
+    const service = TestBed.inject(OperatorTemplatesService);
+    const model = service['toTemplate']({ templateId: 'dropdown', questions: [{
+      templateQuestionId: 'assignment', questionId: 'catalog', type: 'Dropdown', isRequired: true,
+      options: [{ optionId: 'option', textEn: 'Current label', order: 1, value: 0 }],
+    }] });
+    const template = component['toTemplateView'](model);
+    component.startTemplateResponse(template);
+    const item = template.questions[0];
+    expect(component.isDropdown(item)).toBe(true);
+    expect(component.isQuestionValid(item)).toBe(false);
+    component.selectSingleChoice(item, 'foreign');
+    expect(component.isQuestionValid(item)).toBe(false);
+    component.selectSingleChoice(item, 'option');
+    expect(component.isQuestionValid(item)).toBe(true);
+    const answers = component['toSubmissions'](template);
+    expect(answers).toEqual([{ questionId: 'catalog', selectedQuestionOptionId: 'option' }]);
+    service.submitResponse('dropdown', answers, []).subscribe();
+    const request = TestBed.inject(HttpTestingController).expectOne(req => req.method === 'POST');
+    const body = request.request.body as FormData;
+    expect(body.get('Answers[0].QuestionId')).toBe('catalog');
+    expect(body.get('Answers[0].SelectedQuestionOptionId')).toBe('option');
+    expect(body.has('Answers[0].StarRatingValue')).toBe(false);
+    request.flush({});
+    const latest = component['toLatestAnswerView'](service['toLatestAnswer']({
+      templateQuestionId: 'assignment', questionType: 'Dropdown', selectedOptionTextEn: 'Historical label',
+    }), 0, false, new Map([[item.id, item]]));
+    expect(latest.answer).toBe('Historical label');
+  });
+
 });

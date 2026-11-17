@@ -3,6 +3,7 @@ import { ScopeApiFields, ScopeState } from '../../../shared/models/resource-scop
 
 export type PublicCustomInputType = TemplateCustomInputType;
 export type PublicQuestionKind =
+  | 'dropdown'
   | 'singleChoice'
   | 'starRating'
   | 'rating1To10'
@@ -143,6 +144,7 @@ export interface PublicAnonymousTemplateQuestionApiResponse extends ScopeApiFiel
 }
 
 export interface PublicAnonymousTemplateQuestionOptionApiResponse {
+  isActive?: boolean;
   optionId?: string | number;
   questionId?: string | number;
   textEn?: string | null;

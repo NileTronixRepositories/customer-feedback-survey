@@ -1,3 +1,4 @@
+import { isScorableQuestionType, toQuestionAnswerType } from '../../models/question-answer.model';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { Award, ChevronRight, Eye, HelpCircle, Star, ThumbsUp } from 'lucide-angular';
@@ -27,7 +28,11 @@ export class BestRatedQuestionsComponent {
   }>();
   readonly questionSelected = output<BestRatedQuestion>();
 
-  readonly safeQuestions = computed<readonly BestRatedQuestion[]>(() => this.questions() ?? []);
+  readonly safeQuestions = computed<readonly BestRatedQuestion[]>(() =>
+    (this.questions() ?? []).filter((question) => {
+      const type = toQuestionAnswerType(question.questionType || question.questionTypeName);
+      return type === null || isScorableQuestionType(type);
+    }));
 
   readonly trophyIcon = Award;
   readonly starIcon = Star;

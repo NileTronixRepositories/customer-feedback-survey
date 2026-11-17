@@ -113,6 +113,7 @@ export class BranchResponseDetailsModalComponent {
   }
 
   questionTypeLabel(answer: BranchSurveyResponseAnswer): string {
+    if (answer.questionType === 'Dropdown') return this.i18n.translate('questions.typeDropdown');
     if (answer.questionTypeName) {
       return answer.questionTypeName;
     }
@@ -145,7 +146,7 @@ export class BranchResponseDetailsModalComponent {
   }
 
   displayAnswer(answer: BranchSurveyResponseAnswer): string {
-    if (answer.questionType === 'SingleChoice') {
+    if (answer.questionType === 'SingleChoice' || answer.questionType === 'Dropdown') {
       return this.selectedOptionText(answer) || answer.displayValue || '-';
     }
 

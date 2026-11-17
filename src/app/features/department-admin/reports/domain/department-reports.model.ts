@@ -18,6 +18,7 @@ export type DepartmentReportsRiskLevel = 'Healthy' | 'MediumRisk' | 'HighRisk' |
 export type DepartmentReportsOrderSort = 'Newest' | 'Oldest';
 export type DepartmentResponseQuestionType =
   | 'SingleChoice'
+  | 'Dropdown'
   | 'StarRating'
   | 'Rating1To10'
   | 'Smiles'

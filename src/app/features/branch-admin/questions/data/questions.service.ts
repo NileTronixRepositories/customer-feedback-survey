@@ -135,7 +135,8 @@ export class QuestionsService {
       isActive: response.isActive ?? true,
       createdBy: toCreatedByUser(response.createdBy),
       createdOnUtc: response.createdOnUtc ?? '',
-      options: (response.options ?? []).map((option) => toQuestionAnswerOption(option, questionId)),
+      options: (response.options ?? []).map((option) => toQuestionAnswerOption(option, questionId))
+        .sort((first, second) => first.order - second.order),
     };
   }
 

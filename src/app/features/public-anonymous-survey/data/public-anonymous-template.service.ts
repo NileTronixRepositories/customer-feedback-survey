@@ -1,3 +1,4 @@
+import { QUESTION_ANSWER_TYPE, toQuestionAnswerType } from '../../../shared/models/question-answer.model';
 import { normalizeCustomInputType } from '../../../shared/models/custom-input.model';
 import { HttpClient, HttpContext } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
@@ -146,7 +147,8 @@ export class PublicAnonymousTemplateService {
       order: response.order ?? 0,
       isRoot: response.isRoot ?? false,
       options: (response.options ?? [])
-        .map((option) => this.toQuestionOption(option))
+        .filter((option) => option.isActive !== false)
+        .map((option) => this.toQuestionOption(option, toQuestionAnswerType(response.type ?? response.typeName) === QUESTION_ANSWER_TYPE.Dropdown))
         .filter((option) => option.optionId.length > 0)
         .sort((first, second) => first.order - second.order),
     };
@@ -154,12 +156,13 @@ export class PublicAnonymousTemplateService {
 
   private toQuestionOption(
     response: PublicAnonymousTemplateQuestionOptionApiResponse,
+    preserveLabel = false,
   ): PublicAnonymousTemplateQuestionOption {
     return {
       optionId: this.readRecordId(response.optionId),
       questionId: this.readRecordId(response.questionId),
-      textEn: this.toCustomerFacingOptionText(response.textEn),
-      textAr: this.toNullableCustomerFacingOptionText(response.textAr),
+      textEn: preserveLabel ? response.textEn ?? '' : this.toCustomerFacingOptionText(response.textEn),
+      textAr: preserveLabel ? response.textAr ?? null : this.toNullableCustomerFacingOptionText(response.textAr),
       order: response.order ?? 0,
       value: response.value ?? null,
     };

@@ -371,7 +371,19 @@
               </div>
             } @else {
               <!-- SINGLE CHOICE COMPONENT (Compact Responsive Grid) -->
-              @if (isSingleChoice(question)) {
+              @if (isDropdown(question)) {
+                <select
+                  class="w-full rounded-lg border border-slate-200 bg-white px-3 text-slate-900"
+                  [attr.aria-label]="questionText(question)"
+                  [value]="selectedOptionId(question)"
+                  (change)="selectSingleChoice(question, $any($event.target).value)"
+                >
+                  <option value="">{{ 'questions.selectOption' | t }}</option>
+                  @for (option of question.options; track option.optionId) {
+                    <option [value]="option.optionId">{{ optionLabel(option) }}</option>
+                  }
+                </select>
+              } @else if (isSingleChoice(question)) {
                 <div [class]="optionsGridClass(question)">
                   @for (option of question.options; track option.optionId) {
                     @let branchInfo = getOptionBranchInfo(question, option.optionId);

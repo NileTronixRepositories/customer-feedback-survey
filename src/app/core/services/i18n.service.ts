@@ -8,6 +8,16 @@ const LANGUAGE_KEY = 'cfs_language';
 
 const TRANSLATIONS: Record<Language, Record<string, string>> = {
   en: {
+    'questions.typeDropdown': 'Dropdown',
+    'questions.dropdownAnswerInvalid': 'The selected option is unavailable or invalid. Select an available option and try again.',
+    'questions.selectOption': 'Select an option',
+    'questions.dropdownOptionsHelp': 'Informational options; these answers do not affect satisfaction scores.',
+    'questions.dropdownMinOptions': 'Add at least one option.',
+    'questions.dropdownLabelsInvalid': 'Option labels must be unique, English labels are required, and labels cannot exceed 300 characters.',
+    'questions.typeChangeWarning': 'Changing the question type may alter or deactivate its options. Continue?',
+    'questions.moveUp': 'Move up',
+    'questions.moveDown': 'Move down',
+
     'surveyQuestions.required': 'Required',
     'surveyQuestions.optional': 'Optional',
     'surveyQuestions.notScored': 'Not Scored',
@@ -3115,6 +3125,16 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'anonymousTemplates.noFilteredResponses': 'No responses match the selected filters.',
   },
   ar: {
+    'questions.typeDropdown': 'قائمة منسدلة',
+    'questions.dropdownAnswerInvalid': 'الاختيار المحدد غير متاح أو غير صالح. اختر إجابة متاحة وحاول مرة أخرى.',
+    'questions.selectOption': 'اختر إجابة',
+    'questions.dropdownOptionsHelp': 'اختيارات معلوماتية؛ لا تدخل الإجابات في حساب درجات الرضا.',
+    'questions.dropdownMinOptions': 'أضف اختيارًا واحدًا على الأقل.',
+    'questions.dropdownLabelsInvalid': 'يجب ألا تتكرر التسميات، والتسمية الإنجليزية مطلوبة، وألا تتجاوز التسمية 300 حرف.',
+    'questions.typeChangeWarning': 'تغيير نوع السؤال قد يغيّر الاختيارات أو يعطّلها. هل تريد المتابعة؟',
+    'questions.moveUp': 'نقل لأعلى',
+    'questions.moveDown': 'نقل لأسفل',
+
     'surveyQuestions.required': 'إلزامي',
     'surveyQuestions.optional': 'اختياري',
     'surveyQuestions.notScored': 'غير مُقيّم',

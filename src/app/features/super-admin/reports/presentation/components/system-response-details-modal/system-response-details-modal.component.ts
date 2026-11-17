@@ -83,7 +83,7 @@ export class SystemResponseDetailsModalComponent {
   }
 
   displayAnswer(answer: SystemResponseAnswer): string {
-    if (answer.questionType === 'SingleChoice') {
+    if (answer.questionType === 'SingleChoice' || answer.questionType === 'Dropdown') {
       return (
         this.localized(answer.selectedOptionTextEn ?? '', answer.selectedOptionTextAr) ||
         answer.displayValue ||
@@ -111,7 +111,7 @@ export class SystemResponseDetailsModalComponent {
   }
 
   answerValueLabel(answer: SystemResponseAnswer): string {
-    if (answer.questionType === 'SingleChoice') {
+    if (answer.questionType === 'SingleChoice' || answer.questionType === 'Dropdown') {
       return this.i18n.translate('systemResponseDetails.selectedOption');
     }
     if (answer.questionType === 'StarRating') {
@@ -130,6 +130,7 @@ export class SystemResponseDetailsModalComponent {
   }
 
   questionTypeLabel(answer: SystemResponseAnswer): string {
+    if (answer.questionType === 'Dropdown') return this.i18n.translate('questions.typeDropdown');
     if (answer.questionType === 'SingleChoice')
       return this.i18n.translate('questions.typeSingleChoice');
     if (answer.questionType === 'StarRating')

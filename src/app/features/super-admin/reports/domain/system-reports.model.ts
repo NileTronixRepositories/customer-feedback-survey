@@ -21,6 +21,7 @@ export type SystemReportsGroupBy = 'Day' | 'Month';
 export type SystemReportsRiskLevel = 'Healthy' | 'MediumRisk' | 'HighRisk';
 export type SystemResponseQuestionType =
   | 'SingleChoice'
+  | 'Dropdown'
   | 'StarRating'
   | 'Rating1To10'
   | 'Smiles'

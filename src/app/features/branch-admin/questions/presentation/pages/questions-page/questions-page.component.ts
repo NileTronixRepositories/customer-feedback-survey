@@ -1,3 +1,4 @@
+import { dropdownOptionsError, normalizeQuestionOptions } from '../../../../../../shared/models/dropdown-options.model';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -33,13 +34,14 @@ import {
   QUESTION_ANSWER_TYPE,
   QUESTION_ANSWER_TYPE_LABEL_KEYS,
   AnswerScaleValue,
+  hasQuestionOptions,
+  toAnswerScaleValue,
   QuestionAnswerOption,
   QuestionAnswerOptionPayload,
   QuestionAnswerType,
   QuestionAnswerTypeInput,
   SMILE_LEVELS,
   UpdateQuestionAnswerOptionPayload,
-  isSingleChoiceAnswerType,
   questionAnswerTypeLabelKey,
   toQuestionAnswerType,
 } from '../../../../../../shared/models/question-answer.model';
@@ -65,6 +67,7 @@ import {
 import { QuestionsStore } from '../../state/questions.store';
 
 const QUESTION_TYPE_OPTIONS: readonly QuestionTypeOption[] = [
+  { value: QUESTION_ANSWER_TYPE.Dropdown, labelKey: 'questions.typeDropdown' },
   {
     value: QUESTION_ANSWER_TYPE.SingleChoice,
     labelKey: QUESTION_ANSWER_TYPE_LABEL_KEYS[QUESTION_ANSWER_TYPE.SingleChoice],
@@ -176,11 +179,11 @@ export class QuestionsPageComponent implements OnInit {
   readonly canUpdate = computed(() => this.authStore.canManageQuestions('Update'));
   readonly canDelete = computed(() => this.authStore.canManageQuestions('Delete'));
   readonly canRestore = computed(() => this.authStore.canManageQuestions('Update'));
-  readonly createIsSingleChoice = computed(
-    () => this.createAnswerType() === QUESTION_ANSWER_TYPE.SingleChoice,
+  readonly createHasOptions = computed(
+    () => hasQuestionOptions(this.createAnswerType()),
   );
-  readonly editIsSingleChoice = computed(
-    () => this.editAnswerType() === QUESTION_ANSWER_TYPE.SingleChoice,
+  readonly editHasOptions = computed(
+    () => hasQuestionOptions(this.editAnswerType()),
   );
   readonly createIsImage = computed(() => this.createAnswerType() === QUESTION_ANSWER_TYPE.Image);
   readonly editIsImage = computed(() => this.editAnswerType() === QUESTION_ANSWER_TYPE.Image);
@@ -466,6 +469,10 @@ export class QuestionsPageComponent implements OnInit {
 
   onEditQuestionTypeChanged(event: Event): void {
     const answerType = this.readAnswerTypeFromEvent(event);
+    if (answerType !== this.editAnswerType() && !window.confirm(this.i18n.translate('questions.typeChangeWarning'))) {
+      this.editQuestionForm.controls.type.setValue(String(this.editAnswerType()));
+      return;
+    }
     this.editAnswerType.set(answerType);
     this.syncOptionsState(this.editOptions, answerType);
     this.editOptionsError.set('');
@@ -492,11 +499,11 @@ export class QuestionsPageComponent implements OnInit {
   }
 
   canRemoveCreateOption(): boolean {
-    return this.createOptions.length > 2;
+    return this.createOptions.length > (this.createAnswerType() === QUESTION_ANSWER_TYPE.Dropdown ? 1 : 2);
   }
 
   canRemoveEditOption(): boolean {
-    return this.editOptions.length > 2;
+    return this.editOptions.length > (this.editAnswerType() === QUESTION_ANSWER_TYPE.Dropdown ? 1 : 2);
   }
 
   answerTypeLabel(type: QuestionAnswerTypeInput, fallbackTypeName = ''): string {
@@ -570,8 +577,8 @@ export class QuestionsPageComponent implements OnInit {
   questionAnswerItems(question: QuestionListItem): readonly QuestionAnswerAccordionItem[] {
     const questionType = toQuestionAnswerType(question.type);
 
-    if (questionType === QUESTION_ANSWER_TYPE.SingleChoice) {
-      return this.singleChoiceAnswerItems(question);
+    if (hasQuestionOptions(questionType)) {
+      return this.optionAnswerItems(question);
     }
 
     if (questionType === QUESTION_ANSWER_TYPE.StarRating) {
@@ -624,6 +631,16 @@ export class QuestionsPageComponent implements OnInit {
     return 'questions.textMaxLength';
   }
 
+  moveOption(editing: boolean, index: number, direction: number): void {
+    const options = editing ? this.editOptions : this.createOptions;
+    const target = index + direction;
+    if (target < 0 || target >= options.length) return;
+    const option = options.at(index);
+    options.removeAt(index);
+    options.insert(target, option);
+    this.syncOptionsState(options, editing ? this.editAnswerType() : this.createAnswerType());
+  }
+
   private createQuestionForm(): QuestionFormGroup {
     return this.formBuilder.nonNullable.group({
       groupId: ['', [Validators.required]],
@@ -641,7 +658,7 @@ export class QuestionsPageComponent implements OnInit {
     option?: QuestionAnswerOption,
     defaultTextEn = '',
     defaultTextAr = '',
-    defaultValue: AnswerScaleValue = this.toDefaultOptionValue(order),
+    defaultValue: AnswerScaleValue | 0 = this.toDefaultOptionValue(order),
   ): FormGroup<QuestionOptionFormControls> {
     return this.formBuilder.nonNullable.group({
       optionId: [option?.optionId ?? ''],
@@ -703,18 +720,29 @@ export class QuestionsPageComponent implements OnInit {
       return;
     }
 
-    for (const option of options) {
+    for (const option of [...options].sort((a, b) => a.order - b.order)) {
       optionsControl.push(this.createOptionForm(option.order, option));
     }
-
-    this.ensureMinimumOptions(optionsControl);
   }
 
   private syncOptionsState(
     optionsControl: QuestionOptionsFormArray,
     answerType: QuestionAnswerType,
   ): void {
+    if (answerType === QUESTION_ANSWER_TYPE.Dropdown) {
+      if (optionsControl.length === 0) optionsControl.push(this.createOptionForm(1));
+      optionsControl.enable();
+      for (const [index, option] of optionsControl.controls.entries()) {
+        option.controls.order.setValue(String(index + 1));
+        option.controls.value.setValue('0');
+        option.controls.value.disable();
+      }
+      return;
+    }
     if (answerType === QUESTION_ANSWER_TYPE.SingleChoice) {
+      for (const option of optionsControl.controls) {
+        if (option.controls.value.value === '0') option.controls.value.setValue('1');
+      }
       this.ensureMinimumOptions(optionsControl);
       optionsControl.enable();
       return;
@@ -763,14 +791,18 @@ export class QuestionsPageComponent implements OnInit {
 
   private addOption(optionsControl: QuestionOptionsFormArray): void {
     optionsControl.push(this.createOptionForm(optionsControl.length + 1));
+    const type = optionsControl === this.createOptions ? this.createAnswerType() : this.editAnswerType();
+    this.syncOptionsState(optionsControl, type);
   }
 
   private removeOption(optionsControl: QuestionOptionsFormArray, index: number): void {
-    if (optionsControl.length <= 2) {
+    const type = optionsControl === this.createOptions ? this.createAnswerType() : this.editAnswerType();
+    if (optionsControl.length <= (type === QUESTION_ANSWER_TYPE.Dropdown ? 1 : 2)) {
       return;
     }
 
     optionsControl.removeAt(index);
+    this.syncOptionsState(optionsControl, type);
   }
 
   private optionFieldError(
@@ -812,13 +844,17 @@ export class QuestionsPageComponent implements OnInit {
     answerType: QuestionAnswerType,
     optionsControl: QuestionOptionsFormArray,
   ): string {
-    if (!isSingleChoiceAnswerType(answerType)) {
+    if (!hasQuestionOptions(answerType)) {
       return '';
     }
 
     optionsControl.markAllAsTouched();
+    if (answerType === QUESTION_ANSWER_TYPE.Dropdown) {
+      const error = dropdownOptionsError(optionsControl.getRawValue());
+      if (error) return error;
+    }
 
-    if (optionsControl.length < 2) {
+    if (answerType !== QUESTION_ANSWER_TYPE.Dropdown && optionsControl.length < 2) {
       return 'questions.singleChoiceMinOptions';
     }
 
@@ -846,10 +882,7 @@ export class QuestionsPageComponent implements OnInit {
 
     return {
       ...basePayload,
-      options:
-        basePayload.type === QUESTION_ANSWER_TYPE.SingleChoice
-          ? this.toCreateOptionPayloads(value.options)
-          : [],
+      options: normalizeQuestionOptions(basePayload.type, this.toCreateOptionPayloads(value.options)),
     };
   }
 
@@ -858,10 +891,7 @@ export class QuestionsPageComponent implements OnInit {
 
     return {
       ...basePayload,
-      options:
-        basePayload.type === QUESTION_ANSWER_TYPE.SingleChoice
-          ? this.toUpdateOptionPayloads(value.options)
-          : [],
+      options: normalizeQuestionOptions(basePayload.type, this.toUpdateOptionPayloads(value.options)),
     };
   }
 
@@ -903,7 +933,7 @@ export class QuestionsPageComponent implements OnInit {
       textEn: option.textEn.trim(),
       textAr: textAr.length > 0 ? textAr : null,
       order: Number(option.order),
-      value: this.toOptionValue(option.value),
+      value: option.value === '0' ? 0 : this.toOptionValue(option.value),
     };
   }
 
@@ -955,7 +985,7 @@ export class QuestionsPageComponent implements OnInit {
     return Math.min(Math.max(pageSize, 1), 100);
   }
 
-  private singleChoiceAnswerItems(
+  private optionAnswerItems(
     question: QuestionListItem,
   ): readonly QuestionAnswerAccordionItem[] {
     const isArabic = this.i18n.language() === 'ar';
@@ -963,10 +993,10 @@ export class QuestionsPageComponent implements OnInit {
     return [...question.options]
       .filter((option) => option.isActive)
       .sort((first, second) => first.order - second.order)
-      .map((option, index) => this.toSingleChoiceAnswerItem(option, index, isArabic));
+      .map((option, index) => this.toOptionAnswerItem(option, index, isArabic));
   }
 
-  private toSingleChoiceAnswerItem(
+  private toOptionAnswerItem(
     option: QuestionAnswerOption,
     index: number,
     isArabic: boolean,
@@ -981,7 +1011,7 @@ export class QuestionsPageComponent implements OnInit {
     return {
       id: option.optionId || `${option.order}-${index}`,
       label,
-      score: option.value,
+      score: toAnswerScaleValue(option.value),
       title: secondaryLabel ? `${label} - ${secondaryLabel}` : label,
     };
   }

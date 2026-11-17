@@ -1058,13 +1058,16 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
 
   optionLabel(option: QuestionAnswerOption): string {
     const isArabic = this.i18n.language() === 'ar';
-    return this.toCustomerFacingOptionText(
-      this.localizedText(option.textEn, option.textAr ?? '', isArabic),
-    );
+    const text = this.localizedText(option.textEn, option.textAr ?? '', isArabic);
+    return option.value === 0 ? text : this.toCustomerFacingOptionText(text);
   }
 
   private toCustomerFacingOptionText(value: string): string {
     return value.replace(/\s*(?:[-–—|]\s*)?(?:Value|Score)\s+[1-5]\s*$/i, '').trim();
+  }
+
+  isDropdown(question: OperatorQuestionView): boolean {
+    return question.answerType === QUESTION_ANSWER_TYPE.Dropdown;
   }
 
   isSingleChoice(question: OperatorQuestionView): boolean {
@@ -1277,7 +1280,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
     const fallbackAnswer = this.i18n.translate('operatorTemplates.noAnswer');
     let displayAnswer = fallbackAnswer;
 
-    if (answerType === QUESTION_ANSWER_TYPE.SingleChoice) {
+    if (answerType === QUESTION_ANSWER_TYPE.SingleChoice || answerType === QUESTION_ANSWER_TYPE.Dropdown) {
       displayAnswer =
         this.localizedText(
           answer.selectedOptionTextEn ?? '',
@@ -1680,7 +1683,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
 
   private hasQuestionAnswer(question: OperatorQuestionView): boolean {
     const draft = this.answerDraft(question);
-    if (this.isSingleChoice(question)) return draft.selectedQuestionOptionId.length > 0;
+    if (this.isSingleChoice(question) || this.isDropdown(question)) return draft.selectedQuestionOptionId.length > 0;
     if (this.isVoice(question)) return draft.voiceFile !== null;
     if (this.isImage(question)) return draft.imageFile !== null;
     if (this.isStarRating(question)) return draft.starRatingValue !== null;
@@ -1693,7 +1696,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
     if (!question.isRequired && !this.hasQuestionAnswer(question)) return '';
     const draft = this.answerDraft(question);
 
-    if (this.isSingleChoice(question)) {
+    if (this.isSingleChoice(question) || this.isDropdown(question)) {
       if (!draft.selectedQuestionOptionId) {
         return 'operatorTemplates.selectedOptionRequired';
       }
@@ -1774,7 +1777,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
       submittedQuestionIds.add(question.questionId);
       const draft = this.answerDraft(question);
 
-      if (this.isSingleChoice(question)) {
+      if (this.isSingleChoice(question) || this.isDropdown(question)) {
         submissions.push({
           questionId: question.questionId,
           selectedQuestionOptionId: draft.selectedQuestionOptionId,
@@ -1860,7 +1863,7 @@ export class OperatorMyTemplatesPageComponent implements OnInit, OnDestroy {
   private answerSummary(question: OperatorQuestionView): string {
     const draft = this.answerDraft(question);
 
-    if (this.isSingleChoice(question)) {
+    if (this.isSingleChoice(question) || this.isDropdown(question)) {
       const option = question.options.find(
         (currentOption) => currentOption.optionId === draft.selectedQuestionOptionId,
       );
