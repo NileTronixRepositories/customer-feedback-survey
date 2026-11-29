@@ -14,6 +14,7 @@ export interface LoginBranchSelection {
 
 export interface LoginResponse {
   token: string;
+  email?: string | null;
   applicationUserId?: string | null;
   userType?: UserType | string | number;
   requiresBranchSelection?: boolean;

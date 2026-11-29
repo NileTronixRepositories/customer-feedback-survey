@@ -170,11 +170,13 @@ export class AuthService {
       id: this.resolveApplicationUserId(response, tokenPayload, branchUserRoles, userName),
       name: this.readString(tokenPayload, 'name') ?? this.displayName(userName),
       email:
-        this.readString(tokenPayload, 'email') ??
-        this.readString(
-          tokenPayload,
-          'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress',
-        ),
+        response.email !== undefined
+          ? response.email
+          : (this.readString(tokenPayload, 'email') ??
+            this.readString(
+              tokenPayload,
+              'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress',
+            )),
       role,
       branchId:
         branchUserRoles?.branchId ??
