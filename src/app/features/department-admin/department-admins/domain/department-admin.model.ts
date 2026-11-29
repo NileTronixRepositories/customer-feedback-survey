@@ -3,7 +3,7 @@ export interface CreateDepartmentAdminPayload {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   password: string;
 }
@@ -14,7 +14,7 @@ export interface CreateDepartmentAdminResponse {
   departmentId: string;
   nameEn: string;
   userName: string;
-  email: string;
+  email: string | null;
 }
 
 export interface DepartmentAdminStateChangeResult {

@@ -121,7 +121,7 @@ export class TokenStorageService {
       this.isRecord(user) &&
       typeof user['id'] === 'string' &&
       typeof user['name'] === 'string' &&
-      typeof user['email'] === 'string' &&
+      (user['email'] === null || typeof user['email'] === 'string') &&
       this.isRole(user['role']) &&
       this.isOptionalNumber(value['expiresAt']) &&
       this.isOptionalBoolean(value['firstLoginFlag']) &&
@@ -321,7 +321,7 @@ export class TokenStorageService {
         payload,
         'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress',
       ) ??
-      userName;
+      null;
 
     return {
       id:
@@ -331,7 +331,7 @@ export class TokenStorageService {
         this.readString(payload, 'userId') ??
         this.readString(payload, 'UserId') ??
         this.readString(payload, 'sub') ??
-        email,
+        userName,
       name: userName,
       email,
       role,

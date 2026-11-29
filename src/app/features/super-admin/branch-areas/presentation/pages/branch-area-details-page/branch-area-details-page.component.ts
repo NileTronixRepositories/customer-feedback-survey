@@ -111,7 +111,7 @@ export class BranchAreaDetailsPageComponent implements OnInit {
   readonly editForm = this.formBuilder.nonNullable.group({
     nameEn: ['', [Validators.required, Validators.maxLength(200)]],
     nameAr: ['', Validators.maxLength(200)],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
+    email: ['', [Validators.email, Validators.maxLength(200)]],
     phoneNumber: ['', Validators.maxLength(50)],
   });
 
@@ -354,7 +354,7 @@ export class BranchAreaDetailsPageComponent implements OnInit {
     this.editForm.setValue({
       nameEn: branchArea.nameEn,
       nameAr: branchArea.nameAr ?? '',
-      email: branchArea.email,
+      email: branchArea.email ?? '',
       phoneNumber: branchArea.phoneNumber ?? '',
     });
   }
@@ -365,7 +365,7 @@ export class BranchAreaDetailsPageComponent implements OnInit {
     return {
       nameEn: formValue.nameEn.trim(),
       nameAr: this.toNullableText(formValue.nameAr),
-      email: formValue.email.trim(),
+      email: this.toNullableText(formValue.email),
       phoneNumber: this.toNullableText(formValue.phoneNumber),
     };
   }

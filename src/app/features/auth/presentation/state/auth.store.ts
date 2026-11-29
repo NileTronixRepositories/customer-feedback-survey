@@ -125,7 +125,7 @@ export class AuthStore {
     this.errorSignal.set(null);
 
     this.authService
-      .selectBranch(branchSelection.token, branch, branchSelection.userNameOrEmail)
+      .selectBranch(branchSelection.token, branch, branchSelection.userName)
       .pipe(
         take(1),
         finalize(() => this.loadingSignal.set(false)),

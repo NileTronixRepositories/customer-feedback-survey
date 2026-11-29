@@ -54,21 +54,29 @@ export class AuthService {
   private readonly usersUrl = `${environment.apiBaseUrl}/api/auth/users`;
 
   login(credentials: LoginCredentials): Observable<AuthLoginResult> {
+    const userName = credentials.userName.trim();
     return this.http
-      .post<LoginResponse>(this.loginUrl, credentials, {
-        context: new HttpContext().set(SKIP_AUTH, true),
-      })
+      .post<LoginResponse>(
+        this.loginUrl,
+        {
+          userName,
+          password: credentials.password,
+        },
+        {
+          context: new HttpContext().set(SKIP_AUTH, true),
+        },
+      )
       .pipe(
         switchMap((response) => {
           const branchSelection =
             response.requiresBranchSelection === true
-              ? this.toBranchSelectionResult(response, credentials.userNameOrEmail)
+              ? this.toBranchSelectionResult(response, userName)
               : null;
 
           if (this.requiresPasswordChange(response)) {
             return of({
               kind: 'password-change-required' as const,
-              session: this.toSession(response, credentials.userNameOrEmail, null),
+              session: this.toSession(response, userName, null),
               branchSelection,
             });
           }
@@ -80,7 +88,7 @@ export class AuthService {
           return this.resolveBranchUserRoles(response).pipe(
             map(({ response: loginResponse, branchUserRoles }) => ({
               kind: 'authenticated' as const,
-              session: this.toSession(loginResponse, credentials.userNameOrEmail, branchUserRoles),
+              session: this.toSession(loginResponse, userName, branchUserRoles),
             })),
           );
         }),
@@ -111,7 +119,7 @@ export class AuthService {
   selectBranch(
     token: string,
     branch: LoginBranchSelection,
-    userNameOrEmail: string,
+    userName: string,
   ): Observable<AuthSession> {
     return this.http
       .post<LoginResponse>(
@@ -123,7 +131,7 @@ export class AuthService {
         map((response) =>
           this.toSession(
             response,
-            userNameOrEmail,
+            userName,
             null,
             this.resolveSelectedBranch(response, branch),
           ),
@@ -151,7 +159,7 @@ export class AuthService {
 
   private toSession(
     response: LoginResponse,
-    userNameOrEmail: string,
+    userName: string,
     branchUserRoles: BranchUserMyRolesResponse | null,
     selectedBranch: LoginBranchSelection | null = null,
   ): AuthSession {
@@ -159,9 +167,14 @@ export class AuthService {
     const role = USER_TYPE_ROLES[userType];
     const tokenPayload = this.decodeJwtPayload(response.token);
     const user: User = {
-      id: this.resolveApplicationUserId(response, tokenPayload, branchUserRoles, userNameOrEmail),
-      name: this.readString(tokenPayload, 'name') ?? this.displayName(userNameOrEmail),
-      email: this.readString(tokenPayload, 'email') ?? userNameOrEmail,
+      id: this.resolveApplicationUserId(response, tokenPayload, branchUserRoles, userName),
+      name: this.readString(tokenPayload, 'name') ?? this.displayName(userName),
+      email:
+        this.readString(tokenPayload, 'email') ??
+        this.readString(
+          tokenPayload,
+          'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress',
+        ),
       role,
       branchId:
         branchUserRoles?.branchId ??
@@ -230,7 +243,7 @@ export class AuthService {
     response: LoginResponse,
     tokenPayload: Record<string, unknown> | null,
     branchUserRoles: BranchUserMyRolesResponse | null,
-    fallbackUserNameOrEmail: string,
+    fallbackUserName: string,
   ): string {
     return (
       this.toNonEmptyString(response.applicationUserId) ??
@@ -241,7 +254,7 @@ export class AuthService {
       this.readString(tokenPayload, 'userId') ??
       this.readString(tokenPayload, 'UserId') ??
       this.readString(tokenPayload, 'sub') ??
-      fallbackUserNameOrEmail
+      fallbackUserName
     );
   }
 
@@ -353,8 +366,8 @@ export class AuthService {
     return [...new Set([...responsePermissions, ...tokenPermissions])];
   }
 
-  private displayName(userNameOrEmail: string): string {
-    return userNameOrEmail.includes('@') ? userNameOrEmail.split('@')[0] : userNameOrEmail;
+  private displayName(userName: string): string {
+    return userName.trim() || userName;
   }
 
   private normalizeRole(role: string): string {
@@ -489,13 +502,13 @@ export class AuthService {
 
   private toBranchSelectionResult(
     response: LoginResponse,
-    userNameOrEmail: string,
+    userName: string,
   ): BranchSelectionLoginResult {
     return {
       kind: 'branch-selection-required',
       token: response.token,
       userType: 'BranchArea',
-      userNameOrEmail,
+      userName,
       branches: (response.branches ?? [])
         .map((branch) => this.toLoginBranchSelection(branch))
         .filter((branch) => branch.id.length > 0),

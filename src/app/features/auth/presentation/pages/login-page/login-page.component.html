@@ -99,11 +99,11 @@
       } @else {
         <form class="space-y-6" [formGroup]="form" (ngSubmit)="submit()">
           <app-input
-            [label]="'auth.userNameOrEmail' | t"
+            [label]="'auth.userName' | t"
             type="text"
-            [placeholder]="'auth.userNameOrEmailPlaceholder' | t"
-            formControlName="userNameOrEmail"
-            [error]="userNameOrEmailError()"
+            [placeholder]="'auth.userNamePlaceholder' | t"
+            formControlName="userName"
+            [error]="userNameError()"
           />
 
           <app-input

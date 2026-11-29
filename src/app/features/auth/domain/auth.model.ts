@@ -1,7 +1,7 @@
 import { AuthSession, UserType } from '../../../shared/models/role.model';
 
 export interface LoginCredentials {
-  userNameOrEmail: string;
+  userName: string;
   password: string;
 }
 
@@ -52,7 +52,7 @@ export interface BranchSelectionLoginResult {
   kind: 'branch-selection-required';
   token: string;
   userType: 'BranchArea';
-  userNameOrEmail: string;
+  userName: string;
   branches: readonly LoginBranchSelection[];
 }
 

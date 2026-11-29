@@ -20,7 +20,7 @@ export interface BranchAreaListItem {
   nameEn: string;
   nameAr: string | null;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string | null;
   isActive: boolean;
   createdOnUtc: string;
@@ -33,7 +33,7 @@ export interface CreateBranchAreaPayload {
   nameEn: string;
   nameAr: string | null;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string | null;
   password: string;
   branchIds: readonly string[];
@@ -42,7 +42,7 @@ export interface CreateBranchAreaPayload {
 export interface UpdateBranchAreaPayload {
   nameEn: string;
   nameAr: string | null;
-  email: string;
+  email: string | null;
   phoneNumber: string | null;
 }
 

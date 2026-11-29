@@ -22,7 +22,7 @@ export interface FlagOfficerDetails {
   departmentNameEn: string;
   departmentNameAr: string | null;
   userName: string;
-  email: string;
+  email: string | null;
   nameEn: string;
   nameAr: string | null;
   phoneNumber: string | null;
@@ -34,7 +34,7 @@ export interface FlagOfficerDetails {
 export interface FlagOfficerProfile {
   nameEn: string;
   nameAr: string | null;
-  email: string;
+  email: string | null;
   phoneNumber: string | null;
 }
 export interface CreateFlagOfficer extends FlagOfficerProfile {

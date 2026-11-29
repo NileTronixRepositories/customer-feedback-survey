@@ -75,7 +75,7 @@ export class BranchAdminBranchService {
       nameEn: response.nameEn ?? '',
       nameAr: response.nameAr ?? '',
       userName: response.userName ?? '',
-      email: response.email ?? '',
+      email: response.email?.trim() || null,
       phoneNumber: response.phoneNumber ?? '',
     };
   }
@@ -103,7 +103,7 @@ export class BranchAdminBranchService {
       nameEn: response.nameEn ?? '',
       nameAr: response.nameAr ?? '',
       userName: response.userName ?? '',
-      email: response.email ?? '',
+      email: response.email?.trim() || null,
       phoneNumber: response.phoneNumber ?? '',
     };
   }
@@ -115,7 +115,7 @@ export class BranchAdminBranchService {
       nameEn: response.nameEn ?? '',
       nameAr: response.nameAr ?? '',
       userName: response.userName ?? '',
-      email: response.email ?? '',
+      email: response.email?.trim() || null,
       phoneNumber: response.phoneNumber ?? '',
       roles: (response.roles ?? []).map((role) => this.toUserRole(role)),
     };

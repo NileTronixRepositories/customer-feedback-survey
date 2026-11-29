@@ -137,7 +137,7 @@ export class BranchDetailsPageComponent implements OnInit {
     nameEn: ['', [Validators.required, Validators.maxLength(200)]],
     nameAr: ['', Validators.maxLength(200)],
     userName: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
+    email: ['', [Validators.email, Validators.maxLength(200)]],
     phoneNumber: ['', Validators.maxLength(50)],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(200)]],
   });
@@ -146,7 +146,7 @@ export class BranchDetailsPageComponent implements OnInit {
     nameEn: ['', [Validators.required, Validators.maxLength(200)]],
     nameAr: ['', Validators.maxLength(200)],
     userName: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
+    email: ['', [Validators.email, Validators.maxLength(200)]],
     phoneNumber: ['', Validators.maxLength(50)],
   });
 
@@ -257,10 +257,22 @@ export class BranchDetailsPageComponent implements OnInit {
       return;
     }
 
-    this.departmentAdminsStore.createDepartmentAdmin(this.departmentAdminForm.getRawValue(), () => {
-      this.closeCreateDepartmentAdminModal();
-      this.branchesStore.loadDetails(branch.id);
-    });
+    const value = this.departmentAdminForm.getRawValue();
+    this.departmentAdminsStore.createDepartmentAdmin(
+      {
+        departmentId: value.departmentId,
+        nameEn: value.nameEn.trim(),
+        nameAr: value.nameAr.trim(),
+        userName: value.userName.trim(),
+        email: value.email.trim() || null,
+        phoneNumber: value.phoneNumber.trim(),
+        password: value.password,
+      },
+      () => {
+        this.closeCreateDepartmentAdminModal();
+        this.branchesStore.loadDetails(branch.id);
+      },
+    );
   }
 
   openBranchAdminDetails(admin: BranchDetailsBranchAdmin): void {
@@ -270,7 +282,7 @@ export class BranchDetailsPageComponent implements OnInit {
       nameEn: admin.nameEn,
       nameAr: admin.nameAr,
       userName: admin.userName,
-      email: admin.email,
+      email: admin.email ?? '',
       phoneNumber: admin.phoneNumber,
     });
     this.branchAdminDetailsModalOpen.set(true);
@@ -291,10 +303,21 @@ export class BranchDetailsPageComponent implements OnInit {
       return;
     }
 
-    this.branchAdminsStore.updateBranchAdmin(admin.branchAdminId, this.branchAdminDetailsForm.getRawValue(), () => {
-      this.closeBranchAdminDetails();
-      this.branchesStore.loadDetails(branch.id);
-    });
+    const value = this.branchAdminDetailsForm.getRawValue();
+    this.branchAdminsStore.updateBranchAdmin(
+      admin.branchAdminId,
+      {
+        nameEn: value.nameEn.trim(),
+        nameAr: value.nameAr.trim(),
+        userName: value.userName.trim(),
+        email: value.email.trim() || null,
+        phoneNumber: value.phoneNumber.trim(),
+      },
+      () => {
+        this.closeBranchAdminDetails();
+        this.branchesStore.loadDetails(branch.id);
+      },
+    );
   }
 
   deleteBranchAdmin(): void {
@@ -479,6 +502,9 @@ export class BranchDetailsPageComponent implements OnInit {
     }
 
     if (control.hasError('maxlength')) {
+      if (field === 'email') {
+        return 'departmentAdmins.emailMaxLength';
+      }
       return field === 'phoneNumber'
         ? 'departmentAdmins.phoneNumberMaxLength'
         : 'branchAdmins.fieldMaxLength';

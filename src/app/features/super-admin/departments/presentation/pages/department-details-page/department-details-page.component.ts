@@ -109,7 +109,7 @@ export class DepartmentDetailsPageComponent implements OnInit {
     nameEn: ['', [Validators.required, Validators.maxLength(200)]],
     nameAr: ['', Validators.maxLength(200)],
     userName: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
+    email: ['', [Validators.email, Validators.maxLength(200)]],
     phoneNumber: ['', Validators.maxLength(50)],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(200)]],
   });
@@ -119,7 +119,7 @@ export class DepartmentDetailsPageComponent implements OnInit {
     nameEn: ['', [Validators.required, Validators.maxLength(200)]],
     nameAr: ['', [Validators.maxLength(200)]],
     userName: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(256)]],
+    email: ['', [Validators.email, Validators.maxLength(256)]],
     phoneNumber: ['', [Validators.maxLength(30)]],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(100)]],
   });
@@ -129,7 +129,7 @@ export class DepartmentDetailsPageComponent implements OnInit {
     nameEn: ['', [Validators.required, Validators.maxLength(200)]],
     nameAr: ['', Validators.maxLength(200)],
     userName: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
+    email: ['', [Validators.email, Validators.maxLength(200)]],
     phoneNumber: ['', Validators.maxLength(30)],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(200)]],
   });
@@ -272,10 +272,22 @@ export class DepartmentDetailsPageComponent implements OnInit {
       return;
     }
 
-    this.departmentAdminsStore.createDepartmentAdmin(this.departmentAdminForm.getRawValue(), () => {
-      this.closeCreateDepartmentAdminModal();
-      this.departmentsStore.loadDetails(department.id, false);
-    });
+    const value = this.departmentAdminForm.getRawValue();
+    this.departmentAdminsStore.createDepartmentAdmin(
+      {
+        departmentId: value.departmentId,
+        nameEn: value.nameEn.trim(),
+        nameAr: value.nameAr.trim(),
+        userName: value.userName.trim(),
+        email: value.email.trim() || null,
+        phoneNumber: value.phoneNumber.trim(),
+        password: value.password,
+      },
+      () => {
+        this.closeCreateDepartmentAdminModal();
+        this.departmentsStore.loadDetails(department.id, false);
+      },
+    );
   }
 
   openCreateOperator(): void {
@@ -310,7 +322,7 @@ export class DepartmentDetailsPageComponent implements OnInit {
         nameEn: value.nameEn.trim(),
         nameAr: value.nameAr.trim(),
         userName: value.userName.trim(),
-        email: value.email.trim(),
+        email: value.email.trim() || null,
         phoneNumber: value.phoneNumber.trim(),
         password: value.password,
       },
@@ -373,7 +385,7 @@ export class DepartmentDetailsPageComponent implements OnInit {
         password: value.password,
         nameEn: value.nameEn.trim(),
         nameAr: value.nameAr.trim() || null,
-        email: value.email.trim(),
+        email: value.email.trim() || null,
         phoneNumber: value.phoneNumber.trim() || null,
       })
       .pipe(

@@ -38,7 +38,7 @@ export class LoginPageComponent {
   private readonly formBuilder = inject(FormBuilder);
 
   readonly form = this.formBuilder.nonNullable.group({
-    userNameOrEmail: ['', [Validators.required, Validators.maxLength(200)]],
+    userName: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(200)]],
     password: ['', [Validators.required, Validators.maxLength(200)]],
   });
 
@@ -50,14 +50,14 @@ export class LoginPageComponent {
     });
   }
 
-  userNameOrEmailError(): string {
-    const control = this.form.controls.userNameOrEmail;
+  userNameError(): string {
+    const control = this.form.controls.userName;
     if (!control.touched || control.valid) {
       return '';
     }
     return control.hasError('maxlength')
-      ? this.i18n.translate('auth.userNameOrEmailMaxLength')
-      : this.i18n.translate('auth.userNameOrEmailRequired');
+      ? this.i18n.translate('auth.userNameMaxLength')
+      : this.i18n.translate('auth.userNameRequired');
   }
 
   passwordError(): string {
@@ -92,6 +92,10 @@ export class LoginPageComponent {
       return;
     }
 
-    this.authStore.login(this.form.getRawValue());
+    const value = this.form.getRawValue();
+    this.authStore.login({
+      userName: value.userName.trim(),
+      password: value.password,
+    });
   }
 }

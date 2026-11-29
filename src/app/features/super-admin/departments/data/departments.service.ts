@@ -153,7 +153,7 @@ export class DepartmentsService {
       nameEn: response.nameEn ?? '',
       nameAr: response.nameAr ?? '',
       userName: response.userName ?? '',
-      email: response.email ?? '',
+      email: response.email?.trim() || null,
       phoneNumber: response.phoneNumber ?? '',
       isActive: response.isActive ?? true,
     };

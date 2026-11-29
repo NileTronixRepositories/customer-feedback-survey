@@ -66,7 +66,7 @@ export interface BranchDetailsBranchAdmin {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   isActive: boolean;
 }
@@ -87,7 +87,7 @@ export interface BranchDetailsDepartmentAdmin {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   isActive: boolean;
 }
@@ -98,7 +98,7 @@ export interface BranchDetailsBranchUser {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   roles: readonly BranchDetailsUserRole[];
 }
@@ -151,7 +151,7 @@ export interface CreateBranchAdminPayload {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   password: string;
 }
@@ -207,7 +207,7 @@ export interface BranchDetailsBranchAdminApiResponse {
   nameEn?: string;
   nameAr?: string | null;
   userName?: string;
-  email?: string;
+  email?: string | null;
   phoneNumber?: string | null;
   isActive?: boolean | null;
 }
@@ -228,7 +228,7 @@ export interface BranchDetailsDepartmentAdminApiResponse {
   nameEn?: string;
   nameAr?: string | null;
   userName?: string;
-  email?: string;
+  email?: string | null;
   phoneNumber?: string | null;
   isActive?: boolean | null;
 }
@@ -239,7 +239,7 @@ export interface BranchDetailsBranchUserApiResponse {
   nameEn?: string;
   nameAr?: string | null;
   userName?: string;
-  email?: string;
+  email?: string | null;
   phoneNumber?: string | null;
   roles?: readonly BranchDetailsUserRoleApiResponse[];
 }

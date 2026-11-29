@@ -115,7 +115,7 @@ export class BranchUsersPageComponent implements OnInit {
     nameEn: ['', [Validators.required, Validators.maxLength(200)]],
     nameAr: ['', Validators.maxLength(200)],
     userName: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
+    email: ['', [Validators.email, Validators.maxLength(200)]],
     phoneNumber: ['', Validators.maxLength(50)],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(200)]],
   });
@@ -123,7 +123,7 @@ export class BranchUsersPageComponent implements OnInit {
   readonly editBranchUserForm = this.formBuilder.nonNullable.group({
     nameEn: ['', [Validators.required, Validators.maxLength(200)]],
     nameAr: ['', Validators.maxLength(200)],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
+    email: ['', [Validators.email, Validators.maxLength(200)]],
     phoneNumber: ['', Validators.maxLength(50)],
   });
 
@@ -212,7 +212,7 @@ export class BranchUsersPageComponent implements OnInit {
     this.editBranchUserForm.setValue({
       nameEn: user.nameEn,
       nameAr: user.nameAr,
-      email: user.email,
+      email: user.email ?? '',
       phoneNumber: user.phoneNumber,
     });
     this.editUserModalOpen.set(true);
@@ -453,7 +453,7 @@ export class BranchUsersPageComponent implements OnInit {
       nameEn: value.nameEn.trim(),
       nameAr: this.toNullableText(value.nameAr),
       userName: value.userName.trim(),
-      email: value.email.trim(),
+      email: this.toNullableText(value.email),
       phoneNumber: this.toNullableText(value.phoneNumber),
       password: value.password,
       roleIds: this.createRoleIds(),
@@ -466,7 +466,7 @@ export class BranchUsersPageComponent implements OnInit {
     return {
       nameEn: value.nameEn.trim(),
       nameAr: this.toNullableText(value.nameAr),
-      email: value.email.trim(),
+      email: this.toNullableText(value.email),
       phoneNumber: this.toNullableText(value.phoneNumber),
     };
   }

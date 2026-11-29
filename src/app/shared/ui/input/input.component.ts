@@ -53,7 +53,6 @@ export class InputComponent implements ControlValueAccessor {
       controlName === 'code' ||
       controlName === 'email' ||
       controlName === 'username' ||
-      controlName === 'usernameoremail' ||
       controlName === 'phonenumber' ||
       controlName === 'phone'
     ) {

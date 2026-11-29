@@ -77,7 +77,6 @@ table {
 :is(input, textarea)[formControlName='code'],
 :is(input, textarea)[formControlName='email'],
 :is(input, textarea)[formControlName='userName'],
-:is(input, textarea)[formControlName='userNameOrEmail'],
 :is(input, textarea)[formControlName='phoneNumber'],
 input[type='email'],
 input[type='tel'],

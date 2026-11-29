@@ -14,7 +14,7 @@ export interface BranchUser {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   isActive: boolean;
   createdBy: CreatedByUser | null;
@@ -48,7 +48,7 @@ export interface CreateBranchUserPayload {
   nameEn: string;
   nameAr: string | null;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string | null;
   password: string;
   roleIds: readonly string[];
@@ -57,7 +57,7 @@ export interface CreateBranchUserPayload {
 export interface UpdateBranchUserPayload {
   nameEn: string;
   nameAr: string | null;
-  email: string;
+  email: string | null;
   phoneNumber: string | null;
 }
 
@@ -115,7 +115,7 @@ export interface BranchUserApiResponse {
   nameEn?: string;
   nameAr?: string | null;
   userName?: string;
-  email?: string;
+  email?: string | null;
   phoneNumber?: string | null;
   isActive?: boolean;
   createdBy?: CreatedByUserApiResponse | null;

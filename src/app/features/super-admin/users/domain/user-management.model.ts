@@ -12,7 +12,7 @@ export interface CreateSuperAdminPayload {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   password: string;
 }
@@ -23,7 +23,7 @@ export interface CreateSuperAdminResponse {
   nameEn?: string;
   nameAr?: string | null;
   userName?: string;
-  email?: string;
+  email?: string | null;
   phoneNumber?: string | null;
   isActive?: boolean;
 }

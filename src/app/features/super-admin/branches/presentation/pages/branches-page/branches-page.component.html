@@ -377,7 +377,7 @@
           @for (admin of branch.branchAdmins; track admin.branchAdminId) {
             <div class="rounded-xl border border-slate-200/80 bg-white p-3 shadow-2xs">
               <p class="font-bold text-slate-900">{{ branchDisplayName(admin) }}</p>
-              <p class="mt-0.5 text-xs text-slate-500">{{ admin.userName }} - {{ admin.email }}</p>
+              <p class="mt-0.5 text-xs text-slate-500">{{ admin.userName }}@if (admin.email) { - {{ admin.email }}}</p>
               @if (admin.phoneNumber) {
                 <p class="mt-0.5 text-xs text-slate-500">{{ admin.phoneNumber }}</p>
               }
@@ -414,7 +414,7 @@
                   </p>
                   @for (admin of department.departmentAdmins; track admin.departmentAdminId) {
                     <p class="mt-1 text-xs text-slate-600">
-                      {{ branchDisplayName(admin) }} - {{ admin.email }}
+                      {{ branchDisplayName(admin) }} - {{ admin.email || admin.userName }}
                     </p>
                   }
                 </div>
@@ -436,7 +436,7 @@
           @for (user of branch.branchUsers; track user.branchUserId) {
             <div class="rounded-xl border border-slate-200/80 bg-white p-3 shadow-2xs">
               <p class="font-bold text-slate-900">{{ branchDisplayName(user) }}</p>
-              <p class="mt-0.5 text-xs text-slate-500">{{ user.userName }} - {{ user.email }}</p>
+              <p class="mt-0.5 text-xs text-slate-500">{{ user.userName }}@if (user.email) { - {{ user.email }}}</p>
               @if (user.roles.length > 0) {
                 <div class="mt-2 flex flex-wrap gap-1.5">
                   @for (role of user.roles; track role.roleId) {

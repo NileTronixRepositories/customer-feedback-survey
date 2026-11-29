@@ -44,7 +44,7 @@ export class CreateBranchAdminModalComponent {
     nameEn: ['', Validators.required],
     nameAr: ['', Validators.required],
     userName: ['', Validators.required],
-    email: ['', [Validators.required, Validators.email]],
+    email: ['', [Validators.email, Validators.maxLength(200)]],
     phoneNumber: ['', Validators.required],
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
@@ -75,7 +75,15 @@ export class CreateBranchAdminModalComponent {
       return;
     }
 
-    this.submitted.emit(this.form.getRawValue());
+    const value = this.form.getRawValue();
+    this.submitted.emit({
+      ...value,
+      nameEn: value.nameEn.trim(),
+      nameAr: value.nameAr.trim(),
+      userName: value.userName.trim(),
+      email: value.email.trim() || null,
+      phoneNumber: value.phoneNumber.trim(),
+    });
   }
 
   fieldError(field: keyof typeof this.form.controls): string {
@@ -86,6 +94,9 @@ export class CreateBranchAdminModalComponent {
 
     if (field === 'email' && control.hasError('email')) {
       return this.i18n.translate('auth.emailInvalid');
+    }
+    if (field === 'email' && control.hasError('maxlength')) {
+      return this.i18n.translate('departmentAdmins.emailMaxLength');
     }
     if (field === 'password' && control.hasError('minlength')) {
       return this.i18n.translate('auth.passwordLength');

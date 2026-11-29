@@ -176,7 +176,7 @@
                 <div class="min-w-0">
                   <p class="font-bold text-slate-900">{{ personDisplayName(admin) }}</p>
                   <p class="mt-1 text-xs text-slate-500">
-                    {{ admin.userName }} - {{ admin.email }}
+                    {{ admin.userName }}@if (admin.email) { - {{ admin.email }}}
                   </p>
                   @if (admin.phoneNumber) {
                     <p class="mt-1 text-xs text-slate-500">{{ admin.phoneNumber }}</p>
@@ -270,7 +270,7 @@
                 <div class="min-w-0">
                   <p class="font-bold text-slate-900">{{ personDisplayName(operator) }}</p>
                   <p class="mt-1 text-xs text-slate-500">
-                    {{ operator.userName }} - {{ operator.email }}
+                    {{ operator.userName }}@if (operator.email) { - {{ operator.email }}}
                   </p>
                   @if (operator.phoneNumber) {
                     <p class="mt-1 text-xs text-slate-500">{{ operator.phoneNumber }}</p>
@@ -620,7 +620,6 @@
         <label class="flex items-center gap-1.5 text-xs font-black text-slate-700">
           <i class="fa-solid fa-envelope text-[11px] text-[var(--theme-color-primary,#148496)]"></i>
           <span>{{ 'flags.email' | t }}</span>
-          <span class="text-rose-500">*</span>
         </label>
         <input
           type="email"

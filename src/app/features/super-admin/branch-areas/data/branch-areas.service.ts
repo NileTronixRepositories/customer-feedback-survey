@@ -136,7 +136,7 @@ export class BranchAreasService {
       nameEn: response.nameEn ?? '',
       nameAr: response.nameAr ?? null,
       userName: response.userName ?? '',
-      email: response.email ?? '',
+      email: response.email?.trim() || null,
       phoneNumber: response.phoneNumber ?? null,
       isActive: response.isActive ?? true,
       createdOnUtc: response.createdOnUtc ?? '',

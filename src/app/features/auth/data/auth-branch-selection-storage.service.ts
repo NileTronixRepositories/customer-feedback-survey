@@ -45,7 +45,7 @@ export class AuthBranchSelectionStorageService {
       value['kind'] === 'branch-selection-required' &&
       value['userType'] === 'BranchArea' &&
       typeof value['token'] === 'string' &&
-      typeof value['userNameOrEmail'] === 'string' &&
+      typeof value['userName'] === 'string' &&
       Array.isArray(branches) &&
       branches.every((branch) => this.isBranchSelection(branch))
     );

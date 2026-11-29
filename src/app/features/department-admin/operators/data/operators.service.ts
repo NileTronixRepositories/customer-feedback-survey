@@ -192,7 +192,7 @@ export class OperatorsService {
       nameEn: response.nameEn ?? '',
       nameAr: response.nameAr ?? '',
       userName: response.userName ?? '',
-      email: response.email ?? '',
+      email: response.email?.trim() || null,
       phoneNumber: response.phoneNumber ?? '',
       isActive: response.isActive ?? true,
       createdBy: toCreatedByUser(response.createdBy),
@@ -210,7 +210,8 @@ export class OperatorsService {
       departmentId: this.readRecordId(response.departmentId) || fallbackPayload.departmentId || '',
       nameEn: response.nameEn ?? fallbackPayload.nameEn,
       userName: response.userName ?? fallbackPayload.userName,
-      email: response.email ?? fallbackPayload.email,
+      email:
+        response.email === undefined ? fallbackPayload.email : response.email?.trim() || null,
     };
   }
 
@@ -225,7 +226,8 @@ export class OperatorsService {
       departmentId: this.readRecordId(response.departmentId),
       nameEn: response.nameEn ?? fallbackPayload.nameEn,
       nameAr: response.nameAr ?? fallbackPayload.nameAr,
-      email: response.email ?? fallbackPayload.email,
+      email:
+        response.email === undefined ? fallbackPayload.email : response.email?.trim() || null,
       phoneNumber: response.phoneNumber ?? fallbackPayload.phoneNumber,
       isActive: response.isActive ?? true,
     };

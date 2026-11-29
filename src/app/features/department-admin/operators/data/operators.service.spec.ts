@@ -49,4 +49,59 @@ describe('OperatorsService', () => {
 
     expect(result).toMatchObject({ operatorId: 'operator-1', isActive: true });
   });
+
+  it('handles email: null in list and update responses', () => {
+    let listEmail: string | null | undefined;
+    service
+      .list({ pageNumber: 1, pageSize: 10, searchText: '', departmentId: '' })
+      .subscribe((page) => {
+        listEmail = page.data[0]?.email;
+      });
+
+    httpTesting
+      .expectOne((candidate) => candidate.url.endsWith('/api/operators'))
+      .flush({
+        currentPage: 1,
+        pageSize: 10,
+        totalItems: 1,
+        data: [
+          {
+            operatorId: 'op-1',
+            applicationUserId: 'app-1',
+            departmentId: 'dept-1',
+            nameEn: 'Operator One',
+            userName: 'op1',
+            email: null,
+          },
+        ],
+      });
+
+    expect(listEmail).toBeNull();
+
+    let updatedEmail: string | null | undefined;
+    service
+      .update('op-1', {
+        nameEn: 'Operator One',
+        nameAr: '',
+        email: null,
+        phoneNumber: '',
+      })
+      .subscribe((updated) => {
+        updatedEmail = updated.email;
+      });
+
+    const updateRequest = httpTesting.expectOne((candidate) =>
+      candidate.url.endsWith('/api/operators/op-1'),
+    );
+    expect(updateRequest.request.body).toMatchObject({ email: null });
+    updateRequest.flush({
+      operatorId: 'op-1',
+      applicationUserId: 'app-1',
+      departmentId: 'dept-1',
+      nameEn: 'Operator One',
+      email: null,
+    });
+
+    expect(updatedEmail).toBeNull();
+  });
 });

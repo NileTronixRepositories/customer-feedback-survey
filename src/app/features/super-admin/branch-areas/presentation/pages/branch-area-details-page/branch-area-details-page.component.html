@@ -90,7 +90,7 @@
             {{ displayValue(branchArea.nameEn || branchArea.nameAr || branchArea.userName) }}
           </h3>
           <p class="mt-1 text-xs font-semibold text-slate-500">
-            {{ branchArea.userName || '-' }} - {{ branchArea.email || '-' }}
+            {{ branchArea.userName || '-' }}@if (branchArea.email) { - {{ branchArea.email }}}
           </p>
         </div>
         <span

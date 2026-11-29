@@ -99,7 +99,7 @@ export class FlagOfficersPageComponent implements OnInit {
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(200)]],
     nameEn: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(200)]],
     nameAr: ['', Validators.maxLength(200)],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
+    email: ['', [Validators.email, Validators.maxLength(200)]],
     phoneNumber: ['', Validators.maxLength(30)],
   });
 
@@ -296,7 +296,7 @@ export class FlagOfficersPageComponent implements OnInit {
           this.form.reset({
             nameEn: officer.nameEn,
             nameAr: officer.nameAr ?? '',
-            email: officer.email,
+            email: officer.email ?? '',
             phoneNumber: officer.phoneNumber ?? '',
           });
           this.form.enable();
@@ -331,7 +331,7 @@ export class FlagOfficersPageComponent implements OnInit {
     const profile = {
       nameEn: value.nameEn.trim(),
       nameAr: value.nameAr.trim() || null,
-      email: value.email.trim(),
+      email: value.email.trim() || null,
       phoneNumber: value.phoneNumber.trim() || null,
     };
     const request = creating

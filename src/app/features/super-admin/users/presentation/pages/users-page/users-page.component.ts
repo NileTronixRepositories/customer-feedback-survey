@@ -59,7 +59,7 @@ export class UsersPageComponent implements OnInit {
     nameEn: ['', [Validators.required, Validators.maxLength(200)]],
     nameAr: ['', [Validators.maxLength(200)]],
     userName: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(200)]],
+    email: ['', [Validators.email, Validators.maxLength(200)]],
     phoneNumber: ['', [Validators.maxLength(50)]],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(200)]],
   });
@@ -119,7 +119,7 @@ export class UsersPageComponent implements OnInit {
         nameEn: value.nameEn.trim(),
         nameAr: value.nameAr.trim(),
         userName: value.userName.trim(),
-        email: value.email.trim(),
+        email: value.email.trim() || null,
         phoneNumber: value.phoneNumber.trim(),
         password: value.password,
       },

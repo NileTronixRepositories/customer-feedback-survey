@@ -150,7 +150,7 @@ export class BranchesService {
       nameEn: response.nameEn ?? '',
       nameAr: response.nameAr ?? '',
       userName: response.userName ?? '',
-      email: response.email ?? '',
+      email: response.email?.trim() || null,
       phoneNumber: response.phoneNumber ?? '',
       isActive: response.isActive ?? true
     };
@@ -179,7 +179,7 @@ export class BranchesService {
       nameEn: response.nameEn ?? '',
       nameAr: response.nameAr ?? '',
       userName: response.userName ?? '',
-      email: response.email ?? '',
+      email: response.email?.trim() || null,
       phoneNumber: response.phoneNumber ?? '',
       isActive: response.isActive ?? true
     };
@@ -192,7 +192,7 @@ export class BranchesService {
       nameEn: response.nameEn ?? '',
       nameAr: response.nameAr ?? '',
       userName: response.userName ?? '',
-      email: response.email ?? '',
+      email: response.email?.trim() || null,
       phoneNumber: response.phoneNumber ?? '',
       roles: (response.roles ?? []).map((role) => this.toBranchDetailsUserRole(role))
     };

@@ -87,7 +87,7 @@ export interface DepartmentDetailsUser {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   isActive: boolean;
 }
@@ -134,7 +134,7 @@ export interface DepartmentDetailsUserApiResponse {
   nameEn?: string;
   nameAr?: string | null;
   userName?: string;
-  email?: string;
+  email?: string | null;
   phoneNumber?: string | null;
   isActive?: boolean | null;
 }

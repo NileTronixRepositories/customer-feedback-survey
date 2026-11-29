@@ -30,7 +30,7 @@ export interface BranchAdminBranchAdmin {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
 }
 
@@ -50,7 +50,7 @@ export interface BranchAdminDepartmentAdmin {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
 }
 
@@ -60,7 +60,7 @@ export interface BranchAdminBranchUser {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   roles: readonly BranchAdminUserRole[];
 }
@@ -127,7 +127,7 @@ export interface BranchAdminBranchAdminApiResponse {
   nameEn?: string;
   nameAr?: string | null;
   userName?: string;
-  email?: string;
+  email?: string | null;
   phoneNumber?: string | null;
 }
 
@@ -147,7 +147,7 @@ export interface BranchAdminDepartmentAdminApiResponse {
   nameEn?: string;
   nameAr?: string | null;
   userName?: string;
-  email?: string;
+  email?: string | null;
   phoneNumber?: string | null;
 }
 
@@ -157,7 +157,7 @@ export interface BranchAdminBranchUserApiResponse {
   nameEn?: string;
   nameAr?: string | null;
   userName?: string;
-  email?: string;
+  email?: string | null;
   phoneNumber?: string | null;
   roles?: readonly BranchAdminUserRoleApiResponse[];
 }

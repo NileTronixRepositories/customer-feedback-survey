@@ -282,7 +282,7 @@ export class OperatorsPageComponent implements OnInit {
     nameEn: ['', [Validators.required, Validators.maxLength(200)]],
     nameAr: ['', [Validators.maxLength(200)]],
     userName: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(256)]],
+    email: ['', [Validators.email, Validators.maxLength(256)]],
     phoneNumber: ['', [Validators.maxLength(30)]],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(100)]],
   });
@@ -290,7 +290,7 @@ export class OperatorsPageComponent implements OnInit {
   readonly editOperatorForm = this.formBuilder.nonNullable.group({
     nameEn: ['', [Validators.required, Validators.maxLength(200)]],
     nameAr: ['', [Validators.maxLength(200)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(256)]],
+    email: ['', [Validators.email, Validators.maxLength(256)]],
     phoneNumber: ['', [Validators.maxLength(30)]],
   });
 
@@ -357,7 +357,7 @@ export class OperatorsPageComponent implements OnInit {
         nameEn: value.nameEn.trim(),
         nameAr: value.nameAr.trim(),
         userName: value.userName.trim(),
-        email: value.email.trim(),
+        email: value.email.trim() || null,
         phoneNumber: value.phoneNumber.trim(),
         password: value.password,
       },
@@ -387,7 +387,7 @@ export class OperatorsPageComponent implements OnInit {
     this.editOperatorForm.setValue({
       nameEn: operator.nameEn,
       nameAr: operator.nameAr,
-      email: operator.email,
+      email: operator.email ?? '',
       phoneNumber: operator.phoneNumber,
     });
     this.editModalOpen.set(true);
@@ -412,7 +412,7 @@ export class OperatorsPageComponent implements OnInit {
       {
         nameEn: value.nameEn.trim(),
         nameAr: value.nameAr.trim(),
-        email: value.email.trim(),
+        email: value.email.trim() || null,
         phoneNumber: value.phoneNumber.trim(),
       },
       () => {

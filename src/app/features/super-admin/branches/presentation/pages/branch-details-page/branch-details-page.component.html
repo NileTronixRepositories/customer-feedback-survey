@@ -800,7 +800,7 @@
                                   {{ localizedDisplayName(admin) }}
                                 </p>
                                 <p class="truncate text-[10px] text-slate-500">
-                                  {{ admin.email }}
+                                  {{ admin.email || admin.userName }}
                                 </p>
                               </div>
                             </div>
@@ -1083,7 +1083,7 @@
     <form class="space-y-4" [formGroup]="branchAdminDetailsForm" (ngSubmit)="updateBranchAdmin()">
       <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3 shadow-2xs">
         <p class="font-bold text-slate-900">{{ localizedDisplayName(admin) }}</p>
-        <p class="mt-1 text-xs text-slate-500">{{ admin.userName }} - {{ admin.email }}</p>
+        <p class="mt-1 text-xs text-slate-500">{{ admin.userName }}@if (admin.email) { - {{ admin.email }}}</p>
         @if (admin.phoneNumber) {
           <p class="mt-1 text-xs text-slate-500">{{ admin.phoneNumber }}</p>
         }
@@ -1216,7 +1216,7 @@
               class="mt-2 flex flex-col gap-2 rounded-lg bg-white p-2.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between"
             >
               <p class="text-xs text-slate-600">
-                {{ localizedDisplayName(admin) }} - {{ admin.email }}
+                {{ localizedDisplayName(admin) }} - {{ admin.email || admin.userName }}
               </p>
               <div class="flex flex-wrap gap-2 sm:justify-end">
                 <span

@@ -55,22 +55,25 @@ describe('Response Flags API contracts', () => {
     'recognizes login UserType %s without substituting a capability role for actor identity',
     (userType, role) => {
       TestBed.inject(AuthService)
-        .login({ userNameOrEmail: 'qa', password: 'password' })
+        .login({ userName: 'qa', password: 'password' })
         .subscribe((result) => {
           expect(result.kind).toBe('authenticated');
           if (result.kind === 'authenticated') {
             expect(result.session.user.role).toBe(role);
+            expect(result.session.user.email).toBeNull();
             expect(result.session.permissions).toEqual(['ResponseFlags.Answer']);
           }
         });
-      TestBed.inject(HttpTestingController)
-        .expectOne((request) => request.url.endsWith('/api/auth/login'))
-        .flush({
-          userType,
-          token: 'header.' + btoa(JSON.stringify({ userType, name: 'QA' })) + '.signature',
-          roles: ['Flag Officer'],
-          permissions: ['ResponseFlags.Answer'],
-        });
+      const req = TestBed.inject(HttpTestingController).expectOne((request) =>
+        request.url.endsWith('/api/auth/login'),
+      );
+      expect(req.request.body).toEqual({ userName: 'qa', password: 'password' });
+      req.flush({
+        userType,
+        token: 'header.' + btoa(JSON.stringify({ userType, name: 'QA' })) + '.signature',
+        roles: ['Flag Officer'],
+        permissions: ['ResponseFlags.Answer'],
+      });
     },
   );
 

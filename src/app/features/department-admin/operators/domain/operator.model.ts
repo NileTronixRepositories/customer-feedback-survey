@@ -10,7 +10,7 @@ export interface OperatorListItem {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   isActive: boolean;
   createdBy: CreatedByUser | null;
@@ -22,7 +22,7 @@ export interface CreateOperatorPayload {
   nameEn: string;
   nameAr: string;
   userName: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   password: string;
 }
@@ -33,13 +33,13 @@ export interface CreateOperatorResponse {
   departmentId: string;
   nameEn: string;
   userName: string;
-  email: string;
+  email: string | null;
 }
 
 export interface UpdateOperatorPayload {
   nameEn: string;
   nameAr: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
 }
 
@@ -49,7 +49,7 @@ export interface UpdateOperatorResponse {
   departmentId: string;
   nameEn: string;
   nameAr: string;
-  email: string;
+  email: string | null;
   phoneNumber: string;
   isActive: boolean;
 }
@@ -145,7 +145,7 @@ export interface OperatorApiResponse {
   nameEn?: string;
   nameAr?: string | null;
   userName?: string;
-  email?: string;
+  email?: string | null;
   phoneNumber?: string | null;
   isActive?: boolean | null;
   createdBy?: CreatedByUserApiResponse | null;
@@ -158,7 +158,7 @@ export interface CreateOperatorApiResponse {
   departmentId?: string | number;
   nameEn?: string;
   userName?: string;
-  email?: string;
+  email?: string | null;
 }
 
 export interface UpdateOperatorApiResponse {
@@ -167,7 +167,7 @@ export interface UpdateOperatorApiResponse {
   departmentId?: string | number;
   nameEn?: string;
   nameAr?: string | null;
-  email?: string;
+  email?: string | null;
   phoneNumber?: string | null;
   isActive?: boolean | null;
 }
