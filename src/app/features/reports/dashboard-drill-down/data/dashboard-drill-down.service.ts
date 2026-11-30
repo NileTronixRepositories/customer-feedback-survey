@@ -426,6 +426,14 @@ export class DashboardDrillDownService {
 
   private readNullableNumber(record: ApiRecord | null, key: string): number | null {
     const value = record?.[key];
+    if (
+      value === null ||
+      value === undefined ||
+      typeof value === 'boolean' ||
+      (typeof value === 'string' && value.trim() === '')
+    ) {
+      return null;
+    }
     const parsed = typeof value === 'number' ? value : Number(value);
     return Number.isFinite(parsed) ? parsed : null;
   }

@@ -114,4 +114,42 @@ describe('DashboardDrillDownService', () => {
     expect(details.answers[0].selectedOptionTextEn).toBe('Very Good');
     expect(details.answers[0].selectedOptionTextAr).toBe('جيد جداً');
   });
+
+  it('keeps null rating and option values as null instead of coercing them to 0', async () => {
+    const service = TestBed.inject(DashboardDrillDownService);
+    const http = TestBed.inject(HttpTestingController);
+    const detailsPromise = firstValueFrom(
+      service.loadDetails({
+        routeType: 'SurveyResponseDetails',
+        method: 'GET',
+        path: '/api/reports/survey-responses/response-2',
+      }),
+    );
+
+    http.expectOne((request) => request.url.endsWith('/api/reports/survey-responses/response-2')).flush({
+      surveyResponseId: 'response-2',
+      answers: [
+        {
+          questionTextEn: 'Select department',
+          questionTextAr: 'اختار القسم المختص بالشكاوي',
+          questionType: 'Dropdown',
+          questionTypeName: 'Dropdown',
+          selectedOptionTextEn: 'Reception',
+          selectedOptionTextAr: 'الاستقبال',
+          selectedOptionValue: null,
+          starRatingValue: null,
+          rating1To10Value: null,
+          smileValue: null,
+        },
+      ],
+    });
+
+    const details = await detailsPromise;
+
+    expect(details.answers[0].selectedOptionTextAr).toBe('الاستقبال');
+    expect(details.answers[0].starRatingValue).toBeNull();
+    expect(details.answers[0].rating1To10Value).toBeNull();
+    expect(details.answers[0].smileValue).toBeNull();
+    expect(details.answers[0].selectedOptionValue).toBeNull();
+  });
 });
