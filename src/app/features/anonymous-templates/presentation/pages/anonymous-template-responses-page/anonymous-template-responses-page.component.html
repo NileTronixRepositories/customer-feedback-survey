@@ -1,35 +1,38 @@
-<div class="w-full space-y-4 text-xs">
-  <!-- 1. Executive Identity Hero Card -->
-  <div
-    class="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-xs"
+<div class="w-full space-y-3 text-xs">
+  <!-- Unified Header, KPIs & Filters Card -->
+  <section
+    class="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs"
   >
-    <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+    <!-- 1. Identity & Navigation Toolbar -->
+    <div
+      class="flex flex-col gap-3 px-4 py-3 xl:flex-row xl:items-center xl:justify-between"
+    >
       <!-- Right: Template Squircle + Title + Living Pulse Indicator -->
-      <div class="flex min-w-0 flex-1 items-start sm:items-center gap-3.5">
+      <div class="flex min-w-0 flex-1 items-center gap-3">
         <div
-          class="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-sm ring-4 ring-slate-100/80"
+          class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-white p-1 shadow-2xs ring-2 ring-slate-100/80"
         >
           @if (templateLogoUrl(); as logoUrl) {
             <img
               [src]="logoUrl"
               [alt]="selectedTemplateDisplayName()"
-              class="h-full w-full rounded-xl object-contain"
+              class="h-full w-full rounded-lg object-contain"
             />
           } @else {
             <div
-              class="flex h-full w-full items-center justify-center rounded-xl bg-gradient-to-br from-[#148496] via-[#0f5b67] to-[#0a3a42] text-white shadow-xs"
+              class="flex h-full w-full items-center justify-center rounded-lg bg-gradient-to-br from-[#148496] via-[#0f5b67] to-[#0a3a42] text-white shadow-xs"
             >
-              <app-icon [icon]="messageSquareIcon" [size]="24" />
+              <app-icon [icon]="messageSquareIcon" [size]="18" />
             </div>
           }
         </div>
 
         <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-500">
               <app-icon
                 [icon]="sparklesIcon"
-                [size]="12"
+                [size]="11"
                 class="text-[var(--theme-color-secondary)]"
               />
               {{ 'anonymousTemplates.responsesEyebrow' | t }}
@@ -37,7 +40,7 @@
 
             @if (selectedTemplate()?.branchNameAr || selectedTemplate()?.branchNameEn) {
               <span
-                class="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600"
+                class="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600"
               >
                 {{ selectedTemplate()?.branchNameAr || selectedTemplate()?.branchNameEn }}
               </span>
@@ -45,7 +48,7 @@
 
             <!-- Living Pulse Indicator -->
             <span
-              class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+              class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold"
               [class.bg-emerald-50]="selectedTemplate()?.isActive !== false"
               [class.text-emerald-700]="selectedTemplate()?.isActive !== false"
               [class.bg-slate-100]="selectedTemplate()?.isActive === false"
@@ -71,38 +74,260 @@
             </span>
           </div>
 
-          <h1
-            class="mt-1 break-words text-base sm:text-xl font-black text-slate-900 tracking-tight"
-          >
-            {{ selectedTemplateDisplayName() }}
-          </h1>
-
-          <p class="mt-0.5 text-[11px] text-slate-500">
-            {{ 'anonymousTemplates.responsesListSubtitle' | t }}
-          </p>
+          <div class="mt-0.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <h1 class="break-words text-sm sm:text-base font-black text-slate-900 tracking-tight">
+              {{ selectedTemplateDisplayName() }}
+            </h1>
+            <p class="text-[11px] text-slate-500">
+              {{ 'anonymousTemplates.responsesListSubtitle' | t }}
+            </p>
+          </div>
         </div>
       </div>
 
       <!-- Left: Navigation Actions Toolbar -->
       <div
-        class="flex flex-wrap items-center gap-2 pt-2 xl:pt-0 xl:justify-end border-t border-slate-100/80 xl:border-t-0"
+        class="flex flex-wrap items-center gap-2 pt-2 xl:pt-0 xl:justify-end border-t border-slate-100/80 xl:border-t-0 shrink-0"
       >
         <app-button
+          size="sm"
           type="button"
           variant="secondary"
           [routerLink]="['/anonymous-templates', anonymousTemplateId]"
         >
-          <app-icon [icon]="fileTextIcon" [size]="15" />
+          <app-icon [icon]="fileTextIcon" [size]="14" />
           {{ 'anonymousTemplates.detailsTitle' | t }}
         </app-button>
 
-        <app-button type="button" variant="secondary" (pressed)="goBack()">
-          <app-icon [icon]="arrowLeftIcon" [size]="15" [flipRtl]="true" />
+        <app-button size="sm" type="button" variant="secondary" (pressed)="goBack()">
+          <app-icon [icon]="arrowLeftIcon" [size]="14" [flipRtl]="true" />
           {{ 'common.back' | t }}
         </app-button>
       </div>
     </div>
-  </div>
+
+    @if (canViewResponses()) {
+      <!-- 2. Compact 4-Column Executive KPI Metrics Strip -->
+      <div
+        class="grid grid-cols-2 lg:grid-cols-4 border-t border-slate-100 bg-slate-50/40 divide-y lg:divide-y-0 divide-slate-100"
+      >
+        <!-- Total Responses -->
+        <div
+          class="flex items-center justify-between gap-2 px-3 py-1.5 border-e border-slate-100"
+        >
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold text-slate-500 truncate leading-tight">
+              {{ 'anonymousTemplates.responsesTitle' | t }}
+            </span>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <p class="text-base font-black text-slate-900 tracking-tight leading-none">
+                {{ totalResponses() | number }}
+              </p>
+              <span class="text-[10px] font-medium text-slate-400 truncate">
+                {{ 'anonymousTemplates.responsesListTitle' | t }}
+              </span>
+            </div>
+          </div>
+          <div
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-[var(--theme-color-secondary)] ring-1 ring-cyan-100"
+          >
+            <app-icon [icon]="messageSquareIcon" [size]="14" />
+          </div>
+        </div>
+
+        <!-- Average Score % -->
+        <div
+          class="flex items-center justify-between gap-2 px-3 py-1.5 lg:border-e border-slate-100"
+        >
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold text-slate-500 truncate leading-tight">
+              {{ 'anonymousTemplates.score' | t }}
+            </span>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <p class="text-base font-black text-slate-900 tracking-tight leading-none">
+                @if (averageScorePercentage() !== null) {
+                  {{ averageScorePercentage() }}%
+                } @else {
+                  <span class="text-slate-400 font-mono text-sm">—</span>
+                }
+              </p>
+              <span class="text-[10px] font-medium text-slate-400 truncate">
+                {{
+                  averageScorePercentage() !== null
+                    ? ('anonymousTemplates.actualScore' | t)
+                    : ('anonymousTemplates.unscored' | t)
+                }}
+              </span>
+            </div>
+          </div>
+          <div
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100"
+          >
+            <app-icon [icon]="trendingUpIcon" [size]="14" />
+          </div>
+        </div>
+
+        <!-- Scored Responses -->
+        <div
+          class="flex items-center justify-between gap-2 px-3 py-1.5 border-e border-slate-100"
+        >
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold text-slate-500 truncate leading-tight">
+              {{ 'anonymousTemplates.score' | t }} ({{ 'anonymousTemplates.scoredSubtext' | t }})
+            </span>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <p class="text-base font-black text-slate-900 tracking-tight leading-none">
+                {{ scoredResponsesCount() | number }}
+              </p>
+              <span class="text-[10px] font-medium text-slate-400 truncate">
+                {{ 'anonymousTemplates.scoredResponsesInPage' | t }}
+              </span>
+            </div>
+          </div>
+          <div
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100"
+          >
+            <app-icon [icon]="checkCircleIcon" [size]="14" />
+          </div>
+        </div>
+
+        <!-- Answers Received in Page -->
+        <div class="flex items-center justify-between gap-2 px-3 py-1.5">
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold text-slate-500 truncate leading-tight">
+              {{ 'anonymousTemplates.answersCount' | t }}
+            </span>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <p class="text-base font-black text-slate-900 tracking-tight leading-none">
+                {{ totalAnswersInPage() | number }}
+              </p>
+              <span class="text-[10px] font-medium text-slate-400 truncate">
+                {{ 'anonymousTemplates.totalAnswersInPage' | t }}
+              </span>
+            </div>
+          </div>
+          <div
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 ring-1 ring-amber-100"
+          >
+            <app-icon [icon]="layersIcon" [size]="14" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Inline Compact Filter Section -->
+      <form
+        class="border-t border-slate-100 px-4 py-3 space-y-2.5"
+        [formGroup]="filtersForm"
+        (ngSubmit)="applyFilters()"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--theme-color-secondary)]/10 text-[var(--theme-color-secondary)] ring-1 ring-[var(--theme-color-secondary)]/15"
+            >
+              <app-icon [icon]="filterIcon" [size]="13" />
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
+              <h3 class="text-xs font-bold text-slate-900">
+                {{ 'anonymousTemplates.responsesFiltersTitle' | t }}
+              </h3>
+              <p class="text-[10px] text-slate-500">
+                {{ 'anonymousTemplates.responsesFiltersSubtitle' | t }}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <app-button size="sm" type="button" variant="secondary" (pressed)="clearFilters()">
+              <app-icon [icon]="rotateCcwIcon" [size]="14" />
+              {{ 'branches.clearSearch' | t }}
+            </app-button>
+
+            <app-button
+              size="sm"
+              type="submit"
+              [loading]="anonymousTemplatesStore.responsesLoading()"
+            >
+              <app-icon [icon]="searchIcon" [size]="14" />
+              {{ 'branches.searchAction' | t }}
+            </app-button>
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-[1.15fr_1.15fr_0.85fr_0.85fr_1.05fr_0.8fr_1fr]"
+        >
+          <!-- From Date -->
+          <label class="filter-label">
+            <span class="filter-label-text">{{ 'anonymousTemplates.fromDate' | t }}</span>
+            <input class="filter-control" type="date" formControlName="fromDate" />
+          </label>
+
+          <!-- To Date -->
+          <label class="filter-label">
+            <span class="filter-label-text">{{ 'anonymousTemplates.toDate' | t }}</span>
+            <input class="filter-control" type="date" formControlName="toDate" />
+          </label>
+
+          <!-- Min Score -->
+          <label class="filter-label">
+            <span class="filter-label-text">{{ 'anonymousTemplates.minScore' | t }}</span>
+            <input
+              class="filter-control font-mono"
+              type="number"
+              min="0"
+              max="100"
+              placeholder="0%"
+              formControlName="minScorePercentage"
+            />
+          </label>
+
+          <!-- Max Score -->
+          <label class="filter-label">
+            <span class="filter-label-text">{{ 'anonymousTemplates.maxScore' | t }}</span>
+            <input
+              class="filter-control font-mono"
+              type="number"
+              min="0"
+              max="100"
+              placeholder="100%"
+              formControlName="maxScorePercentage"
+            />
+          </label>
+
+          <label class="filter-label">
+            <span class="filter-label-text">{{ 'surveyQuestions.scoreStatus' | t }}</span>
+            <select class="filter-control filter-select" formControlName="isScored">
+              <option value="">{{ 'surveyQuestions.allResponses' | t }}</option>
+              <option value="true">{{ 'anonymousDashboard.scored' | t }}</option>
+              <option value="false">{{ 'surveyQuestions.notScored' | t }}</option>
+            </select>
+          </label>
+
+          <!-- Page Size -->
+          <label class="filter-label">
+            <span class="filter-label-text">{{ 'globalQuestionGroups.pageSize' | t }}</span>
+            <select class="filter-control filter-select" formControlName="pageSize">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+
+          <!-- Order Sort -->
+          <label class="filter-label">
+            <span class="filter-label-text">{{ 'globalQuestionGroups.orderSort' | t }}</span>
+            <select class="filter-control filter-select" formControlName="orderSort">
+              <option value="">{{ 'globalQuestionGroups.defaultSort' | t }}</option>
+              <option value="Newest">{{ 'globalQuestionGroups.newest' | t }}</option>
+              <option value="Oldest">{{ 'globalQuestionGroups.oldest' | t }}</option>
+            </select>
+          </label>
+        </div>
+      </form>
+    }
+  </section>
 
   @if (!canViewResponses()) {
     <div
@@ -111,218 +336,6 @@
       {{ 'anonymousTemplates.noResponsesPermission' | t }}
     </div>
   } @else {
-    <!-- 2. 4-Column Executive KPI Metrics Grid -->
-    <div class="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-4">
-      <!-- Total Responses -->
-      <div
-        class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition hover:border-slate-300"
-      >
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold text-slate-500">
-            {{ 'anonymousTemplates.responsesTitle' | t }}
-          </span>
-          <div
-            class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-50 text-[var(--theme-color-secondary)] ring-1 ring-cyan-100"
-          >
-            <app-icon [icon]="messageSquareIcon" [size]="18" />
-          </div>
-        </div>
-        <p class="mt-2 text-2xl font-black text-slate-900 tracking-tight">
-          {{ totalResponses() | number }}
-        </p>
-        <p class="mt-0.5 text-[10px] font-medium text-slate-400">
-          {{ 'anonymousTemplates.responsesListTitle' | t }}
-        </p>
-      </div>
-
-      <!-- Average Score % -->
-      <div
-        class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition hover:border-slate-300"
-      >
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold text-slate-500">
-            {{ 'anonymousTemplates.score' | t }}
-          </span>
-          <div
-            class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100"
-          >
-            <app-icon [icon]="trendingUpIcon" [size]="18" />
-          </div>
-        </div>
-        <p class="mt-2 text-2xl font-black text-slate-900 tracking-tight">
-          @if (averageScorePercentage() !== null) {
-            {{ averageScorePercentage() }}%
-          } @else {
-            <span class="text-slate-400 font-mono text-xl">—</span>
-          }
-        </p>
-        <p class="mt-0.5 text-[10px] font-medium text-slate-400">
-          {{
-            averageScorePercentage() !== null
-              ? ('anonymousTemplates.actualScore' | t)
-              : ('anonymousTemplates.unscored' | t)
-          }}
-        </p>
-      </div>
-
-      <!-- Scored Responses -->
-      <div
-        class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition hover:border-slate-300"
-      >
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold text-slate-500">
-            {{ 'anonymousTemplates.score' | t }} ({{ 'anonymousTemplates.scoredSubtext' | t }})
-          </span>
-          <div
-            class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-sky-600 ring-1 ring-sky-100"
-          >
-            <app-icon [icon]="checkCircleIcon" [size]="18" />
-          </div>
-        </div>
-        <p class="mt-2 text-2xl font-black text-slate-900 tracking-tight">
-          {{ scoredResponsesCount() | number }}
-        </p>
-        <p class="mt-0.5 text-[10px] font-medium text-slate-400">
-          {{ 'anonymousTemplates.scoredResponsesInPage' | t }}
-        </p>
-      </div>
-
-      <!-- Answers Received in Page -->
-      <div
-        class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition hover:border-slate-300"
-      >
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold text-slate-500">
-            {{ 'anonymousTemplates.answersCount' | t }}
-          </span>
-          <div
-            class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-100"
-          >
-            <app-icon [icon]="layersIcon" [size]="18" />
-          </div>
-        </div>
-        <p class="mt-2 text-2xl font-black text-slate-900 tracking-tight">
-          {{ totalAnswersInPage() | number }}
-        </p>
-        <p class="mt-0.5 text-[10px] font-medium text-slate-400">
-          {{ 'anonymousTemplates.totalAnswersInPage' | t }}
-        </p>
-      </div>
-    </div>
-
-    <!-- 3. Responsive 6-Column Filter Card -->
-    <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
-      <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3.5">
-        <div class="flex items-center gap-2.5">
-          <div
-            class="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--theme-color-secondary)]/10 text-[var(--theme-color-secondary)] ring-1 ring-[var(--theme-color-secondary)]/15"
-          >
-            <app-icon [icon]="filterIcon" [size]="15" />
-          </div>
-          <div>
-            <h3 class="text-xs font-bold text-slate-900">
-              {{ 'anonymousTemplates.responsesFiltersTitle' | t }}
-            </h3>
-            <p class="text-[10px] text-slate-500">
-              {{ 'anonymousTemplates.responsesFiltersSubtitle' | t }}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <form
-        class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6"
-        [formGroup]="filtersForm"
-        (ngSubmit)="applyFilters()"
-      >
-        <!-- From Date -->
-        <label class="filter-label">
-          <span class="filter-label-text">{{ 'anonymousTemplates.fromDate' | t }}</span>
-          <input class="filter-control" type="date" formControlName="fromDate" />
-        </label>
-
-        <!-- To Date -->
-        <label class="filter-label">
-          <span class="filter-label-text">{{ 'anonymousTemplates.toDate' | t }}</span>
-          <input class="filter-control" type="date" formControlName="toDate" />
-        </label>
-
-        <!-- Min Score -->
-        <label class="filter-label">
-          <span class="filter-label-text">{{ 'anonymousTemplates.minScore' | t }}</span>
-          <input
-            class="filter-control font-mono"
-            type="number"
-            min="0"
-            max="100"
-            placeholder="0%"
-            formControlName="minScorePercentage"
-          />
-        </label>
-
-        <!-- Max Score -->
-        <label class="filter-label">
-          <span class="filter-label-text">{{ 'anonymousTemplates.maxScore' | t }}</span>
-          <input
-            class="filter-control font-mono"
-            type="number"
-            min="0"
-            max="100"
-            placeholder="100%"
-            formControlName="maxScorePercentage"
-          />
-        </label>
-
-        <label class="filter-label">
-          <span class="filter-label-text">{{ 'surveyQuestions.scoreStatus' | t }}</span>
-          <select class="filter-control filter-select" formControlName="isScored">
-            <option value="">{{ 'surveyQuestions.allResponses' | t }}</option>
-            <option value="true">{{ 'anonymousDashboard.scored' | t }}</option>
-            <option value="false">{{ 'surveyQuestions.notScored' | t }}</option>
-          </select>
-        </label>
-
-        <!-- Page Size -->
-        <label class="filter-label">
-          <span class="filter-label-text">{{ 'globalQuestionGroups.pageSize' | t }}</span>
-          <select class="filter-control filter-select" formControlName="pageSize">
-            <option value="10">10</option>
-            <option value="25">25</option>
-            <option value="50">50</option>
-            <option value="100">100</option>
-          </select>
-        </label>
-
-        <!-- Order Sort -->
-        <label class="filter-label">
-          <span class="filter-label-text">{{ 'globalQuestionGroups.orderSort' | t }}</span>
-          <select class="filter-control filter-select" formControlName="orderSort">
-            <option value="">{{ 'globalQuestionGroups.defaultSort' | t }}</option>
-            <option value="Newest">{{ 'globalQuestionGroups.newest' | t }}</option>
-            <option value="Oldest">{{ 'globalQuestionGroups.oldest' | t }}</option>
-          </select>
-        </label>
-
-        <!-- Actions Toolbar -->
-        <div
-          class="col-span-full mt-1 flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-slate-100"
-        >
-          <app-button size="md" type="button" variant="secondary" (pressed)="clearFilters()">
-            <app-icon [icon]="rotateCcwIcon" [size]="15" />
-            {{ 'branches.clearSearch' | t }}
-          </app-button>
-
-          <app-button
-            size="md"
-            type="submit"
-            [loading]="anonymousTemplatesStore.responsesLoading()"
-          >
-            <app-icon [icon]="searchIcon" [size]="15" />
-            {{ 'branches.searchAction' | t }}
-          </app-button>
-        </div>
-      </form>
-    </div>
 
     @if (anonymousTemplatesStore.responsesError()) {
       <div
